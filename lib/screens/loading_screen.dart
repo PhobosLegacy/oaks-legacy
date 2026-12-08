@@ -81,7 +81,8 @@ class _LoadingScreenState extends State<LoadingScreen> {
       openNextScreen(const MaintainanceScreen());
     } else {
       //********* Resolve Pokedex file *********\\
-      String pokedex = await fetchData(kServerPokedexLocation);
+      // String pokedex = await fetchData(kServerPokedexLocation);
+      String pokedex = await rootBundle.loadString(kPokedexFileLocation);
       kPokedex = await Pokemon.createPokedex(pokedex);
 
       //***************************************\\
@@ -99,10 +100,10 @@ class _LoadingScreenState extends State<LoadingScreen> {
         // openNextScreen(ForgotPasswordScreen(resetCode: access));
         openNextScreen(ForgotPasswordScreen(resetCode: code));
       } else {
-        Tracker trk =
-            Tracker.create('Custom', 'Custom', 'Custom', 'Custom', []);
-        openNextScreen(CustomTrackerScreen(tracker: trk));
-        // openNextScreen(const StartScreen());
+        // Tracker trk =
+        //     Tracker.create('Custom', 'Custom', 'Custom', 'Custom', []);
+        // openNextScreen(CustomTrackerScreen(tracker: trk));
+        openNextScreen(const StartScreen());
       }
     }
   }

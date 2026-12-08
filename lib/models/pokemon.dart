@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:oaks_legacy/constants.dart';
 import 'breeding.dart';
+import 'evolution.dart';
 import 'gender_ratio.dart';
 import 'weakness.dart';
 import 'game.dart';
@@ -25,6 +26,7 @@ class Pokemon {
   final String? hiddenAbility;
   final Breeding breeding;
   final GenderRatio genderRatio;
+  final List<Evolution> evolutions;
   final String generation;
 
   int currentImageIndex = 0;
@@ -61,6 +63,10 @@ class Pokemon {
         hiddenAbility = json['hiddenAbility'],
         breeding = Breeding.fromJson(json['breeding']),
         genderRatio = GenderRatio.fromJson(json['genderRatio']),
+        evolutions = json['evolutions'] != null
+            ? List<Evolution>.from(
+                json['evolutions'].map((model) => Evolution.fromJson(model)))
+            : [],
         generation = json['generation'];
 
   Map<String, dynamic> toJson() {
@@ -86,6 +92,7 @@ class Pokemon {
       'hiddenAbility': hiddenAbility,
       'breeding': breeding.toJson(),
       'genderRatio': genderRatio.toJson(),
+      'evolutions': evolutions.map((i) => i.toJson()).toList(),
       'generation': generation
     };
   }
@@ -108,6 +115,7 @@ class Pokemon {
         hiddenAbility = pokemon.hiddenAbility,
         breeding = pokemon.breeding,
         genderRatio = pokemon.genderRatio,
+        evolutions = pokemon.evolutions,
         generation = pokemon.generation;
 
   static createPokedex(String file) async {
