@@ -760,22 +760,7 @@ extension Extensions3 on CaptureMethod {
     }
   }
 
-  String getMethodIcon() {
-    switch (this) {
-      case CaptureMethod.egg:
-        return 'catch/egg.png';
-      case CaptureMethod.raid:
-        return 'catch/raid.png';
-      case CaptureMethod.trade:
-        return 'catch/trade.png';
-      case CaptureMethod.wild:
-        return 'catch/wild.png';
-      case CaptureMethod.event:
-        return 'catch/event.png';
-      default:
-        return 'games/colored_ball.png';
-    }
-  }
+  String getMethodIcon() => 'methods/$name.png';
 }
 
 extension Extensions2 on PokemonAttributes {

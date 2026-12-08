@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
             // backgroundColor: Colors.blueGrey[800],
             backgroundColor: Color(0xFF1D1E33),
           ),
-          cardTheme: const CardTheme(color: Colors.red),
+          cardTheme: const CardThemeData(color: Colors.red),
           // scaffoldBackgroundColor: Colors.blueGrey[900],
           scaffoldBackgroundColor: const Color(0xFF1D1E33)),
       home: const LoadingScreen(),

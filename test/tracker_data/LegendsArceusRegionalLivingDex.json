@@ -2835,8 +2835,8 @@
           "attributes": []
         },
         {
-          "name": "Sandy Cloak",
-          "formName": "",
+          "name": "Burmy",
+          "formName": "Sandy Cloak",
           "number": "043",
           "natDexNumber": "0412",
           "ref": "412.1_d660131c-ae59-42e3-b2fe-5d86c2ee4778",
@@ -2870,8 +2870,8 @@
           "attributes": []
         },
         {
-          "name": "Trash Cloak",
-          "formName": "",
+          "name": "Burmy",
+          "formName": "Trash Cloak",
           "number": "043",
           "natDexNumber": "0412",
           "ref": "412.2_1c891be1-6fec-41e8-a1c1-4a3bd6aa9534",
@@ -2976,8 +2976,8 @@
           "attributes": []
         },
         {
-          "name": "Sandy Cloak",
-          "formName": "",
+          "name": "Wormadam",
+          "formName": "Sandy Cloak",
           "number": "044",
           "natDexNumber": "0413",
           "ref": "413.1_4a0a5505-8ff6-4ec8-b62f-9971ffb8b189",
@@ -3011,8 +3011,8 @@
           "attributes": []
         },
         {
-          "name": "Trash Cloak",
-          "formName": "",
+          "name": "Wormadam",
+          "formName": "Trash Cloak",
           "number": "044",
           "natDexNumber": "0413",
           "ref": "413.2_9e4bcda4-ed3e-4800-a232-e672db92d8bf",
@@ -14118,8 +14118,8 @@
           "attributes": []
         },
         {
-          "name": "Therian Forme",
-          "formName": "",
+          "name": "Tornadus",
+          "formName": "Therian Forme",
           "number": "231",
           "natDexNumber": "0641",
           "ref": "641.1_72479590-ebe1-4f26-936e-b576dff90a3b",
@@ -14224,8 +14224,8 @@
           "attributes": []
         },
         {
-          "name": "Therian Forme",
-          "formName": "",
+          "name": "Thundurus",
+          "formName": "Therian Forme",
           "number": "232",
           "natDexNumber": "0642",
           "ref": "642.1_acb1b7fa-5e3b-427c-bef3-636886d2a7de",
@@ -14330,8 +14330,8 @@
           "attributes": []
         },
         {
-          "name": "Therian Forme",
-          "formName": "",
+          "name": "Landorus",
+          "formName": "Therian Forme",
           "number": "233",
           "natDexNumber": "0645",
           "ref": "645.1_cac4abc0-6858-4805-906d-1818f5ab4095",
@@ -14436,8 +14436,8 @@
           "attributes": []
         },
         {
-          "name": "Therian Forme",
-          "formName": "",
+          "name": "Enamorus",
+          "formName": "Therian Forme",
           "number": "234",
           "natDexNumber": "0905",
           "ref": "905.1_47f73720-6484-4dda-9c4d-e0b35397fb56",
@@ -14542,8 +14542,8 @@
           "attributes": []
         },
         {
-          "name": "Origin Forme",
-          "formName": "",
+          "name": "Dialga",
+          "formName": "Origin Forme",
           "number": "235",
           "natDexNumber": "0483",
           "ref": "483.1_ddd82245-5f78-4b16-96a7-115e11fb49dc",
@@ -14648,8 +14648,8 @@
           "attributes": []
         },
         {
-          "name": "Origin Forme",
-          "formName": "",
+          "name": "Palkia",
+          "formName": "Origin Forme",
           "number": "236",
           "natDexNumber": "0484",
           "ref": "484.1_f7c309bd-9683-456a-90b8-5130a3d18c5f",

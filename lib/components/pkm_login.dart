@@ -158,7 +158,7 @@ class _PkmAccountIconState extends State<PkmAccountIcon>
           onError: (error) {
             showSnackbar(context, error.toString());
           },
-          onPasswordResetEmailSent: () {
+          onPasswordResetEmailSent: (_) {
             setState(() {
               logUser(null);
               isLoginBoxVisible = false;

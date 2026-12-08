@@ -74,6 +74,11 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^4.0.0
 
+dependency_overrides:
+  # 10.x extends IconData, which is a final class since Flutter 3.35.
+  font_awesome_flutter: ^11.0.0
+  supabase_auth_ui: ^0.6.1
+
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
@@ -90,6 +95,7 @@ flutter:
     - data/
     - images/
     - images/background/
+    # - images/methods/
     # - test/data/
     # - images/balls/
     # - images/icons/
