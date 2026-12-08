@@ -1,7 +1,7 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:oaks_legacy/components/pkm_grid.dart';
-import 'package:oaks_legacy/utils/colors.dart';
+import 'package:oaks_legacy/pokedex/dex_data.dart';
 
 class PkmDropDown extends StatelessWidget {
   PkmDropDown({
@@ -185,7 +185,6 @@ class PkmDropDown2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isMobile = PkmGrid.getCardsPerRow(context) == 1;
     return Padding(
       padding: const EdgeInsets.all(15),
       child: Center(
@@ -194,28 +193,22 @@ class PkmDropDown2 extends StatelessWidget {
           child: DropdownButtonHideUnderline(
             child: DropdownButton2<String>(
               isExpanded: true,
-              hint: Center(
-                child: Text(
-                  hintText,
-                  style: TextStyle(
-                    fontSize: (isMobile) ? 15 : 20,
-                    color: (items.isEmpty) ? Colors.grey : Colors.amber,
-                  ),
+              style: const TextStyle(color: kDexCream, fontSize: 15),
+              hint: Text(
+                hintText,
+                style: TextStyle(
+                  fontSize: 15,
+                  color: (items.isEmpty) ? Colors.grey : kDexMuted,
                 ),
               ),
               buttonStyleData: ButtonStyleData(
-                height: (isMobile) ? 30 : 50,
-                width: (isMobile) ? 180 : 300,
+                height: 48,
                 padding: const EdgeInsets.only(left: 14, right: 14),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: Colors.amber,
-                  ),
-                  //color: Colors.black12,
-                  color: Colors.black26,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0x47FFFADE)),
+                  color: Colors.black.withValues(alpha: 0.28),
                 ),
-                elevation: 2,
               ),
               items: items,
               value: (value.isEmpty) ? null : value,
@@ -223,30 +216,27 @@ class PkmDropDown2 extends StatelessWidget {
                 onTap(selected!);
               },
               iconStyleData: const IconStyleData(
-                iconSize: 30,
-                iconEnabledColor: Colors.amber,
+                iconSize: 22,
+                iconEnabledColor: kDexCream,
                 iconDisabledColor: Colors.grey,
               ),
-
-              //Style of the List Item
               dropdownStyleData: DropdownStyleData(
-                maxHeight: (isMobile) ? 180 : 180, //Height of the list
-                width: (isMobile) ? 200 : 300, //Width of the list
-                offset: const Offset(-10, 0), //To centralize the list
+                maxHeight: 180,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
-                  color: Colors.black26,
+                  borderRadius: BorderRadius.circular(12),
+                  color: kDexPanel,
+                  border: Border.all(color: const Color(0x24FFFADE)),
                 ),
                 scrollbarTheme: ScrollbarThemeData(
-                  thumbColor: const WidgetStatePropertyAll(Colors.red),
+                  thumbColor: const WidgetStatePropertyAll(kDexMint),
                   radius: const Radius.circular(40),
-                  thickness: WidgetStateProperty.all(6),
+                  thickness: WidgetStateProperty.all(4),
                   thumbVisibility: WidgetStateProperty.all(true),
                 ),
               ),
-              menuItemStyleData: MenuItemStyleData(
+              menuItemStyleData: const MenuItemStyleData(
                 height: 40,
-                overlayColor: WidgetStatePropertyAll(cCardMainColor),
+                overlayColor: WidgetStatePropertyAll(Color(0x1F87D6BC)),
               ),
             ),
           ),

@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:oaks_legacy/utils/colors.dart';
-import 'package:oaks_legacy/utils/functions.dart';
-import 'package:zoom_tap_animation/zoom_tap_animation.dart';
-import '../constants.dart';
+import 'package:oaks_legacy/constants.dart';
+import 'package:oaks_legacy/pokedex/dex_data.dart';
 
-class MainScreenButton extends StatelessWidget {
-  const MainScreenButton(
-      {super.key,
-      required this.title,
-      required this.subtitle,
-      required this.image,
-      required this.screen});
+class MainScreenButton extends StatefulWidget {
+  const MainScreenButton({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.image,
+    required this.screen,
+  });
 
   final String title;
   final String subtitle;
@@ -18,79 +17,88 @@ class MainScreenButton extends StatelessWidget {
   final Widget screen;
 
   @override
-  Widget build(BuildContext context) {
-    double width =
-        getButtonWidth(MediaQuery.of(context).size.width, [300, 350, 500, 700]);
-    double height =
-        width * ((MediaQuery.of(context).size.height > 1000) ? 0.35 : 0.25);
+  State<MainScreenButton> createState() => _MainScreenButtonState();
+}
 
-    return ZoomTapAnimation(
-      child: GestureDetector(
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) {
-                return screen;
-              },
+class _MainScreenButtonState extends State<MainScreenButton> {
+  bool _hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: Semantics(
+        button: true,
+        label: '${widget.title}. ${widget.subtitle}',
+        child: Material(
+          color: _hover
+              ? const Color(0x14FFFFFF)
+              : Colors.black.withValues(alpha: 0.28),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: BorderSide(
+              color: _hover ? kDexMint : const Color(0x14FFFFFF),
+              width: _hover ? 1.5 : 1,
             ),
-          );
-        },
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            // color: const Color(0xFF1D1E33),
-            boxShadow: [
-              BoxShadow(
-                color: cCardShadowColor,
-                blurRadius: 5,
-                spreadRadius: 0.5,
-                offset: const Offset(3, 3),
-              ),
-            ],
           ),
-          width: width,
-          height: height,
-          child: Card(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10.0),
-            ),
-            color: cCardMainColor,
-            elevation: 10,
-            child: Row(children: [
-              Image.network(kImageLocalPrefix + image, height: height),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => widget.screen),
+              );
+            },
+            child: ExcludeSemantics(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(6, 8, 14, 8),
+                child: Row(
                   children: [
+                    dexNetworkImage('$kImageLocalPrefix${widget.image}', 84),
+                    const SizedBox(width: 4),
                     Expanded(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          title,
-                          style: TextStyle(
-                              color: cTitleColor,
-                              fontSize: 40,
-                              fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: Text(
-                        subtitle,
-                        style: TextStyle(
-                          color: cSubTitleColor,
-                          fontSize: (height / 10) + 5,
-                          fontStyle: FontStyle.italic,
-                        ),
-                        maxLines: 2,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: 28,
+                            width: double.infinity,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                widget.title,
+                                maxLines: 1,
+                                style: const TextStyle(
+                                  fontFamily: 'SigmarOne',
+                                  color: kDexCream,
+                                  fontSize: 22,
+                                  height: 1.05,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            widget.subtitle,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: kDexMuted,
+                              fontSize: 13,
+                              height: 1.3,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
               ),
-            ]),
+            ),
           ),
         ),
       ),
