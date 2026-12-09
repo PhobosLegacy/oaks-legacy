@@ -17,7 +17,9 @@ import '../models/enums.dart';
 import '../models/group.dart';
 import '../models/item.dart';
 import '../models/pokemon.dart';
+import '../utils/functions.dart';
 import '../utils/items_manager.dart';
+import '../utils/trackers_manager.dart';
 
 class CustomTrackerScreen extends StatefulWidget {
   final String screenKey = '';
@@ -343,13 +345,13 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
         ),
       ),
       IconButton(
+        tooltip: 'Save',
         icon: const Icon(Icons.save),
-        onPressed: () {
-          print(widget.tracker.trackerInfo());
-          print(widget.tracker.game);
-          print(widget.tracker.dex);
-          print(widget.tracker.name);
-          print(widget.tracker.pokemons.toList());
+        onPressed: () async {
+          widget.tracker.name = name;
+          await saveTracker(widget.tracker);
+          if (!mounted) return;
+          showSnackbar(context, 'Tracker saved');
         },
       ),
       IconButton(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:oaks_legacy/components/pkm_text_dialog.dart';
 import 'package:oaks_legacy/components/pkm_button.dart';
 import 'package:oaks_legacy/models/tracker.dart';
+import 'package:oaks_legacy/pokedex/dex_data.dart';
 import '../utils/trackers_manager.dart';
 
 class StartTrackingButton extends StatelessWidget {
@@ -49,8 +50,9 @@ class StartTrackingButton extends StatelessWidget {
                 ),
               }
           : null,
-      textColor: isEnabled ? Colors.white : Colors.black12,
-      buttonColor: isEnabled ? Colors.amber[800] : Colors.black12,
+      textColor: isEnabled ? kDexConfirmInk : kDexMuted,
+      buttonColor:
+          isEnabled ? kDexConfirm : Colors.white.withValues(alpha: 0.06),
     );
   }
 }

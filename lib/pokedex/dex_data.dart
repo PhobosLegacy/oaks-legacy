@@ -342,23 +342,39 @@ Widget dexNetworkImage(String url, double size, {BoxFit fit = BoxFit.contain}) {
       return SizedBox(
         width: size,
         height: size,
-        child: Center(child: _SpinningBall(size: (size * 0.42).clamp(16, 72))),
+        child: Center(child: DexSpinningBall(size: (size * 0.42).clamp(16, 72))),
       );
     },
     errorBuilder: (_, __, ___) => SizedBox(width: size, height: size),
   );
 }
 
-class _SpinningBall extends StatefulWidget {
-  const _SpinningBall({required this.size});
+/// Full-screen spinning Poké Ball. The route cannot be dismissed.
+Route<void> dexBallLoadingRoute({String label = 'Please wait'}) {
+  return PageRouteBuilder<void>(
+    opaque: false,
+    barrierDismissible: false,
+    barrierColor: const Color(0xE6080812),
+    barrierLabel: label,
+    transitionDuration: Duration.zero,
+    reverseTransitionDuration: Duration.zero,
+    pageBuilder: (_, __, ___) => const PopScope(
+      canPop: false,
+      child: Center(child: DexSpinningBall(size: 112)),
+    ),
+  );
+}
+
+class DexSpinningBall extends StatefulWidget {
+  const DexSpinningBall({super.key, required this.size});
 
   final double size;
 
   @override
-  State<_SpinningBall> createState() => _SpinningBallState();
+  State<DexSpinningBall> createState() => _DexSpinningBallState();
 }
 
-class _SpinningBallState extends State<_SpinningBall>
+class _DexSpinningBallState extends State<DexSpinningBall>
     with SingleTickerProviderStateMixin {
   late final AnimationController _spin = AnimationController(
     vsync: this,

@@ -45,7 +45,11 @@ Future<Tracker> createTracker(
       Tracker.create(trackerName, gameName, dexName, trackerType, pokemons);
 
   List<Pokemon> pokedex = List.from(kPokedex);
+  var seen = 0;
   for (var pokemon in pokedex) {
+    if (seen++ % 40 == 0) {
+      await Future<void>.delayed(Duration.zero);
+    }
     Item? item = checkPokemon(pokemon,
         gameName: gameName,
         dexName: dexName,
