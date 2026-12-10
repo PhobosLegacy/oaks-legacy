@@ -6,10 +6,12 @@ class PkmGrid extends StatefulWidget {
     super.key,
     required this.itemBuilder,
     required this.itemCount,
+    this.scrollbarColor,
   });
 
   final Widget? Function(BuildContext, int) itemBuilder;
   final int itemCount;
+  final Color? scrollbarColor;
 
   @override
   State<PkmGrid> createState() => _PkmGridState();
@@ -32,6 +34,7 @@ class _PkmGridState extends State<PkmGrid> {
 
     return PkmScrollbar(
       scrollController: scrollController,
+      thumbColor: widget.scrollbarColor,
       child: GridView.builder(
         shrinkWrap: true,
         controller: scrollController,

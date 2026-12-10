@@ -7,6 +7,7 @@ import 'package:oaks_legacy/components/pkm_image.dart';
 import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/item/item_forms.dart';
 import 'package:oaks_legacy/models/enums.dart';
+import 'package:oaks_legacy/tracker/tracker_list_screen.dart' show trackerAccent;
 import 'package:oaks_legacy/tracker/tracker_details_screen.dart';
 import '../../models/game.dart';
 import '../models/item.dart';
@@ -53,6 +54,7 @@ class _TrackerTile extends State<TrackerTile> {
       isLowerTile: widget.isLowerTile,
       desktopContent: tileContent(pokemon, false),
       mobileContent: tileContent(pokemon, true),
+      inkColor: trackerAccent(widget.trackerInfo.first),
       onTap: () => {
         (pokemon.forms.isEmpty)
             ? (pokemon.captured)

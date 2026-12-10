@@ -75,7 +75,7 @@ class PkmDropDown extends StatelessWidget {
                   color: const Color(0xFF1D1E33),
                 ),
                 scrollbarTheme: ScrollbarThemeData(
-                  thumbColor: const WidgetStatePropertyAll(Colors.red),
+                  thumbColor: const WidgetStatePropertyAll(kDexMint),
                   radius: const Radius.circular(40),
                   thickness: WidgetStateProperty.all(6),
                   thumbVisibility: WidgetStateProperty.all(true),
