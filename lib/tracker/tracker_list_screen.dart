@@ -1,14 +1,10 @@
 import 'dart:convert';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:oaks_legacy/components/export_button.dart';
-import 'package:oaks_legacy/components/filter_by_type.dart';
-import 'package:oaks_legacy/components/import_collection_button.dart';
+import 'package:oaks_legacy/components/dex_filters.dart';
 import 'package:oaks_legacy/components/pkm_grid.dart';
 import 'package:oaks_legacy/components/pkm_login.dart';
 import 'package:oaks_legacy/components/pkm_warning_icon.dart';
-import 'package:oaks_legacy/components/sort_list_by.dart';
 import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/models/enums.dart';
 import 'package:oaks_legacy/models/game.dart';
@@ -16,6 +12,8 @@ import 'package:oaks_legacy/models/item.dart';
 import 'package:oaks_legacy/models/tracker.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
 import 'package:oaks_legacy/tracker/tracker_tiles.dart';
+import 'package:oaks_legacy/utils/functions.dart';
+import 'package:oaks_legacy/utils/items_manager.dart';
 import 'package:oaks_legacy/utils/trackers_manager.dart';
 
 class TrackerListScreen extends StatefulWidget {
@@ -41,7 +39,9 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
   int _selectedIndex = 0;
   bool _exclusiveOnly = false;
   bool _flatList = false;
-  List<String> _drawerByTypesSelected = [];
+  List<PokemonType> _types = [];
+  bool _byName = false;
+  bool _desc = false;
   final TextEditingController editingController = TextEditingController();
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -54,12 +54,14 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
       searchQuery.trim().isNotEmpty ||
       _exclusiveOnly ||
       _flatList ||
-      _drawerByTypesSelected.isNotEmpty ||
-      filters.any((filter) =>
-          filter == FilterType.numAsc ||
-          filter == FilterType.numDesc ||
-          filter == FilterType.nameAsc ||
-          filter == FilterType.nameDesc);
+      _types.isNotEmpty ||
+      _byName ||
+      _desc;
+
+  /// Number ascending is the tracker's own order, so it needs no filter.
+  FilterType? get _sort => _byName
+      ? (_desc ? FilterType.nameDesc : FilterType.nameAsc)
+      : (_desc ? FilterType.numDesc : null);
 
   bool get _hasForms =>
       widget.collection.pokemons.any((element) => element.forms.isNotEmpty);
@@ -97,9 +99,15 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
             title: _title(accent),
             actions: [
               Builder(
-                builder: (context) => _FiltersButton(
-                  active: _filtering,
-                  onTap: () => Scaffold.of(context).openEndDrawer(),
+                builder: (context) => Padding(
+                  padding: const EdgeInsets.all(6),
+                  child: SizedBox.square(
+                    dimension: 44,
+                    child: DexFiltersButton(
+                      active: _filtering,
+                      onTap: () => Scaffold.of(context).openEndDrawer(),
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(width: 4),
@@ -271,244 +279,147 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
   }
 
   void _selectTab(int index) {
-    setState(() {
-      switch (index) {
-        case 0:
-          removeFilters([FilterType.captured, FilterType.notCaptured]);
-          break;
-        case 1:
-          removeFilters([FilterType.notCaptured]);
-          addFilter(FilterType.captured);
-          break;
-        case 2:
-          removeFilters([FilterType.captured]);
-          addFilter(FilterType.notCaptured);
-          break;
-      }
-      _selectedIndex = index;
-      applyFilters();
-    });
+    _selectedIndex = index;
+    applyFilters();
   }
 
+  /// Rebuilds the visible list from the current tab and drawer settings.
+  /// Flattening and the search/type matches run first, so the capture tabs
+  /// and sorting apply to what is actually shown.
   void applyFilters() {
+    final query = searchQuery.trim();
     setState(() {
-      (searchQuery == "")
-          ? removeFilters([FilterType.byValue])
-          : addFilter(FilterType.byValue);
-      filteredList = widget.collection
-          .applyAllFilters(filters, searchQuery, _drawerByTypesSelected);
+      filters = [
+        if (_flatList) FilterType.flatList,
+        if (query.isNotEmpty) FilterType.byValue,
+        if (_types.isNotEmpty) FilterType.byType,
+        if (_exclusiveOnly) FilterType.exclusiveOnly,
+        if (_selectedIndex == 1) FilterType.captured,
+        if (_selectedIndex == 2) FilterType.notCaptured,
+        if (_sort != null) _sort!,
+      ];
+      filteredList = widget.collection.applyAllFilters(
+          filters, query, _types.map((t) => t.name).toList());
     });
   }
 
-  void addFilter(FilterType filter) {
-    if (!filters.contains(filter)) filters.add(filter);
-  }
-
-  void removeFilters(List<FilterType> filtersToRemove) {
-    for (var element in filtersToRemove) {
-      filters.remove(element);
+  /// Same cycle as the Pokédex: tap adds a type, tapping it again means
+  /// "only that type", a third tap removes it; at most two types.
+  void _cycleType(PokemonType type) {
+    if (_types.length == 2 && _types[0] == type && _types[1] == type) {
+      _types = [];
+    } else if (_types.contains(type)) {
+      _types = [type, type];
+    } else {
+      final mono = _types.length == 2 && _types[0] == _types[1];
+      final next = [
+        ...(mono ? [_types[0]] : _types),
+        type
+      ];
+      _types = next.length > 2 ? next.sublist(next.length - 2) : next;
     }
   }
 
-  Widget _filtersDrawer() {
-    final width = math.min(420.0, MediaQuery.sizeOf(context).width * 0.92);
-    return Drawer(
-      width: width,
-      backgroundColor: kDexPanel,
-      shape: const RoundedRectangleBorder(),
-      child: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-          children: [
-            Row(
-              children: [
-                const Expanded(
-                  child: Text(
-                    'Filters',
-                    style: TextStyle(
-                      color: kDexCream,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: 'Close filters',
-                  color: kDexCream,
-                  icon: const Icon(Icons.close),
-                  onPressed: () => scaffoldKey.currentState?.closeEndDrawer(),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: editingController,
-              onChanged: (value) {
-                searchQuery = value;
-                applyFilters();
-              },
-              style: const TextStyle(color: Color(0xFFF1EDFF)),
-              cursorColor: kDexMint,
-              decoration: InputDecoration(
-                hintText: 'Name',
-                hintStyle: const TextStyle(color: kDexMuted),
-                isDense: true,
-                filled: true,
-                fillColor: Colors.black.withValues(alpha: 0.28),
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 12,
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: const BorderSide(color: Color(0x47FFFADE)),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: const BorderSide(color: kDexMint, width: 2),
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            _switch(
-              'Show Exclusive Only',
-              _exclusiveOnly,
-              (value) {
-                setState(() {
-                  _exclusiveOnly = value;
-                  value
-                      ? addFilter(FilterType.exclusiveOnly)
-                      : removeFilters([FilterType.exclusiveOnly]);
-                  applyFilters();
-                });
-              },
-            ),
-            if (_hasForms)
-              _switch(
-                'Flat List (show forms)',
-                _flatList,
-                (value) {
-                  setState(() {
-                    _flatList = value;
-                    value
-                        ? addFilter(FilterType.flatList)
-                        : removeFilters([FilterType.flatList]);
-                    applyFilters();
-                  });
-                },
-              ),
-            FilterByType(
-              selectedTypes: _drawerByTypesSelected,
-              onTypeSelected: (list) {
-                setState(() {
-                  _drawerByTypesSelected = list;
-                  list.isEmpty
-                      ? removeFilters([FilterType.byType])
-                      : addFilter(FilterType.byType);
-                  applyFilters();
-                });
-              },
-              onClearPressed: () {
-                setState(() {
-                  _drawerByTypesSelected.clear();
-                  removeFilters([FilterType.byType]);
-                  applyFilters();
-                });
-              },
-            ),
-            SortListBy(
-              currentFilters: filters,
-              onSortSelected: (filter) {
-                setState(() {
-                  removeFilters([
-                    FilterType.numAsc,
-                    FilterType.numDesc,
-                    FilterType.nameAsc,
-                    FilterType.nameDesc,
-                  ]);
-                  if (filter != null) addFilter(filter);
-                  applyFilters();
-                });
-              },
-            ),
-            const SizedBox(height: 12),
-            ImportToCollectionButton(
-              listToImport: filteredList
-                  .where((element) =>
-                      Tracker.isPokemonCaptured(element) == CaptureType.full ||
-                      Tracker.isPokemonCaptured(element) == CaptureType.partial)
-                  .toList(),
-            ),
-            if (kFlags.displayExport)
-              ExportButton(data: jsonEncode(widget.collection.toJson())),
-            const SizedBox(height: 8),
-            Center(
-              child: TextButton(
-                onPressed: _filtering
-                    ? () {
-                        setState(() {
-                          editingController.clear();
-                          searchQuery = '';
-                          _exclusiveOnly = false;
-                          _flatList = false;
-                          _drawerByTypesSelected.clear();
-                          removeFilters([
-                            FilterType.byValue,
-                            FilterType.exclusiveOnly,
-                            FilterType.flatList,
-                            FilterType.byType,
-                            FilterType.numAsc,
-                            FilterType.numDesc,
-                            FilterType.nameAsc,
-                            FilterType.nameDesc,
-                          ]);
-                          applyFilters();
-                        });
-                      }
-                    : null,
-                style: TextButton.styleFrom(
-                  foregroundColor: kDexMint,
-                  disabledForegroundColor: const Color(0x59FFFADE),
-                ),
-                child: const Text(
-                  'Clear',
-                  style: TextStyle(fontWeight: FontWeight.w700),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+  void _change(VoidCallback change) {
+    change();
+    applyFilters();
   }
 
-  Widget _switch(String title, bool value, ValueChanged<bool> onChanged) {
-    return Row(
+  void _clearFilters() => _change(() {
+        editingController.clear();
+        searchQuery = '';
+        _exclusiveOnly = false;
+        _flatList = false;
+        _types = [];
+        _byName = false;
+        _desc = false;
+      });
+
+  List<Item> get _caughtShown => filteredList
+      .where((element) =>
+          Tracker.isPokemonCaptured(element) == CaptureType.full ||
+          Tracker.isPokemonCaptured(element) == CaptureType.partial)
+      .toList();
+
+  Future<void> _sendToCollection() async {
+    final caught = _caughtShown;
+    final messenger = ScaffoldMessenger.of(context);
+    scaffoldKey.currentState?.closeEndDrawer();
+    await addItems(kCollectionKey, caught);
+    messenger.showSnackBar(SnackBar(
+      content: Text(caught.length == 1
+          ? 'Sent 1 Pokémon to your collection.'
+          : 'Sent ${caught.length} Pokémon to your collection.'),
+    ));
+  }
+
+  Widget _filtersDrawer() {
+    final caught = _caughtShown.length;
+    return DexFiltersDrawer(
+      onClear: _filtering ? _clearFilters : null,
       children: [
-        Expanded(
-          child: Text(
-            title,
-            style: const TextStyle(
-              color: kDexCream,
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
+        DexSearchField(
+          controller: editingController,
+          onChanged: (value) => _change(() => searchQuery = value),
+        ),
+        dexFilterGroup('Type', [
+          for (final type in kTypeOrder)
+            DexTypeFilter(
+              type: type,
+              depth: _types.where((t) => t == type).length,
+              onTap: () => _change(() => _cycleType(type)),
             ),
+        ]),
+        dexFilterGroup('Sort', [
+          DexFilterChip(
+            label: 'Number',
+            pressed: !_byName,
+            onTap: () => _change(() => _byName = false),
           ),
-        ),
-        Switch(
-          value: value,
-          thumbColor: WidgetStateProperty.resolveWith(
-            (states) =>
-                states.contains(WidgetState.selected) ? kDexNavy : kDexCream,
+          DexFilterChip(
+            label: 'Name',
+            pressed: _byName,
+            onTap: () => _change(() => _byName = true),
           ),
-          trackColor: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.selected)
-                ? kDexMint
-                : const Color(0x33FFFFFF),
+          DexFilterChip(
+            label: _desc ? 'Z–A' : 'A–Z',
+            pressed: _desc,
+            onTap: () => _change(() => _desc = !_desc),
           ),
-          trackOutlineColor: const WidgetStatePropertyAll(Color(0x47FFFADE)),
-          onChanged: onChanged,
-        ),
+        ]),
+        dexFilterGroup('Show', [
+          DexFilterSwitch(
+            label: 'Exclusives only',
+            hint: 'Version-exclusive Pokémon',
+            value: _exclusiveOnly,
+            onChanged: (value) => _change(() => _exclusiveOnly = value),
+          ),
+          if (_hasForms)
+            DexFilterSwitch(
+              label: 'Forms as separate entries',
+              hint: 'List each form instead of grouping',
+              value: _flatList,
+              onChanged: (value) => _change(() => _flatList = value),
+            ),
+        ]),
+        dexFilterGroup('Actions', [
+          DexDrawerAction(
+            icon: Icons.move_to_inbox_outlined,
+            label: 'Send caught to Collection',
+            hint: caught == 0
+                ? 'No caught Pokémon in this view'
+                : '$caught shown ${caught == 1 ? 'entry' : 'entries'}',
+            onTap: caught == 0 ? null : _sendToCollection,
+          ),
+          if (kFlags.displayExport)
+            DexDrawerAction(
+              icon: Icons.file_download_outlined,
+              label: 'Export tracker',
+              hint: 'Save a .oak backup file',
+              onTap: () => exportFile(
+                  widget.collection.name, jsonEncode(widget.collection.toJson())),
+            ),
+        ]),
       ],
     );
   }
@@ -619,52 +530,6 @@ class _CaptureTabs extends StatelessWidget {
     return Material(
       color: kDexNavy,
       child: SafeArea(top: false, child: bar),
-    );
-  }
-}
-
-class _FiltersButton extends StatelessWidget {
-  const _FiltersButton({required this.active, required this.onTap});
-
-  final bool active;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: 'Filters',
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(12),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(12),
-          onTap: onTap,
-          child: SizedBox.square(
-            dimension: 44,
-            child: Stack(
-              children: [
-                const Center(
-                  child: Icon(Icons.tune, color: kDexCream, size: 22),
-                ),
-                if (active)
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: kDexMint,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: kDexNavy, width: 2),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:oaks_legacy/components/dex_filters.dart';
 import 'package:oaks_legacy/components/pkm_login.dart';
 import 'package:oaks_legacy/components/pkm_warning_icon.dart';
 import 'package:oaks_legacy/models/enums.dart';
@@ -385,7 +386,7 @@ class _PokedexListScreenState extends State<PokedexListScreen> {
               padding: const EdgeInsets.all(6),
               child: SizedBox.square(
                 dimension: 44,
-                child: _FiltersButton(
+                child: DexFiltersButton(
                   active: _filtering,
                   onTap: () => Scaffold.of(context).openEndDrawer(),
                 ),
@@ -616,9 +617,9 @@ class _PokedexListScreenState extends State<PokedexListScreen> {
                             ),
                           ),
                         ),
-                        _group('Generation', [
+                        dexFilterGroup('Generation', [
                           for (final gen in gens)
-                            _Chip(
+                            DexFilterChip(
                               label: gen,
                               pressed: _gens.contains(gen),
                               onTap: () => update(() => _gens.contains(gen)
@@ -626,26 +627,26 @@ class _PokedexListScreenState extends State<PokedexListScreen> {
                                   : _gens.add(gen)),
                             ),
                         ]),
-                        _group('Type', [
+                        dexFilterGroup('Type', [
                           for (final type in kTypeOrder)
-                            _TypeFilter(
+                            DexTypeFilter(
                               type: type,
                               depth: _types.where((t) => t == type).length,
                               onTap: () => update(() => _cycleType(type)),
                             ),
                         ]),
-                        _group('Sort', [
-                          _Chip(
+                        dexFilterGroup('Sort', [
+                          DexFilterChip(
                             label: 'Number',
                             pressed: !_byName,
                             onTap: () => update(() => _byName = false),
                           ),
-                          _Chip(
+                          DexFilterChip(
                             label: 'Name',
                             pressed: _byName,
                             onTap: () => update(() => _byName = true),
                           ),
-                          _Chip(
+                          DexFilterChip(
                             label: _desc ? 'Z–A' : 'A–Z',
                             pressed: _desc,
                             onTap: () => update(() => _desc = !_desc),
@@ -674,132 +675,6 @@ class _PokedexListScreenState extends State<PokedexListScreen> {
     );
   }
 
-  Widget _group(String title, List<Widget> children) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(title,
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.5)),
-          const SizedBox(height: 6),
-          Wrap(spacing: 8, runSpacing: 8, children: children),
-        ],
-      ),
-    );
-  }
-}
-
-class _FiltersButton extends StatelessWidget {
-  const _FiltersButton({required this.active, required this.onTap});
-
-  final bool active;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: 'Filters',
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(12),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(12),
-          onTap: onTap,
-          child: Stack(
-            children: [
-              const Center(child: Icon(Icons.tune, color: kDexCream, size: 22)),
-              if (active)
-                Positioned(
-                  top: 6,
-                  right: 6,
-                  child: Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: kDexMint,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: kDexNavy, width: 2),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Chip extends StatelessWidget {
-  const _Chip(
-      {required this.label, required this.pressed, required this.onTap});
-
-  final String label;
-  final bool pressed;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: pressed ? kDexConfirm : Colors.black.withValues(alpha: 0.28),
-      borderRadius: BorderRadius.circular(10),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10),
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 40),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            child: Text(
-              label,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: pressed ? kDexConfirmInk : kDexCream,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _TypeFilter extends StatelessWidget {
-  const _TypeFilter(
-      {required this.type, required this.depth, required this.onTap});
-
-  final PokemonType type;
-  final int depth;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final label = depth >= 2 ? '${typeName(type)} only' : typeName(type);
-    return Tooltip(
-      message: label,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: depth == 2 ? const Color(0x29F9F871) : Colors.transparent,
-            border: depth == 0
-                ? Border.all(color: Colors.transparent, width: 3)
-                : Border.all(
-                    color: depth == 2 ? kDexWarn : kDexConfirm, width: 3),
-          ),
-          child: typeIcon(type, 32),
-        ),
-      ),
-    );
-  }
 }
 
 class _DexCard extends StatelessWidget {
