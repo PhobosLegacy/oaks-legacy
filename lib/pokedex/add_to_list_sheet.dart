@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:oaks_legacy/components/catch_card.dart';
+import 'package:oaks_legacy/components/dex_picker.dart';
 import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/models/enums.dart';
 import 'package:oaks_legacy/models/game.dart';
@@ -507,7 +508,7 @@ class _AddToListSheetState extends State<AddToListSheet> {
     return Row(
       children: [
         if (image != null) ...[
-          _pickerIcon(image, 28),
+          dexPickerIcon(image, 28),
           const SizedBox(width: 10),
         ],
         Flexible(child: Text(text, style: style ?? _faceStyle(empty))),
@@ -520,7 +521,7 @@ class _AddToListSheetState extends State<AddToListSheet> {
       : _iconFace(_ball.getImagePath(), _ball.getBallName());
 
   Widget _methodFace() =>
-      _iconFace(_methodIcon(_method), _method.getMethodName(),
+      _iconFace(dexMethodIcon(_method), _method.getMethodName(),
           empty: _method == CaptureMethod.unknown);
 
   Widget _dateFace() {
@@ -568,10 +569,10 @@ class _AddToListSheetState extends State<AddToListSheet> {
       title: 'Poké Ball',
       current: _ball,
       choices: [
-        _Choice(PokeballType.undefined, const Text('Not set')),
+        DexChoice(PokeballType.undefined, const Text('Not set')),
         for (final ball
             in PokeballType.values.where((b) => b != PokeballType.undefined))
-          _Choice(ball, Text(ball.getBallName()), image: ball.getImagePath()),
+          DexChoice(ball, Text(ball.getBallName()), image: ball.getImagePath()),
       ],
     );
     if (value != null) setState(() => _ball = value.value);
@@ -583,8 +584,8 @@ class _AddToListSheetState extends State<AddToListSheet> {
       current: _method,
       choices: [
         for (final method in CaptureMethod.values)
-          _Choice(method, Text(method.getMethodName()),
-              image: _methodIcon(method)),
+          DexChoice(method, Text(method.getMethodName()),
+              image: dexMethodIcon(method)),
       ],
     );
     if (value != null) setState(() => _method = value.value);
@@ -600,9 +601,9 @@ class _AddToListSheetState extends State<AddToListSheet> {
       title: 'Ability',
       current: _ability,
       choices: [
-        _Choice('', const Text('Unknown')),
-        for (final a in abilities) _Choice(a, _abilityText(a, false)),
-        if (hidden.isNotEmpty) _Choice(hidden, _abilityText(hidden, true)),
+        DexChoice('', const Text('Unknown')),
+        for (final a in abilities) DexChoice(a, _abilityText(a, false)),
+        if (hidden.isNotEmpty) DexChoice(hidden, _abilityText(hidden, true)),
       ],
     );
     if (value != null) setState(() => _ability = value.value);
@@ -614,9 +615,9 @@ class _AddToListSheetState extends State<AddToListSheet> {
       title: title,
       current: current,
       choices: [
-        _Choice('', const Text('Not set')),
+        DexChoice('', const Text('Not set')),
         for (final game in Dex.allGames())
-          _Choice(game, Text(game.replaceFirst(RegExp(r'^Pokemon '), '')),
+          DexChoice(game, Text(game.replaceFirst(RegExp(r'^Pokemon '), '')),
               image: '$kImageLocalPrefix${Game.gameIcon(game)}'),
       ],
     );
@@ -629,8 +630,8 @@ class _AddToListSheetState extends State<AddToListSheet> {
       current: _trainer,
       allowNew: true,
       choices: [
-        _Choice('', const Text('Not set')),
-        for (final name in kPreferences.trainerNames) _Choice(name, Text(name)),
+        DexChoice('', const Text('Not set')),
+        for (final name in kPreferences.trainerNames) DexChoice(name, Text(name)),
       ],
     );
     if (value != null) setState(() => _trainer = value.value);
@@ -646,208 +647,12 @@ class _AddToListSheetState extends State<AddToListSheet> {
     if (picked != null) setState(() => _catchDate = picked);
   }
 
-  Future<_Choice<T>?> _openPicker<T>({
+  Future<DexChoice<T>?> _openPicker<T>({
     required String title,
     required T current,
-    required List<_Choice<T>> choices,
+    required List<DexChoice<T>> choices,
     bool allowNew = false,
-  }) {
-    return showDialog<_Choice<T>>(
-      context: context,
-      barrierColor: const Color(0xB8080810),
-      builder: (_) => _PickerDialog<T>(
-        title: title,
-        current: current,
-        choices: choices,
-        allowNew: allowNew,
-      ),
-    );
-  }
-}
-
-String _methodIcon(CaptureMethod method) =>
-    '$kImageLocalPrefix${method.getMethodIcon()}';
-
-/// Bundled assets live under `images/`; everything else is a storage URL.
-Widget _pickerIcon(String path, double size) {
-  Widget fallback(_, __, ___) => SizedBox(width: size);
-  return path.startsWith('images/')
-      ? Image.asset(path, width: size, height: size, errorBuilder: fallback)
-      : dexNetworkImage(path, size);
-}
-
-class _Choice<T> {
-  final T value;
-  final Widget label;
-  final String? image;
-  _Choice(this.value, this.label, {this.image});
-}
-
-class _PickerDialog<T> extends StatefulWidget {
-  const _PickerDialog({
-    required this.title,
-    required this.current,
-    required this.choices,
-    required this.allowNew,
-  });
-
-  final String title;
-  final T current;
-  final List<_Choice<T>> choices;
-  final bool allowNew;
-
-  @override
-  State<_PickerDialog<T>> createState() => _PickerDialogState<T>();
-}
-
-class _PickerDialogState<T> extends State<_PickerDialog<T>> {
-  final _newName = TextEditingController();
-
-  @override
-  void dispose() {
-    _newName.dispose();
-    super.dispose();
-  }
-
-  void _addTrainer() {
-    final name = _newName.text.trim();
-    if (name.isEmpty) return;
-    if (!kPreferences.trainerNames.contains(name)) {
-      kPreferences.trainerNames.add(name);
-      kPreferences.save();
-    }
-    Navigator.pop(context, _Choice<T>(name as T, Text(name)));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
-    return Dialog(
-      backgroundColor: kDexSheet,
-      insetPadding: const EdgeInsets.all(12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-            maxWidth: 420,
-            maxHeight: size.height * 0.8 > 640 ? 640 : size.height * 0.8),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(18, 18, 8, 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(widget.title,
-                        style: const TextStyle(
-                            color: kDexCream,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w800)),
-                  ),
-                  IconButton(
-                    tooltip: 'Close',
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close, color: kDexCream),
-                  ),
-                ],
-              ),
-            ),
-            if (widget.allowNew)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _newName,
-                        style: const TextStyle(color: Colors.white),
-                        inputFormatters: [LengthLimitingTextInputFormatter(24)],
-                        onSubmitted: (_) => _addTrainer(),
-                        decoration: InputDecoration(
-                          isDense: true,
-                          hintText: 'New trainer',
-                          hintStyle: const TextStyle(color: Color(0x73FFFADE)),
-                          filled: true,
-                          fillColor: Colors.white.withValues(alpha: 0.04),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide:
-                                const BorderSide(color: Color(0x2EFFFADE)),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: kDexMint),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    SizedBox(
-                      height: 42,
-                      child: FilledButton(
-                        onPressed: _addTrainer,
-                        style: FilledButton.styleFrom(
-                          backgroundColor: kDexCard,
-                          foregroundColor: kDexCream,
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12)),
-                        ),
-                        child: const Text('Add'),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
-                children: [
-                  for (final choice in widget.choices)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
-                      child: Material(
-                        color: choice.value == widget.current
-                            ? const Color(0x2987D6BC)
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(14),
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(14),
-                          onTap: () => Navigator.pop(context, choice),
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(minHeight: 52),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 8),
-                              child: Row(
-                                children: [
-                                  if (choice.image != null) ...[
-                                    _pickerIcon(choice.image!, 36),
-                                    const SizedBox(width: 12),
-                                  ],
-                                  Expanded(
-                                    child: DefaultTextStyle(
-                                      style: const TextStyle(
-                                          color: kDexCream,
-                                          fontWeight: FontWeight.w800,
-                                          fontSize: 15),
-                                      child: choice.label,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  }) =>
+      showDexPicker<T>(context,
+          title: title, current: current, choices: choices, allowNew: allowNew);
 }

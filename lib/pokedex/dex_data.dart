@@ -272,9 +272,23 @@ class DexData {
 }
 
 class TypeBall extends StatelessWidget {
-  const TypeBall({super.key, this.form, this.size = 280, this.tint = 1});
+  const TypeBall({super.key, this.form, this.size = 280, this.tint = 1})
+      : type1 = null,
+        type2 = null;
+
+  /// Tinted by explicit types, for screens that show an [Item] rather
+  /// than a [DexForm] (the tracker details hero).
+  const TypeBall.types({
+    super.key,
+    required PokemonType this.type1,
+    this.type2,
+    this.size = 280,
+    this.tint = 1,
+  }) : form = null;
 
   final DexForm? form;
+  final PokemonType? type1;
+  final PokemonType? type2;
   final double size;
 
   /// 0 shows the faint untinted ball used behind the Pokédex list,
@@ -286,12 +300,13 @@ class TypeBall extends StatelessWidget {
     final image = Image.asset(kDexBallAsset,
         width: size, height: size, fit: BoxFit.contain);
     final plain = Opacity(opacity: 0.1 * (1 - tint), child: image);
-    if (form == null || tint == 0) {
+    final first = form?.type1 ?? type1;
+    final second = form != null ? form!.type2 : type2;
+    if (first == null || tint == 0) {
       return SizedBox(width: size, height: size, child: plain);
     }
-    final glow = Pokemon.typeColor(form!.type1, false);
-    final glow2 =
-        form!.type2 == null ? glow : Pokemon.typeColor(form!.type2!, false);
+    final glow = Pokemon.typeColor(first, false);
+    final glow2 = second == null ? glow : Pokemon.typeColor(second, false);
     return SizedBox(
       width: size,
       height: size,

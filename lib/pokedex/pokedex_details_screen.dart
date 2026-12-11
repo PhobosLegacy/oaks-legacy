@@ -1,6 +1,5 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
+import 'package:oaks_legacy/components/dex_ui.dart';
 import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/models/game.dart';
 import 'package:oaks_legacy/models/pokemon.dart';
@@ -113,7 +112,7 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
       ),
       body: Stack(
         children: [
-          const Positioned.fill(child: IgnorePointer(child: _CornerBalls())),
+          const Positioned.fill(child: IgnorePointer(child: DexCornerBalls())),
           _content(),
         ],
       ),
@@ -238,7 +237,7 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
               const SizedBox(width: 10),
             ],
             if (form.hasShiny)
-              _ShinyToggle(
+              DexShinyToggle(
                 on: _shiny,
                 onTap: () => setState(() => _shiny = !_shiny),
               ),
@@ -290,7 +289,7 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
     Text big(String text) => Text(text,
         style:
             const TextStyle(color: Colors.white, fontSize: 22, height: 1.15));
-    return _Panel(
+    return DexPanel(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
       child: Wrap(
         alignment: WrapAlignment.center,
@@ -416,11 +415,11 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
     final matchups = _matchupRows();
     return [
       if (extras.isNotEmpty)
-        _Fold(
+        DexFold(
           title: 'Alternative Versions',
           open: _folds['versions'] ?? false,
           onToggle: (v) => setState(() => _folds['versions'] = v),
-          child: _Panel(
+          child: DexPanel(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxHeight: 232),
               child: SingleChildScrollView(
@@ -436,11 +435,11 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
           ),
         ),
       if (EvolutionLine.hasLine(form))
-        _Fold(
+        DexFold(
           title: 'Evolution Line',
           open: _folds['evolution'] ?? false,
           onToggle: (v) => setState(() => _folds['evolution'] = v),
-          child: _Panel(
+          child: DexPanel(
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: EvolutionLine(
               active: form,
@@ -451,7 +450,7 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
           ),
         ),
       if (abilities.isNotEmpty || hidden.isNotEmpty)
-        _Fold(
+        DexFold(
           title: 'Abilities',
           open: _folds['abilities'] ?? false,
           onToggle: (v) => setState(() => _folds['abilities'] = v),
@@ -464,11 +463,11 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
           ),
         ),
       if (matchups.isNotEmpty)
-        _Fold(
+        DexFold(
           title: 'Matchups',
           open: _folds['matchups'] ?? false,
           onToggle: (v) => setState(() => _folds['matchups'] = v),
-          child: _Panel(
+          child: DexPanel(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -477,7 +476,7 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
           ),
         ),
       if (p.games.isNotEmpty)
-        _Fold(
+        DexFold(
           title: 'Available In',
           open: _folds['games'] ?? false,
           onToggle: (v) => setState(() => _folds['games'] = v),
@@ -792,116 +791,6 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
   }
 }
 
-/// The corner half-balls of `BaseBackground`, without its centre ball,
-/// which the detail hero already draws tinted by type.
-class _CornerBalls extends StatelessWidget {
-  const _CornerBalls();
-
-  @override
-  Widget build(BuildContext context) {
-    DecorationImage piece(String file, Alignment alignment) => DecorationImage(
-          scale: 2.5,
-          alignment: alignment,
-          image: AssetImage('${kImagesRoot}background/$file'),
-          colorFilter: ColorFilter.mode(
-            Colors.white.withValues(alpha: 0.2),
-            BlendMode.modulate,
-          ),
-        );
-    return DecoratedBox(
-      decoration:
-          BoxDecoration(image: piece('ball_piece_4.png', Alignment.topLeft)),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-            image: piece('ball_piece.png', Alignment.bottomRight)),
-      ),
-    );
-  }
-}
-
-class _Panel extends StatelessWidget {
-  const _Panel({
-    required this.child,
-    this.padding = const EdgeInsets.all(12),
-  });
-
-  final Widget child;
-  final EdgeInsetsGeometry padding;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      clipBehavior: Clip.antiAlias,
-      padding: padding,
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.04),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: child,
-    );
-  }
-}
-
-class _Fold extends StatelessWidget {
-  const _Fold({
-    required this.title,
-    required this.open,
-    required this.onToggle,
-    required this.child,
-  });
-
-  final String title;
-  final bool open;
-  final ValueChanged<bool> onToggle;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 11),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => onToggle(!open),
-            child: MouseRegion(
-              cursor: SystemMouseCursors.click,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Row(
-                  children: [
-                    Text(title,
-                        style: const TextStyle(
-                            color: kDexCream,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800)),
-                    const SizedBox(width: 8),
-                    AnimatedRotation(
-                      turns: open ? 0 : -0.25,
-                      duration: const Duration(milliseconds: 150),
-                      child: const Icon(Icons.expand_more,
-                          color: kDexCream, size: 20),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 180),
-            alignment: Alignment.topCenter,
-            child: open
-                ? Padding(padding: const EdgeInsets.only(top: 10), child: child)
-                : const SizedBox(width: double.infinity),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _GenderSwitch extends StatelessWidget {
   const _GenderSwitch({required this.female, required this.onTap});
 
@@ -973,76 +862,6 @@ class _GenderSwitch extends StatelessWidget {
                   ],
                 ),
               ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ShinyToggle extends StatelessWidget {
-  const _ShinyToggle({required this.on, required this.onTap});
-
-  final bool on;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: on ? 'Show normal artwork' : 'Show shiny artwork',
-      child: GestureDetector(
-        onTap: onTap,
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          child: Semantics(
-            button: true,
-            toggled: on,
-            label: on ? 'Shiny artwork' : 'Normal artwork',
-            child: SizedBox(
-              width: 40,
-              height: 40,
-              child: Center(
-                child: SizedBox(
-                  width: 36,
-                  height: 36,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Transform.rotate(
-                        angle: math.pi / 4,
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 180),
-                          curve: Curves.easeOutCubic,
-                          width: 26,
-                          height: 26,
-                          decoration: BoxDecoration(
-                            color: on ? kDexWarn : kDexConfirmInk,
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                              color: on
-                                  ? const Color(0xFFFFF6B8)
-                                  : const Color(0x47FFFADE),
-                            ),
-                            boxShadow: [
-                              if (on)
-                                const BoxShadow(
-                                  color: Color(0x80F9F871),
-                                  blurRadius: 12,
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Icon(
-                        Icons.auto_awesome,
-                        size: 15,
-                        color: on ? kDexConfirmInk : const Color(0xD9FFFADE),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
             ),
           ),
         ),
