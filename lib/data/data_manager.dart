@@ -18,7 +18,7 @@ class DataManager {
 
   static getNews() async => kNews = await DatabaseManager.getLatestNews();
 
-  static void setUserPreferences() async {
+  static Future<void> setUserPreferences() async {
     if (isUserLogged) {
       kPreferences = await DatabaseManager.getUserPreferences();
     } else {

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../screens/loading_screen.dart';
+import 'package:oaks_legacy/screens/start_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -23,7 +23,7 @@ class MyApp extends StatelessWidget {
           cardTheme: const CardThemeData(color: Colors.red),
           // scaffoldBackgroundColor: Colors.blueGrey[900],
           scaffoldBackgroundColor: const Color(0xFF1D1E33)),
-      home: const LoadingScreen(),
+      home: const StartScreen(),
     );
   }
 }

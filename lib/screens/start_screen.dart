@@ -6,10 +6,13 @@ import 'package:oaks_legacy/components/pkm_donate.dart';
 import 'package:oaks_legacy/components/pkm_login.dart';
 import 'package:oaks_legacy/components/pkm_news.dart';
 import 'package:oaks_legacy/constants.dart';
+import 'package:oaks_legacy/data/app_startup.dart';
 import 'package:oaks_legacy/item/item_list_screen.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
 import 'package:oaks_legacy/pokedex/pokedex_list_screen.dart';
 import 'package:oaks_legacy/screens/your_trackers.dart';
+import 'package:oaks_legacy/screens/forgotpassword_screen.dart';
+import 'package:oaks_legacy/screens/maintainance_screen.dart';
 import 'preferences_screen.dart';
 
 class StartScreen extends StatefulWidget {
@@ -20,13 +23,61 @@ class StartScreen extends StatefulWidget {
 }
 
 class _StartScreenState extends State<StartScreen> {
+  /// Started once per app session; later visits to this screen (e.g. after
+  /// a password reset) reuse the finished load and show the menu at once.
+  static Future<AppStart>? _boot;
+
+  late Future<AppStart> _ready = _boot ??= startApp();
+  static bool _openedReset = false;
+
+  void _retry() {
+    setState(() {
+      _boot = null;
+      _ready = _boot ??= startApp();
+    });
+  }
+
+  /// A password-reset link opens its screen on top once loading is done.
+  void _openReset(String code) {
+    if (_openedReset) return;
+    _openedReset = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => ForgotPasswordScreen(resetCode: code),
+        ),
+      );
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    return FutureBuilder<AppStart>(
+      future: _ready,
+      builder: (context, snapshot) {
+        final start = snapshot.data;
+        if (start != null && start.maintenance) {
+          return const MaintainanceScreen();
+        }
+        if (start?.resetCode != null) _openReset(start!.resetCode!);
+        return _scaffold(
+          ready: start != null,
+          failed: snapshot.hasError,
+        );
+      },
+    );
+  }
+
+  Widget _scaffold({required bool ready, required bool failed}) {
     final top = MediaQuery.paddingOf(context).top;
+    const fade = Duration(milliseconds: 280);
     return Scaffold(
       backgroundColor: kDexNavy,
       body: Stack(
         children: [
+          // Same spot and size as the web splash in web/index.html.
           const Positioned(
             left: -48,
             top: -36,
@@ -41,47 +92,112 @@ class _StartScreenState extends State<StartScreen> {
               ),
             ),
           ),
-          Column(
-            children: [
-              SizedBox(height: top + 52),
-              const Expanded(child: _HomeMenu()),
-              const Disclaimer(),
-            ],
+          Positioned.fill(
+            child: AnimatedSwitcher(
+              duration: fade,
+              switchInCurve: Curves.easeOut,
+              child: ready
+                  ? Column(
+                      key: const ValueKey('home'),
+                      children: [
+                        SizedBox(height: top + 52),
+                        const Expanded(child: _HomeMenu()),
+                        const Disclaimer(),
+                      ],
+                    )
+                  : failed
+                      ? _LoadError(key: const ValueKey('error'), onRetry: _retry)
+                      : const Center(
+                          key: ValueKey('loading'),
+                          // Matches the web splash ball, so the hand-off from
+                          // the browser to Flutter is seamless.
+                          child: DexSpinningBall(size: 64),
+                        ),
+            ),
           ),
-          Positioned(
-            top: 0,
-            left: 0,
-            child: SafeArea(
-              bottom: false,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 8),
-                child: PkmAccountIcon(
-                  overlay: false,
-                  callBack: () => setState(() {}),
+          if (ready) ...[
+            Positioned(
+              top: 0,
+              left: 0,
+              child: SafeArea(
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 8),
+                  child: PkmAccountIcon(
+                    overlay: false,
+                    callBack: () => setState(() {}),
+                  ),
                 ),
               ),
             ),
-          ),
-          Positioned(
-            top: 0,
-            right: 0,
-            child: SafeArea(
-              bottom: false,
-              child: Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (kFlags.displayNews) const PkmNewsIcon(),
-                    if (loggedUserId != '' && kFlags.displayContactUs)
-                      const PkmContactIcon(),
-                    if (kFlags.displayDonate) const PkmDonateIcon(),
-                  ],
+            Positioned(
+              top: 0,
+              right: 0,
+              child: SafeArea(
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (kFlags.displayNews) const PkmNewsIcon(),
+                      if (loggedUserId != '' && kFlags.displayContactUs)
+                        const PkmContactIcon(),
+                      if (kFlags.displayDonate) const PkmDonateIcon(),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
+          ],
         ],
+      ),
+    );
+  }
+}
+
+class _LoadError extends StatelessWidget {
+  const _LoadError({super.key, required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(kDexBallAsset, width: 64, height: 64),
+            const SizedBox(height: 16),
+            const Text(
+              "Couldn't load Oak's Legacy.",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  color: kDexCream, fontSize: 18, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Check your connection and try again.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: kDexMuted, fontSize: 14),
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: onRetry,
+              style: FilledButton.styleFrom(
+                backgroundColor: kDexConfirm,
+                foregroundColor: kDexConfirmInk,
+                minimumSize: const Size(140, 46),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
+              ),
+              child: const Text('Try again',
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+            ),
+          ],
+        ),
       ),
     );
   }

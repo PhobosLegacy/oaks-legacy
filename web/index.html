@@ -29,10 +29,71 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
+  <meta name="theme-color" content="#1D1E33">
+
   <title>Oak's Legacy</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Start the Poké Ball download before Flutter boots. -->
+  <link rel="preload" as="image" href="assets/images/background/ball_light.png">
+
+  <!--
+    Splash shown while Flutter loads. It matches the start screen's loading
+    state (navy, corner ball piece, 64px ball spinning once per 0.9s at the
+    centre) and is removed on Flutter's first frame, so the hand-off is
+    seamless.
+  -->
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #1D1E33;
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: #1D1E33;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 200ms ease-out;
+    }
+    #splash.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #splash .piece {
+      position: absolute;
+      left: -48px;
+      top: -36px;
+      width: 260px;
+      height: 260px;
+      opacity: 0.07;
+    }
+    #splash .ball {
+      width: 64px;
+      height: 64px;
+      animation: spin 900ms linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
 </head>
 <body>
+  <div id="splash" aria-label="Loading Oak's Legacy" role="progressbar">
+    <img class="piece" src="assets/images/background/ball_piece_4.png" alt="">
+    <img class="ball" src="assets/images/background/ball_light.png" alt="">
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', () => {
+      const splash = document.getElementById('splash');
+      if (!splash) return;
+      splash.classList.add('hidden');
+      setTimeout(() => splash.remove(), 250);
+    });
+  </script>
   <script src="flutter_bootstrap.js" async>
     //  document.addEventListener('touchstart', function (startEvent) { // Ignore multi-touch gestures 
     //   if (startEvent.touches.length > 1) { return; } startEvent.preventDefault(); }, { passive: false });
