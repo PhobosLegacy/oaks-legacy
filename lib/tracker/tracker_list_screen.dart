@@ -1,8 +1,9 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:oaks_legacy/components/dex_filters.dart';
-import 'package:oaks_legacy/components/pkm_grid.dart';
+import 'package:oaks_legacy/components/pkm_scrollbar.dart';
 import 'package:oaks_legacy/components/pkm_login.dart';
 import 'package:oaks_legacy/components/pkm_warning_icon.dart';
 import 'package:oaks_legacy/constants.dart';
@@ -44,6 +45,7 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
   bool _desc = false;
   final TextEditingController editingController = TextEditingController();
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  final ScrollController _gridScroll = ScrollController();
 
   /// Last state known to be persisted, used to roll back a failed save.
   late String _lastSavedPokemons;
@@ -76,6 +78,7 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
   @override
   void dispose() {
     editingController.dispose();
+    _gridScroll.dispose();
     super.dispose();
   }
 
@@ -213,19 +216,38 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
         ),
       );
     }
-    return PkmGrid(
-      scrollbarColor: accent,
-      itemBuilder: (context, index) {
-        return TrackerTile(
-          pokemons: filteredList,
-          trackerInfo: widget.collection.trackerInfo(),
-          indexes: [index],
-          isLowerTile: false,
-          onStateChange: _onTrackerChanged,
-        );
-      },
-      itemCount: filteredList.length,
-    );
+    return LayoutBuilder(builder: (context, box) {
+      // Same responsive grid as the Pokédex: as many columns as fit,
+      // centred and capped at 1180px; one column on phones.
+      const gap = 10.0;
+      final compact = box.maxWidth <= 860;
+      final inner = math.min(box.maxWidth, 1180.0) - 28;
+      final minCard = compact ? 300.0 : 280.0;
+      final columns = math.max(1, ((inner + gap) / (minCard + gap)).floor());
+      final side = math.max(14.0, (box.maxWidth - 1180) / 2 + 14);
+      return PkmScrollbar(
+        scrollController: _gridScroll,
+        thumbColor: accent,
+        child: GridView.builder(
+          controller: _gridScroll,
+          padding: EdgeInsets.fromLTRB(side, 10, side, 24),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            mainAxisSpacing: gap,
+            crossAxisSpacing: gap,
+            mainAxisExtent: compact ? 92 : 112,
+          ),
+          itemCount: filteredList.length,
+          itemBuilder: (context, index) => TrackerTile(
+            pokemons: filteredList,
+            trackerInfo: widget.collection.trackerInfo(),
+            indexes: [index],
+            isLowerTile: false,
+            onStateChange: _onTrackerChanged,
+          ),
+        ),
+      );
+    });
   }
 
   /// The tile has already changed the item in memory: refresh the list,

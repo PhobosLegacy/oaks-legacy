@@ -219,7 +219,7 @@ class _YourTrackersScreenState extends State<YourTrackersScreen> {
 
   Widget _body(List<Tracker> shown) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: kDexMint));
+      return const Center(child: DexSpinningBall(size: 64));
     }
     if (_error != null) {
       return Center(

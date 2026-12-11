@@ -4,6 +4,7 @@ import 'package:oaks_legacy/components/pkm_grid.dart';
 import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/item/item_tile.dart';
 import 'package:oaks_legacy/models/game.dart';
+import 'package:oaks_legacy/pokedex/dex_data.dart' show DexSpinningBall;
 import 'package:oaks_legacy/pokedex/pokedex_tiles.dart';
 import 'package:oaks_legacy/tracker/tracker_details_screen.dart';
 import 'package:oaks_legacy/utils/enum_manager.dart';
@@ -141,7 +142,9 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
                         : (_selectedTab == 0 && collection.isNotEmpty)
                             ? collectionList()
                             : pokedex()
-                    : const CircularProgressIndicator()
+                    : const Expanded(
+                        child: Center(child: DexSpinningBall(size: 64)),
+                      )
               ],
             ),
           ),

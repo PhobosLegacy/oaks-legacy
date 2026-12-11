@@ -7,7 +7,6 @@ class PkmTile extends StatefulWidget {
     required this.mobileContent,
     required this.onTap,
     this.onLongPress,
-    this.inkColor,
     this.isLowerTile = false,
   });
 
@@ -16,10 +15,6 @@ class PkmTile extends StatefulWidget {
   final Widget desktopContent;
   final Widget mobileContent;
   final bool isLowerTile;
-
-  /// When set, the tile uses Material's standard ink ripple/highlight
-  /// (shown on tap and while holding) in this colour.
-  final Color? inkColor;
 
   @override
   State<PkmTile> createState() => _PkmTile();
@@ -33,34 +28,16 @@ class _PkmTile extends State<PkmTile> {
     double width = currentWidth / cardsPerRow - 12.0;
     double height = (cardsPerRow > 1) ? 220 : 110;
 
-    final content =
-        (cardsPerRow > 1) ? widget.desktopContent : widget.mobileContent;
-    final ink = widget.inkColor;
-
-    var stack = ink == null
-        ? GestureDetector(
-            onTap: widget.onTap,
-            onLongPress: widget.onLongPress,
-            child: Card(
-                color: (widget.isLowerTile)
-                    ? const Color(0xFF1D1E33)
-                    : Colors.black26,
-                clipBehavior: Clip.antiAlias,
-                child: content),
-          )
-        : Card(
-            color:
-                (widget.isLowerTile) ? const Color(0xFF1D1E33) : Colors.black26,
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: widget.onTap,
-              onLongPress: widget.onLongPress,
-              splashColor: ink.withValues(alpha: 0.24),
-              highlightColor: ink.withValues(alpha: 0.12),
-              hoverColor: ink.withValues(alpha: 0.06),
-              child: content,
-            ),
-          );
+    var stack = GestureDetector(
+      onTap: widget.onTap,
+      onLongPress: widget.onLongPress,
+      child: Card(
+          color:
+              (widget.isLowerTile) ? const Color(0xFF1D1E33) : Colors.black26,
+          clipBehavior: Clip.antiAlias,
+          child:
+              (cardsPerRow > 1) ? widget.desktopContent : widget.mobileContent),
+    );
 
     return SizedBox(
         width: (widget.isLowerTile) ? width * 0.9 : width,

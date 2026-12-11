@@ -176,7 +176,7 @@ class _TrackerDetailsPageState extends State<TrackerDetailsPage> {
             future: _ready,
             builder: (context, snapshot) {
               if (snapshot.connectionState != ConnectionState.done) {
-                return Center(child: CircularProgressIndicator(color: _accent));
+                return const Center(child: DexSpinningBall(size: 64));
               }
               return _content(_form);
             },
