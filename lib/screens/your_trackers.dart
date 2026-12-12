@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:oaks_legacy/components/dex_toast.dart';
 import 'package:oaks_legacy/components/dex_icon_button.dart';
 import 'package:oaks_legacy/components/pkm_login.dart';
 import 'package:oaks_legacy/components/pkm_warning_icon.dart';
@@ -100,7 +101,7 @@ class _YourTrackersScreenState extends State<YourTrackersScreen> {
     );
     if (confirmed != true || !mounted) return;
     final navigator = Navigator.of(context);
-    final messenger = ScaffoldMessenger.of(context);
+    final toast = DexToast.of(context);
     navigator.push(dexBallLoadingRoute(label: 'Deleting tracker'));
     await WidgetsBinding.instance.endOfFrame;
     try {
@@ -109,7 +110,7 @@ class _YourTrackersScreenState extends State<YourTrackersScreen> {
       _refresh();
     } catch (error) {
       navigator.pop();
-      messenger.showSnackBar(SnackBar(content: Text(error.toString())));
+      toast.show(error.toString(), kind: DexToastKind.error);
     }
   }
 

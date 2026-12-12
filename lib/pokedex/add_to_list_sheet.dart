@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:oaks_legacy/components/dex_toast.dart';
 import 'package:flutter/services.dart';
 import 'package:oaks_legacy/components/catch_card.dart';
 import 'package:oaks_legacy/components/dex_picker.dart';
@@ -36,11 +37,13 @@ Future<bool?> showAddToListSheet(
   required DexForm form,
   required bool shiny,
   required SpriteGender gender,
+  String? destination,
 }) {
   return showDialog<bool>(
     context: context,
     barrierColor: const Color(0xB8080810),
-    builder: (_) => AddToListSheet(form: form, shiny: shiny, gender: gender),
+    builder: (_) => AddToListSheet(
+        form: form, shiny: shiny, gender: gender, destination: destination),
   );
 }
 
@@ -50,11 +53,15 @@ class AddToListSheet extends StatefulWidget {
     required this.form,
     required this.shiny,
     required this.gender,
+    this.destination,
   });
 
   final DexForm form;
   final bool shiny;
   final SpriteGender gender;
+
+  /// List preselected in the sheet (one of [kDexListLabels]' keys).
+  final String? destination;
 
   @override
   State<AddToListSheet> createState() => _AddToListSheetState();
@@ -63,7 +70,7 @@ class AddToListSheet extends StatefulWidget {
 class _AddToListSheetState extends State<AddToListSheet> {
   final _nickname = TextEditingController();
   final _level = TextEditingController();
-  String _destination = kCollectionKey;
+  late String _destination = widget.destination ?? kCollectionKey;
   late PokemonGender _gender;
   PokeballType _ball = PokeballType.undefined;
   late bool _shiny = widget.shiny;
@@ -142,12 +149,10 @@ class _AddToListSheetState extends State<AddToListSheet> {
     items.add(item);
     await saveItems(_destination, items);
     if (!mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
+    final toast = DexToast.of(context);
     Navigator.pop(context, true);
-    messenger.showSnackBar(SnackBar(
-      content: Text(
-          '${widget.form.label} added to ${kDexListLabels[_destination]}.'),
-    ));
+    toast.show('${widget.form.label} added to ${kDexListLabels[_destination]}.',
+        kind: DexToastKind.success);
   }
 
   @override

@@ -351,7 +351,7 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
           widget.tracker.name = name;
           await saveTracker(widget.tracker);
           if (!mounted) return;
-          showSnackbar(context, 'Tracker saved');
+          showSnackbar(context, 'Tracker saved', success: true);
         },
       ),
       IconButton(

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:oaks_legacy/components/dex_toast.dart';
 import 'package:oaks_legacy/components/dex_filters.dart';
 import 'package:oaks_legacy/components/pkm_scrollbar.dart';
 import 'package:oaks_legacy/components/pkm_login.dart';
@@ -289,15 +290,8 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
     widget.callBackAction();
     if (!mounted) return;
     applyFilters();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        backgroundColor: kDexPanel,
-        content: Text(
-          "Couldn't save your change, so it was undone. ($error)",
-          style: const TextStyle(color: kDexCream),
-        ),
-      ),
-    );
+    showDexToast(context, "Couldn't save your change, so it was undone. ($error)",
+        kind: DexToastKind.error);
   }
 
   void _selectTab(int index) {
@@ -365,14 +359,14 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
 
   Future<void> _sendToCollection() async {
     final caught = _caughtShown;
-    final messenger = ScaffoldMessenger.of(context);
+    final toast = DexToast.of(context);
     scaffoldKey.currentState?.closeEndDrawer();
     await addItems(kCollectionKey, caught);
-    messenger.showSnackBar(SnackBar(
-      content: Text(caught.length == 1
-          ? 'Sent 1 Pokémon to your collection.'
-          : 'Sent ${caught.length} Pokémon to your collection.'),
-    ));
+    toast.show(
+        caught.length == 1
+            ? 'Sent 1 Pokémon to your collection.'
+            : 'Sent ${caught.length} Pokémon to your collection.',
+        kind: DexToastKind.success);
   }
 
   Widget _filtersDrawer() {

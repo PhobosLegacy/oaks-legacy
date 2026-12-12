@@ -59,7 +59,7 @@ class _PkmContactIconState extends State<PkmContactIcon> {
 
   Future<void> _send(BuildContext context) async {
     if (selectedValue.isEmpty || message.isEmpty) {
-      showSnackbar(context, 'Both fields needs to be filled.');
+      showSnackbar(context, 'Both fields need to be filled.', error: true);
       return;
     }
     final sent = await sendEmail(selectedValue, message);
@@ -67,6 +67,8 @@ class _PkmContactIconState extends State<PkmContactIcon> {
     showSnackbar(
       context,
       sent ? 'Message sent successfully!' : 'Daily limit reached',
+      success: sent,
+      error: !sent,
     );
     Navigator.pop(context);
   }

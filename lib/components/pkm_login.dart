@@ -144,14 +144,14 @@ class _PkmAccountIconState extends State<PkmAccountIcon> {
       child: SupaEmailAuth(
           // redirectTo: 'https://oaks-legacy.vercel.app/?signup=complete',
           onError: (error) {
-            showSnackbar(context, error.toString());
+            showSnackbar(context, error.toString(), error: true);
           },
           onPasswordResetEmailSent: (_) {
             setState(() {
               logUser(null);
               isLoginBoxVisible = false;
             });
-            showSnackbar(context, 'Reset Password Email sent!');
+            showSnackbar(context, 'Reset password email sent!', success: true);
             widget.callBack!();
           },
           onSignInComplete: (response) {
@@ -166,7 +166,7 @@ class _PkmAccountIconState extends State<PkmAccountIcon> {
               logUser(null);
               isLoginBoxVisible = false;
             });
-            showSnackbar(context, 'Confirmation Email sent!');
+            showSnackbar(context, 'Confirmation email sent!', success: true);
             widget.callBack!();
           },
           // metadataFields: [
@@ -234,7 +234,7 @@ class _PkmAccountIconState extends State<PkmAccountIcon> {
             navigate();
           },
           onError: (error) {
-            showSnackbar(context, error.toString());
+            showSnackbar(context, error.toString(), error: true);
           },
         ),
     );

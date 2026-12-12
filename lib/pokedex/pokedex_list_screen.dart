@@ -12,9 +12,19 @@ import 'package:oaks_legacy/pokedex/dex_data.dart';
 import 'package:oaks_legacy/pokedex/pokedex_details_screen.dart';
 
 class PokedexListScreen extends StatefulWidget {
-  const PokedexListScreen({super.key, required this.pokemons});
+  const PokedexListScreen({
+    super.key,
+    required this.pokemons,
+    this.title = 'Pokédex',
+    this.onPick,
+  });
 
   final List<Pokemon> pokemons;
+  final String title;
+
+  /// Picker mode: tapping a Pokémon (or one of its forms) calls this
+  /// instead of opening its Pokédex page. Used to add to a list.
+  final Future<void> Function(DexForm form)? onPick;
 
   @override
   State<PokedexListScreen> createState() => _PokedexListScreenState();
@@ -151,6 +161,11 @@ class _PokedexListScreenState extends State<PokedexListScreen> {
   }
 
   void _openDetail(DexForm form) {
+    final pick = widget.onPick;
+    if (pick != null) {
+      pick(form);
+      return;
+    }
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => PokedexDetailsPage.form(form: form)),
@@ -365,13 +380,15 @@ class _PokedexListScreenState extends State<PokedexListScreen> {
             if (!isUserLogged) const PkmWarningIcon(),
             InkWell(
               borderRadius: BorderRadius.circular(8),
-              onTap: () =>
-                  Navigator.popUntil(context, (route) => route.isFirst),
-              child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              onTap: widget.onPick != null
+                  ? null
+                  : () =>
+                      Navigator.popUntil(context, (route) => route.isFirst),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 child: Text(
-                  'Pokédex',
-                  style: TextStyle(
+                  widget.title,
+                  style: const TextStyle(
                       color: kDexCream,
                       fontWeight: FontWeight.w800,
                       fontSize: 22),

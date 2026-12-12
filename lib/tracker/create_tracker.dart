@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:oaks_legacy/components/dex_toast.dart';
 import 'package:flutter/services.dart';
 import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/custom_tracker/custom_tracker_creation_screen.dart';
@@ -68,7 +69,7 @@ class _CreateTrackerScreenState extends State<CreateTrackerScreen> {
     );
     if (name == null || name.isEmpty || !mounted) return;
     final navigator = Navigator.of(context);
-    final messenger = ScaffoldMessenger.of(context);
+    final toast = DexToast.of(context);
     final notify = widget.onTrackerCreation;
     final game = _game;
     final dex = _dex;
@@ -82,9 +83,7 @@ class _CreateTrackerScreenState extends State<CreateTrackerScreen> {
       notify(tracker, closeForm: false);
     } catch (error) {
       navigator.pop();
-      messenger.showSnackBar(
-        SnackBar(content: Text(error.toString())),
-      );
+      toast.show(error.toString(), kind: DexToastKind.error);
     }
   }
 
