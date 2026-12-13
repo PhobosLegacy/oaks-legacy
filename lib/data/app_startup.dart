@@ -1,4 +1,6 @@
-import 'package:flutter/services.dart';
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
 import 'package:oaks_legacy/components/pkm_login.dart';
 import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/data/data_manager.dart';
@@ -16,12 +18,26 @@ class AppStart {
   final String? resetCode;
 }
 
+/// Downloads the Pokédex from Supabase storage, so data updates there reach
+/// users without a new app release.
+Future<String> _downloadPokedex() async {
+  final response = await http.get(Uri.parse(kServerPokedexLocation));
+  if (response.statusCode != 200) {
+    throw Exception('Pokédex download failed (${response.statusCode}).');
+  }
+  // Decode explicitly: names contain accents (Pokémon, Flabébé…).
+  return utf8.decode(response.bodyBytes);
+}
+
 /// Loads everything the app needs before the home menu can be used.
 ///
-/// The Pokédex file starts loading straight away, and the network calls
+/// The Pokédex download starts straight away, and the other network calls
 /// run side by side once preferences and Supabase are ready.
 Future<AppStart> startApp() async {
-  final pokedexFile = rootBundle.loadString(kPokedexFileLocation);
+  final pokedexFile = _downloadPokedex();
+  // Maintenance mode returns before awaiting it; don't report that as an
+  // unhandled error. Awaiting it below still throws if it failed.
+  pokedexFile.ignore();
 
   // Shared Preferences and Supabase.
   await DataManager.start();
