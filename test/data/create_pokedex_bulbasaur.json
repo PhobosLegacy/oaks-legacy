@@ -1,66 +1,261 @@
 {
-  "name": "Bulbasaur",
-  "formName": "",
-  "species": "Seed Pokémon",
-  "height": "0.7m",
-  "weight": "6.9kg",
-  "breeding": { "groups": ["Grass", "Monster"], "cycles": "20" },
-  "number": "0001",
-  "ref": "001.0",
-  "type1": "grass",
-  "type2": "poison",
-  "image": ["001-normal-mf.png", "001-shiny-mf.png"],
-  "abilities": ["Overgrow"],
-  "hiddenAbility": "Chlorophyll",
-  "weaknessquarter": ["grass"],
-  "weaknesshalf": ["water", "electric", "fighting", "fairy"],
-  "weaknessnone": [],
-  "weaknessdouble": ["fire", "ice", "flying", "psychic"],
-  "weaknessquadruple": [],
-  "genderRatio": { "male": "87.5", "female": "12.5", "genderless": "0" },
-  "games": [
-    {
-      "name": "Let's Go Pikachu",
-      "dex": "Regional",
-      "number": "001",
-      "shinyLocked": "UNLOCKED",
-      "notes": ""
+    "name": "Bulbasaur",
+    "formName": "",
+    "species": "Seed Pokémon",
+    "height": "0.7m",
+    "weight": "6.9kg",
+    "breeding": {
+        "groups": [
+            "Grass",
+            "Monster"
+        ],
+        "cycles": "20"
     },
-    {
-      "name": "Let's Go Eevee",
-      "dex": "Regional",
-      "number": "001",
-      "shinyLocked": "UNLOCKED",
-      "notes": ""
+    "number": "0001",
+    "ref": "001.0",
+    "type1": "grass",
+    "type2": "poison",
+    "image": [
+        "001-normal-mf.png",
+        "001-shiny-mf.png"
+    ],
+    "abilities": [
+        "Overgrow"
+    ],
+    "hiddenAbility": "Chlorophyll",
+    "weaknessquarter": [
+        "grass"
+    ],
+    "weaknesshalf": [
+        "water",
+        "electric",
+        "fighting",
+        "fairy"
+    ],
+    "weaknessnone": [],
+    "weaknessdouble": [
+        "fire",
+        "ice",
+        "flying",
+        "psychic"
+    ],
+    "weaknessquadruple": [],
+    "genderRatio": {
+        "male": "87.5",
+        "female": "12.5",
+        "genderless": "0"
     },
-    {
-      "name": "Pokemon Scarlet",
-      "dex": "Blueberry",
-      "number": "164",
-      "shinyLocked": "UNLOCKED",
-      "notes": ""
-    },
-    {
-      "name": "Pokemon Violet",
-      "dex": "Blueberry",
-      "number": "164",
-      "shinyLocked": "UNLOCKED",
-      "notes": ""
-    },
-    {
-      "name": "Pokemon Sword",
-      "dex": "Isle of Armor",
-      "number": "068",
-      "shinyLocked": "UNLOCKED",
-      "notes": ""
-    },
-    {
-      "name": "Pokemon Shield",
-      "dex": "Isle of Armor",
-      "number": "068",
-      "shinyLocked": "UNLOCKED",
-      "notes": ""
-    }
-  ],
-  "forms": []
+    "games": [
+        {
+            "name": "Let's Go Pikachu",
+            "dex": "Regional",
+            "number": "001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Let's Go Eevee",
+            "dex": "Regional",
+            "number": "001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Scarlet",
+            "dex": "Blueberry",
+            "number": "164",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Violet",
+            "dex": "Blueberry",
+            "number": "164",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Sword",
+            "dex": "Isle of Armor",
+            "number": "068",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Shield",
+            "dex": "Isle of Armor",
+            "number": "068",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Brilliant Diamond",
+            "dex": "National Dex",
+            "number": "001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Shining Pearl",
+            "dex": "National Dex",
+            "number": "001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Red",
+            "dex": "Regional",
+            "number": "0001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Blue (Int)",
+            "dex": "Regional",
+            "number": "0001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Green (Jp)",
+            "dex": "Regional",
+            "number": "0001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Yellow",
+            "dex": "Regional",
+            "number": "0001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon HOME",
+            "dex": "Full Dex",
+            "number": "0001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Gold",
+            "dex": "Regional",
+            "number": "226",
+            "shinyLocked": "UNLOCKED",
+            "notes": "Trade Only"
+        },
+        {
+            "name": "Pokemon Silver",
+            "dex": "Regional",
+            "number": "226",
+            "shinyLocked": "UNLOCKED",
+            "notes": "Trade Only"
+        },
+        {
+            "name": "Pokemon Crystal",
+            "dex": "Regional",
+            "number": "226",
+            "shinyLocked": "UNLOCKED",
+            "notes": "Trade Only"
+        },
+        {
+            "name": "Pokemon Emerald",
+            "dex": "National Dex",
+            "number": "001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Ruby",
+            "dex": "National Dex",
+            "number": "001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Sapphire",
+            "dex": "National Dex",
+            "number": "001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon FireRed",
+            "dex": "Regional",
+            "number": "001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon FireRed",
+            "dex": "National Dex",
+            "number": "001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon LeafGreen",
+            "dex": "Regional",
+            "number": "001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon LeafGreen",
+            "dex": "National Dex",
+            "number": "001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon HeartGold",
+            "dex": "Regional",
+            "number": "231",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon SoulSilver",
+            "dex": "Regional",
+            "number": "231",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon X",
+            "dex": "Central",
+            "number": "080",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Y",
+            "dex": "Central",
+            "number": "080",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Legends: Z-A",
+            "dex": "Base",
+            "number": "148",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        },
+        {
+            "name": "Pokemon Go",
+            "dex": "Regional",
+            "number": "0001",
+            "shinyLocked": "UNLOCKED",
+            "notes": ""
+        }
+    ],
+    "forms": [],
+    "evolutions": [
+        {
+            "to": "0002",
+            "method": "Level 16"
+        }
+    ],
+    "generation": "1"
 }

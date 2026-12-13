@@ -22,7 +22,7 @@ class BaseBackground extends StatelessWidget {
                 image: const AssetImage(
                     '${kImagesRoot}background/ball_piece_4.png'),
                 colorFilter: ColorFilter.mode(
-                  Colors.white.withOpacity(0.2),
+                  Colors.white.withValues(alpha: 0.2),
                   BlendMode.modulate,
                 ),
               ),
@@ -35,7 +35,7 @@ class BaseBackground extends StatelessWidget {
                       '${kImagesRoot}background/ball_light.png'),
                   scale: 0.5,
                   colorFilter: ColorFilter.mode(
-                    Colors.white.withOpacity(0.2),
+                    Colors.white.withValues(alpha: 0.2),
                     BlendMode.modulate,
                   ),
                 ),
@@ -49,7 +49,7 @@ class BaseBackground extends StatelessWidget {
                     image: const AssetImage(
                         '${kImagesRoot}background/ball_piece.png'),
                     colorFilter: ColorFilter.mode(
-                      Colors.white.withOpacity(0.2),
+                      Colors.white.withValues(alpha: 0.2),
                       BlendMode.modulate,
                     ),
                   ),

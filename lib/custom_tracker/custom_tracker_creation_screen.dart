@@ -1,437 +1,524 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:oaks_legacy/components/dex_filters.dart';
+import 'package:oaks_legacy/components/dex_toast.dart';
 import 'package:oaks_legacy/components/pkm_scrollbar.dart';
-import 'package:oaks_legacy/components/pkm_grid.dart';
-import 'package:oaks_legacy/components/pkm_text_dialog.dart';
 import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/custom_tracker/custom_tracker_tile.dart';
+import 'package:oaks_legacy/models/enums.dart';
+import 'package:oaks_legacy/models/game.dart';
+import 'package:oaks_legacy/models/item.dart';
+import 'package:oaks_legacy/models/pokemon.dart';
 import 'package:oaks_legacy/models/tracker.dart';
-import 'package:oaks_legacy/pokedex/pokedex_tiles.dart';
+import 'package:oaks_legacy/pokedex/dex_data.dart';
+import 'package:oaks_legacy/pokedex/pokedex_list_screen.dart';
+import 'package:oaks_legacy/tracker/create_tracker.dart'
+    show TrackerNameDialog;
 import 'package:oaks_legacy/utils/trackers_manager.dart';
-import 'package:screenshot/screenshot.dart';
-import 'package:zoom_tap_animation/zoom_tap_animation.dart';
-import '../components/app_bar.dart';
-import '../components/base_background.dart';
-import '../components/button_search.dart';
-import '../components/search_bar.dart';
-import '../models/enums.dart';
-import '../models/group.dart';
-import '../models/item.dart';
-import '../models/pokemon.dart';
-import '../utils/items_manager.dart';
 
+/// Builds a custom tracker: pick any Pokémon or forms from the Pokédex,
+/// give each a number, mark shiny or costume, then save.
 class CustomTrackerScreen extends StatefulWidget {
-  final String screenKey = '';
-  final Tracker tracker;
-  final Function(Tracker) onTrackerCreation;
   const CustomTrackerScreen({
     required this.tracker,
     required this.onTrackerCreation,
     super.key,
   });
 
+  final Tracker tracker;
+
+  /// Called once the tracker is saved (the caller closes this screen).
+  final Function(Tracker) onTrackerCreation;
+
   @override
   State<CustomTrackerScreen> createState() => _CustomTrackerScreenState();
 }
 
+enum _Bulk { shinyOn, shinyOff, numberInOrder, removeAll }
+
 class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
-  final controller = ScreenshotController();
-  final gscrollController = ScrollController();
-  String searchQuery = "";
-  int _selectedTab = 0;
-  bool _isSearchOpened = false;
-  CollectionDisplayType displayType = CollectionDisplayType.flatList;
-  List<Item> collection = [];
-  List<FilterType> filters = [];
-  TextEditingController editingController = TextEditingController();
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  bool _dataLoaded = false;
-  List<Pokemon> originalPokedex = [];
-  List<Item> filteredAllItems = [];
-  TextEditingController textEditingController = TextEditingController();
+  final ScrollController _scroll = ScrollController();
+  final TextEditingController _search = TextEditingController();
+  bool _dirty = false;
+  bool _saving = false;
+
+  List<Item> get _items => widget.tracker.pokemons;
 
   @override
-  void initState() {
-    textEditingController.text = widget.tracker.name;
-
-    setState(() {
-      collection = widget.tracker.pokemons;
-      _dataLoaded = true;
-    });
-
-    originalPokedex.addAll(kPokedex.asFlatList());
-    super.initState();
-    // Schedule the openEndDrawer call after the first frame is rendered
-    // WidgetsBinding.instance.addPostFrameCallback((_) {
-    //   scaffoldKey.currentState?.openEndDrawer();
-    // });
+  void dispose() {
+    _scroll.dispose();
+    _search.dispose();
+    super.dispose();
   }
+
+  void _changed([VoidCallback? change]) {
+    setState(() {
+      change?.call();
+      _dirty = true;
+    });
+  }
+
+  List<Item> get _shown {
+    final query = _search.text.trim().toLowerCase();
+    if (query.isEmpty) return _items;
+    final number = int.tryParse(query);
+    return _items.where((item) {
+      if (number != null) {
+        return int.tryParse(item.number) == number ||
+            int.tryParse(item.natDexNumber) == number;
+      }
+      return item.displayName.toLowerCase().contains(query) ||
+          item.name.toLowerCase().contains(query);
+    }).toList();
+  }
+
+  // ---------------------------------------------------------------- adding
+
+  /// A tracker entry for one Pokédex form (its own forms are not included).
+  Item _itemFor(DexForm form) {
+    final item = Item.fromDex(
+      Pokemon.copy(form.pokemon, false),
+      Game(name: 'Unknown', dex: '', number: '', notes: '', shinyLocked: ''),
+      '',
+      useGameDexNumber: true,
+    );
+    // Start from the National Dex number; it can be edited on the card.
+    item.number = item.natDexNumber;
+    item.displayName = form.label;
+    item.currentLocation = 'Unknown';
+    return item;
+  }
+
+  /// Opens the Pokédex as a picker; every pick adds an entry.
+  Future<void> _add() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => PokedexListScreen(
+          pokemons: kPokedex,
+          title: 'Add to ${widget.tracker.name}',
+          onPick: (form) async {
+            if (!mounted) return;
+            _changed(() => _items.add(_itemFor(form)));
+            final count = _items
+                .where((item) => item.ref.startsWith('${form.pokemon.ref}_'))
+                .length;
+            showDexToast(
+              context,
+              count == 1
+                  ? '${form.label} added.'
+                  : '${form.label} added · $count in this tracker.',
+              kind: DexToastKind.success,
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  void _remove(Item item) {
+    final index = _items.indexOf(item);
+    if (index == -1) return;
+    _changed(() => _items.removeAt(index));
+    showDexToast(
+      context,
+      '${item.displayName} removed.',
+      actionLabel: 'Undo',
+      onAction: () {
+        if (!mounted) return;
+        _changed(() => _items.insert(math.min(index, _items.length), item));
+      },
+    );
+  }
+
+  // ------------------------------------------------------------ bulk edits
+
+  Future<void> _bulk(_Bulk action) async {
+    switch (action) {
+      case _Bulk.shinyOn:
+      case _Bulk.shinyOff:
+        final on = action == _Bulk.shinyOn;
+        _changed(() {
+          for (final item in _items) {
+            final has = item.attributes.contains(PokemonAttributes.isShiny);
+            if (has == on) continue;
+            item.attributes = on
+                ? [...item.attributes, PokemonAttributes.isShiny]
+                : item.attributes
+                    .where((a) => a != PokemonAttributes.isShiny)
+                    .toList();
+            try {
+              item.displayImage = item.updateDisplayImage();
+            } catch (_) {}
+          }
+        });
+      case _Bulk.numberInOrder:
+        _changed(() {
+          for (var i = 0; i < _items.length; i++) {
+            _items[i].number = '${i + 1}'.padLeft(3, '0');
+          }
+        });
+      case _Bulk.removeAll:
+        final sure = await _confirm(
+          title: 'Remove all Pokémon?',
+          body: 'This empties the tracker you are building.',
+          confirm: 'Remove all',
+        );
+        if (sure) _changed(_items.clear);
+    }
+  }
+
+  // ------------------------------------------------------- rename & save
+
+  Future<void> _rename() async {
+    final name = await showDialog<String>(
+      context: context,
+      barrierColor: const Color(0x9E080812),
+      builder: (_) => TrackerNameDialog(initial: widget.tracker.name),
+    );
+    if (name != null) _changed(() => widget.tracker.name = name);
+  }
+
+  Future<void> _save() async {
+    if (_saving || _items.isEmpty) return;
+    setState(() => _saving = true);
+    final toast = DexToast.of(context);
+    try {
+      await saveTracker(widget.tracker);
+      _dirty = false;
+      toast.show('${widget.tracker.name} saved.', kind: DexToastKind.success);
+      widget.onTrackerCreation(widget.tracker);
+    } catch (error) {
+      toast.show("Couldn't save the tracker. ($error)",
+          kind: DexToastKind.error);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<bool> _confirm({
+    required String title,
+    required String body,
+    required String confirm,
+  }) async {
+    final result = await showDialog<bool>(
+      context: context,
+      barrierColor: const Color(0x9E080812),
+      builder: (dialogContext) => Dialog(
+        backgroundColor: kDexSheet,
+        insetPadding: const EdgeInsets.all(16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 400),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(title,
+                    style: const TextStyle(
+                        color: kDexCream,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800)),
+                const SizedBox(height: 8),
+                Text(body, style: const TextStyle(color: kDexMuted)),
+                const SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(dialogContext, false),
+                      style: TextButton.styleFrom(foregroundColor: kDexCream),
+                      child: const Text('Keep editing',
+                          style: TextStyle(fontWeight: FontWeight.w700)),
+                    ),
+                    const SizedBox(width: 8),
+                    FilledButton(
+                      onPressed: () => Navigator.pop(dialogContext, true),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFFE5484D),
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12)),
+                      ),
+                      child: Text(confirm,
+                          style: const TextStyle(fontWeight: FontWeight.w800)),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    return result ?? false;
+  }
+
+  // ---------------------------------------------------------------- layout
 
   @override
   Widget build(BuildContext context) {
-    bool isMobile = PkmGrid.getCardsPerRow(context) == 1;
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      key: scaffoldKey,
-      appBar: AppBarBase(
-        title: ZoomTapAnimation(
-          child: GestureDetector(
-            onTap: () {
-              showDialog(
-                context: context,
-                barrierColor: Colors.black87,
-                builder: (BuildContext otContext) {
-                  textEditingController.text = widget.tracker.name;
-                  return PkmTextEditDialog(
-                    title: 'Change Name',
-                    textController: textEditingController,
-                    onChange: () {
-                      setState(() {
-                        widget.tracker.name = textEditingController.text;
-                      });
-                    },
-                  );
-                },
-              );
-            },
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  '${widget.tracker.name} ',
-                  style: const TextStyle(
-                    color: Colors.white,
-                  ),
+    return PopScope(
+      canPop: !_dirty,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final leave = await _confirm(
+          title: 'Discard this tracker?',
+          body: "You haven't saved it yet.",
+          confirm: 'Discard',
+        );
+        if (leave && mounted) Navigator.pop(context);
+      },
+      child: Scaffold(
+        backgroundColor: kDexNavy,
+        appBar: AppBar(
+          backgroundColor: kDexNavy,
+          surfaceTintColor: Colors.transparent,
+          foregroundColor: kDexCream,
+          elevation: 0,
+          centerTitle: true,
+          title: _title(),
+          actions: [
+            if (_items.isNotEmpty) _menu(),
+            Padding(
+              padding: const EdgeInsets.only(right: 10),
+              child: FilledButton(
+                onPressed: _items.isEmpty || _saving ? null : _save,
+                style: FilledButton.styleFrom(
+                  backgroundColor: kDexConfirm,
+                  foregroundColor: kDexConfirmInk,
+                  disabledBackgroundColor: Colors.white.withValues(alpha: 0.08),
+                  disabledForegroundColor: kDexMuted,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12)),
                 ),
-                const Icon(
-                  Icons.edit,
-                  color: Colors.white,
-                  size: 20,
-                ),
-              ],
-            ),
-          ),
-        ),
-        actions: appBarActions(),
-      ),
-      // endDrawer: FiltersSideScreen(
-      //   filters: trackerFilters(),
-      //   onClose: () {
-      //     setState(() => scaffoldKey.currentState!.closeEndDrawer());
-      //   },
-      // ),
-      body: Stack(
-        children: <Widget>[
-          const BaseBackground(),
-          SafeArea(
-            child: Column(
-              children: [
-                Search(
-                  isSearchOpened: _isSearchOpened,
-                  editingController: editingController,
-                  onCloseTap: () => {
-                    setState(
-                      () {
-                        (editingController.text == "")
-                            ? _isSearchOpened = false
-                            : editingController.clear();
-                        searchQuery = "";
-                        applyFilters();
-                      },
-                    )
-                  },
-                  onValueChange: (value) {
-                    searchQuery = value;
-                    applyFilters();
-                  },
-                ),
-                _dataLoaded
-                    ? (_selectedTab == 0 && collection.isEmpty)
-                        ? Expanded(
-                            child: Center(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    "You have no Pokemon in your tracker.",
-                                    style: TextStyle(
-                                      color: Colors.amber,
-                                      fontSize: (isMobile) ? 15 : 30,
-                                    ),
-                                  ),
-                                  Text(
-                                    "Start by clicking on 'Add' below!",
-                                    style: TextStyle(
-                                      color: Colors.amber,
-                                      fontSize: (isMobile) ? 15 : 30,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          )
-                        : (_selectedTab == 0 && collection.isNotEmpty)
-                            ? collectionList()
-                            : pokedex()
-                    : const CircularProgressIndicator()
-              ],
-            ),
-          ),
-        ],
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.check_circle_outline_outlined),
-            label: "My List",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.add_circle),
-            label: "Add",
-          ),
-        ],
-        currentIndex: _selectedTab,
-        backgroundColor: Colors.black26,
-        selectedItemColor: Colors.white,
-        unselectedItemColor: Colors.blueGrey[300]!,
-        onTap: (int index) {
-          setState(
-            () {
-              _selectedTab = index;
-            },
-          );
-        },
-      ),
-    );
-  }
-
-  Widget collectionList() {
-    kPreferences.revealUncaught = true;
-    List<Group> groups;
-    switch (displayType) {
-      case CollectionDisplayType.groupByCurrentGame:
-        groups = groupByCurrentGame(collection);
-        break;
-      case CollectionDisplayType.groupByOriginalGame:
-        groups = groupByOriginGame(collection);
-        break;
-      case CollectionDisplayType.groupByPokemon:
-      default:
-        groups = groupByPokemon(collection);
-        break;
-    }
-
-    return (CollectionDisplayType.flatList == displayType)
-        // FLAT LIST
-        ? Expanded(
-            child: PkmGrid(
-              itemBuilder: (context, index) {
-                return CustomTrackerTile(
-                  isLowerTile: false,
-                  pokemons: collection,
-                  indexes: [index],
-                  trackerInfo: widget.tracker.trackerInfo(),
-                  onStateChange: (pokemon) {
-                    setState(() {
-                      widget.tracker.pokemons.remove(pokemon);
-                    });
-                  },
-                );
-              },
-              itemCount: collection.length,
-            ),
-          )
-        //GROUPED
-        : Expanded(
-            child: PkmScrollbar(
-              scrollController: gscrollController,
-              child: SingleChildScrollView(
-                controller: gscrollController,
-                child: Column(
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
-                    ...groups.map((group) {
-                      return SizedBox(
-                        height: (group.items.length /
-                                    PkmGrid.getCardsPerRow(context))
-                                .ceil() *
-                            270,
-                        child: Column(
-                          children: [
-                            SizedBox(
-                              height: 50,
-                              child: Text(
-                                group.name,
-                                style: const TextStyle(
-                                  fontSize: 35,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                            PkmGrid(
-                              itemBuilder: (context, index) {
-                                return CustomTrackerTile(
-                                  isLowerTile: false,
-                                  pokemons: collection,
-                                  indexes: [index],
-                                  trackerInfo: widget.tracker.trackerInfo(),
-                                  onStateChange: (pokemon) {
-                                    widget.tracker.pokemons.remove(pokemon);
-                                    setState(() {});
-                                  },
-                                );
-                              },
-                              itemCount: group.items.length,
-                            ),
-                          ],
-                        ),
-                      );
-                    }),
-                  ],
-                ),
+                child: const Text('Save',
+                    style: TextStyle(fontWeight: FontWeight.w800)),
               ),
-            ),
-          );
-  }
-
-  void applyFilters() async {
-    (searchQuery == "")
-        ? removeFilters([FilterType.byValue])
-        : addFilter(FilterType.byValue);
-
-    collection = widget.tracker.pokemons;
-    collection = collection.applyAllFilters(filters, searchQuery);
-
-    originalPokedex =
-        originalPokedex.applyAllFilters(filters, searchQuery, null, null);
-    originalPokedex = originalPokedex.asFlatList();
-    setState(() {});
-  }
-
-  void addFilter(FilterType filter) {
-    if (!filters.contains(filter)) filters.add(filter);
-  }
-
-  void removeFilters(List<FilterType> filtersToRemove) {
-    for (var element in filtersToRemove) {
-      filters.remove(element);
-    }
-  }
-
-  List<Widget> appBarActions() {
-    bool isMobile = PkmGrid.getCardsPerRow(context) == 1;
-
-    if (isMobile) {
-      return [
-        SearchButton(
-          onPressed: () {
-            setState(() {
-              _isSearchOpened = !_isSearchOpened;
-            });
-          },
-        ),
-        PopupMenuButton<String>(
-          onSelected: (String result) {
-            if (result == 'ShinyUp') {
-              makeAllShiny();
-            } else if (result == 'Save') {
-              saveCustomTracker();
-            }
-          },
-          itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-            const PopupMenuItem<String>(
-              value: 'ShinyUp',
-              child: Text('Make it all shiny!'),
-            ),
-            const PopupMenuItem<String>(
-              value: 'Save',
-              child: Text('Save'),
             ),
           ],
-          icon: const Icon(
-            Icons.more_vert_outlined,
-            size: 30,
-          ),
-        )
-      ];
-    }
-    return [
-      SearchButton(
-        onPressed: () {
-          setState(() {
-            _isSearchOpened = !_isSearchOpened;
-          });
-        },
-      ),
-      Tooltip(
-        message: 'Make it all shiny!',
-        child: IconButton(
-          icon: const Icon(Icons.auto_awesome),
-          onPressed: () {
-            makeAllShiny();
-          },
         ),
-      ),
-      IconButton(
-        icon: const Icon(Icons.save),
-        onPressed: () {
-          saveCustomTracker();
-        },
-      ),
-    ];
-  }
-
-  makeAllShiny() {
-    setState(() {
-      for (var i = 0; i < widget.tracker.pokemons.length; i++) {
-        Item pkm = widget.tracker.pokemons[i];
-        if (!pkm.attributes.contains(PokemonAttributes.isShiny)) {
-          pkm.attributes.add(PokemonAttributes.isShiny);
-        }
-        pkm.displayImage = pkm.updateDisplayImage();
-      }
-    });
-  }
-
-  saveCustomTracker() async {
-    await saveTracker(widget.tracker);
-    widget.onTrackerCreation(widget.tracker);
-  }
-
-  pokedex() {
-    return Expanded(
-      child: PkmGrid(
-        itemCount: originalPokedex.length,
-        itemBuilder: (context, index) {
-          return PokemonTiles(
-            isLowerTile: false,
-            // pokemons: originalPokedex.take(data.length).toList(),
-            pokemons: originalPokedex,
-            indexes: [index],
-            onTapOverride: (indexes) {
-              Item item = Item.createPlaceholderItem(
-                  indexes, widget.screenKey, originalPokedex);
-              widget.tracker.pokemons.add(item);
-              collection = widget.tracker.pokemons;
-              setState(() {});
-            },
-            button1Icon: Text(
-              widget.tracker.pokemons
-                  .where(
-                    (element) =>
-                        element.ref.substring(0, element.ref.indexOf('_')) ==
-                        originalPokedex[index].ref,
-                  )
-                  .toList()
-                  .length
-                  .toString(),
-              style: const TextStyle(
-                fontSize: 20,
-                color: Colors.white,
+        floatingActionButton: _items.isEmpty
+            ? null
+            : FloatingActionButton.extended(
+                onPressed: _add,
+                backgroundColor: kDexConfirm,
+                foregroundColor: kDexConfirmInk,
+                icon: const Icon(Icons.add),
+                label: const Text('Add Pokémon',
+                    style: TextStyle(fontWeight: FontWeight.w800)),
+              ),
+        body: Stack(
+          children: [
+            const Positioned(
+              left: -48,
+              top: -36,
+              child: IgnorePointer(
+                child: Opacity(
+                  opacity: 0.07,
+                  child: Image(
+                    image: AssetImage('images/background/ball_piece_4.png'),
+                    width: 260,
+                    height: 260,
+                  ),
+                ),
               ),
             ),
-          );
-        },
+            Positioned.fill(child: _items.isEmpty ? _empty() : _list()),
+          ],
+        ),
       ),
     );
+  }
+
+  Widget _title() {
+    final count = _items.length;
+    return Tooltip(
+      message: 'Rename',
+      child: InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: _rename,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: Text(widget.tracker.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            color: kDexCream,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 18)),
+                  ),
+                  const SizedBox(width: 6),
+                  const Icon(Icons.edit, size: 16, color: kDexMuted),
+                ],
+              ),
+              Text(count == 1 ? '1 Pokémon' : '$count Pokémon',
+                  style: const TextStyle(
+                      color: kDexMuted,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _menu() {
+    PopupMenuItem<_Bulk> item(_Bulk value, IconData icon, String label) =>
+        PopupMenuItem<_Bulk>(
+          value: value,
+          child: Row(
+            children: [
+              Icon(icon, size: 20, color: kDexMint),
+              const SizedBox(width: 12),
+              Text(label,
+                  style: const TextStyle(
+                      color: kDexCream, fontWeight: FontWeight.w700)),
+            ],
+          ),
+        );
+    return PopupMenuButton<_Bulk>(
+      tooltip: 'More',
+      color: kDexPanel,
+      icon: const Icon(Icons.more_vert, color: kDexCream),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: const BorderSide(color: Color(0x24FFFADE)),
+      ),
+      onSelected: _bulk,
+      itemBuilder: (_) => [
+        item(_Bulk.shinyOn, Icons.auto_awesome, 'Make all shiny'),
+        item(_Bulk.shinyOff, Icons.auto_awesome_outlined, 'Make none shiny'),
+        item(_Bulk.numberInOrder, Icons.format_list_numbered,
+            'Number in order'),
+        item(_Bulk.removeAll, Icons.delete_outline, 'Remove all'),
+      ],
+    );
+  }
+
+  Widget _empty() {
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Image.asset('images/custom_tracker.png',
+                  width: 88, height: 88, fit: BoxFit.cover),
+            ),
+            const SizedBox(height: 16),
+            const Text('Build your own tracker',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    fontFamily: 'SigmarOne',
+                    color: kDexCream,
+                    fontSize: 24,
+                    height: 1.1)),
+            const SizedBox(height: 8),
+            const Text(
+              'Add any Pokémon or form from the Pokédex, then give each a '
+              'number and mark the shiny or costumed ones.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: kDexMuted, fontSize: 14),
+            ),
+            const SizedBox(height: 18),
+            FilledButton.icon(
+              onPressed: _add,
+              icon: const Icon(Icons.add),
+              label: const Text('Add Pokémon',
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+              style: FilledButton.styleFrom(
+                backgroundColor: kDexConfirm,
+                foregroundColor: kDexConfirmInk,
+                minimumSize: const Size(180, 48),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _list() {
+    final shown = _shown;
+    return LayoutBuilder(builder: (context, box) {
+      const gap = 10.0;
+      final compact = box.maxWidth <= 860;
+      final inner = math.min(box.maxWidth, 1180.0) - 28;
+      final columns = math.max(1, ((inner + gap) / (300 + gap)).floor());
+      final side = math.max(14.0, (box.maxWidth - 1180) / 2 + 14);
+      return PkmScrollbar(
+        scrollController: _scroll,
+        child: CustomScrollView(
+          controller: _scroll,
+          slivers: [
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(side, 8, side, 4),
+              sliver: SliverToBoxAdapter(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    child: DexSearchField(
+                      controller: _search,
+                      hint: 'Search this tracker',
+                      onChanged: (_) => setState(() {}),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            if (shown.isEmpty)
+              const SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(
+                  child: Text('No Pokémon match.',
+                      style: TextStyle(color: kDexMuted, fontSize: 16)),
+                ),
+              )
+            else
+              SliverPadding(
+                // Bottom room so the last row clears the Add button.
+                padding: EdgeInsets.fromLTRB(side, 8, side, 96),
+                sliver: SliverGrid(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    mainAxisSpacing: gap,
+                    crossAxisSpacing: gap,
+                    mainAxisExtent: compact ? 104 : 116,
+                  ),
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      final item = shown[index];
+                      return CustomTrackerTile(
+                        key: ValueKey(item.ref),
+                        item: item,
+                        onChanged: () => _changed(),
+                        onRemove: () => _remove(item),
+                      );
+                    },
+                    childCount: shown.length,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
+    });
   }
 }

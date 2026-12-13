@@ -54,6 +54,12 @@ class Game extends Dex {
         return const Color.fromARGB(255, 232, 232, 97);
       case "Pokemon Legends: Arceus":
         return const Color.fromARGB(255, 232, 232, 214);
+      case "Pokemon Legends: Z-A":
+        return const Color(0xFF8ED44A);
+      case "Pokemon Winds":
+        return const Color.fromARGB(255, 126, 196, 214);
+      case "Pokemon Waves":
+        return const Color.fromARGB(255, 32, 122, 168);
       case "Pokemon Y":
         return const Color.fromARGB(255, 194, 63, 56);
       case "Pokemon X":
@@ -174,6 +180,11 @@ class Game extends Dex {
         return path += "pokemon_ultra_sun.png";
       case "Pokemon Legends: Arceus":
         return path += "pokemon_legends_arceus.png";
+      case "Pokemon Legends: Z-A":
+        return path += "pokemon_legends_za.png";
+      case "Pokemon Winds":
+      case "Pokemon Waves":
+        return path += "colored_ball.png";
       case "Pokemon Omega Ruby":
         return path += "pokemon_omega_ruby.png";
       case "Pokemon Alpha Sapphire":
@@ -295,6 +306,9 @@ class Dex {
       "Pokemon Legends: Arceus",
       "Pokemon Scarlet",
       "Pokemon Violet",
+      "Pokemon Legends: Z-A",
+      "Pokemon Winds",
+      "Pokemon Waves",
       "Pokemon HOME",
     ];
   }
@@ -313,6 +327,12 @@ class Dex {
       case "Pokemon Scarlet":
       case "Pokemon Violet":
         dex.addAll(["Kitakami", "Blueberry", "Vivillons", "Mightiest Mark"]);
+        break;
+      case "Pokemon Legends: Z-A":
+        dex = ["Base", "Hyperspace", "Megas"];
+        break;
+      case "Pokemon Go":
+        dex = ["Regional"];
         break;
       case "Let's Go Pikachu":
       case "Let's Go Eevee":

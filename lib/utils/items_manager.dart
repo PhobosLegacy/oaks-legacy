@@ -19,8 +19,9 @@ addItems(String key, List<Item> items) async {
     if (item.forms.isEmpty) {
       toAddToCollection.add(item);
     } else {
-      item.forms.removeWhere((element) => element.captured == false);
-      toAddToCollection.addAll(item.forms);
+      // Only the caught forms; never edit the source list (a tracker's own
+      // items are passed in, and removing forms there would lose them).
+      toAddToCollection.addAll(item.forms.where((form) => form.captured));
     }
   }
 
@@ -29,7 +30,7 @@ addItems(String key, List<Item> items) async {
         element.ref == pokemon.ref && element.origin == pokemon.origin);
     collection.add(pokemon);
   }
-  saveItems(key, collection);
+  await saveItems(key, collection);
 }
 
 groupByPokemon(List<Item> collection) {

@@ -28,7 +28,7 @@ List<Map<String, dynamic>> itemPokemonPkmSample = [
   {
     "id": "0128",
     "useGameNumber": true,
-    "gender": PokemonGender.male
+    "gender": PokemonGender.maleOnly
   }, //Tauros - Use Game Number True //Form has value //Only male Pokemon
   {
     "id": "0144",
@@ -38,7 +38,7 @@ List<Map<String, dynamic>> itemPokemonPkmSample = [
   {
     "id": "0113",
     "useGameNumber": false,
-    "gender": PokemonGender.female
+    "gender": PokemonGender.femaleOnly
   }, //Chansey - Only female Pokemon
 ];
 

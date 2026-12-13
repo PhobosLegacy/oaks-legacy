@@ -292,7 +292,7 @@ extension Filter on List<Item>? {
 
     for (var pokemon in this!) {
       if (pokemon.forms.isEmpty) {
-        if (containsType(types!, [pokemon.type1, pokemon.type2])) {
+        if (matchesTypes(types!, pokemon)) {
           filtered.add(pokemon);
         }
       } else {
@@ -348,6 +348,16 @@ extension Filter on List<Item>? {
 
     return filtered;
   }
+}
+
+/// Pokédex-style type match: every listed type must be present, and the
+/// same type listed twice means "only that type" (mono-type).
+bool matchesTypes(List<String> wanted, Item pokemon) {
+  final owned = [pokemon.type1.name, if (pokemon.type2 != null) pokemon.type2!.name];
+  if (wanted.length == 2 && wanted[0] == wanted[1]) {
+    return owned.length == 1 && owned[0] == wanted[0];
+  }
+  return wanted.every(owned.contains);
 }
 
 containsType(List<String> filterTypes, List<PokemonType?> pkmTypes) {

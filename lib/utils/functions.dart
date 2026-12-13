@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:file_saver/file_saver.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:oaks_legacy/components/dex_toast.dart';
 import 'package:oaks_legacy/constants.dart';
 
 double getButtonWidth(double width, List<double> widths) {
@@ -41,32 +42,31 @@ Path drawStar(Size size) {
   return path;
 }
 
-void showSnackbar(BuildContext context, String message) {
-  final snackBar = SnackBar(
-    content: Text(message),
-    duration: const Duration(seconds: 3), // Adjust duration as needed
-    action: SnackBarAction(
-      label: 'Close',
-      onPressed: () {
-        // Some code to execute when the action button is pressed
-      },
-    ),
+/// Shows an app toast. Errors stay until closed; everything else hides
+/// itself after a few seconds.
+void showSnackbar(BuildContext context, String message,
+    {bool error = false, bool success = false}) {
+  showDexToast(
+    context,
+    message,
+    kind: error
+        ? DexToastKind.error
+        : success
+            ? DexToastKind.success
+            : DexToastKind.info,
   );
-
-  ScaffoldMessenger.of(context).showSnackBar(snackBar);
 }
 
 Color makeItDarker(Color color, double percent) {
   // Ensure the percentage is between 0 and 1
   percent = percent.clamp(0.0, 1.0);
 
-  // Calculate darker values for each channel
-  int red = (color.red * (1 - percent)).round();
-  int green = (color.green * (1 - percent)).round();
-  int blue = (color.blue * (1 - percent)).round();
-
-  // Create a new Color with the darker values
-  return Color.fromARGB(color.alpha, red, green, blue);
+  // Scale each channel towards black, keeping the alpha.
+  return color.withValues(
+    red: color.r * (1 - percent),
+    green: color.g * (1 - percent),
+    blue: color.b * (1 - percent),
+  );
 }
 
 Future<void> exportFile(String fileName, String content) async {

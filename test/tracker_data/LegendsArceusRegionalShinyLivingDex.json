@@ -2989,8 +2989,8 @@
           ]
         },
         {
-          "name": "Sandy Cloak",
-          "formName": "",
+          "name": "Burmy",
+          "formName": "Sandy Cloak",
           "number": "043",
           "natDexNumber": "0412",
           "ref": "412.1_2cd502e3-8330-4657-87af-01aa65346d4f",
@@ -3026,8 +3026,8 @@
           ]
         },
         {
-          "name": "Trash Cloak",
-          "formName": "",
+          "name": "Burmy",
+          "formName": "Trash Cloak",
           "number": "043",
           "natDexNumber": "0412",
           "ref": "412.2_e8ab506f-cff7-450d-b1bb-3cac73a47f99",
@@ -3138,8 +3138,8 @@
           ]
         },
         {
-          "name": "Sandy Cloak",
-          "formName": "",
+          "name": "Wormadam",
+          "formName": "Sandy Cloak",
           "number": "044",
           "natDexNumber": "0413",
           "ref": "413.1_70891266-f7a3-44d9-8b21-e3361d59ab5f",
@@ -3175,8 +3175,8 @@
           ]
         },
         {
-          "name": "Trash Cloak",
-          "formName": "",
+          "name": "Wormadam",
+          "formName": "Trash Cloak",
           "number": "044",
           "natDexNumber": "0413",
           "ref": "413.2_6f3d1888-8c37-43ca-8226-57efd9fe19c4",

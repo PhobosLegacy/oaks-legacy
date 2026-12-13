@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:oaks_legacy/components/pkm_grid.dart';
+import 'package:intl/intl.dart';
+import 'package:oaks_legacy/components/dex_icon_button.dart';
 import 'package:oaks_legacy/constants.dart';
-import 'package:oaks_legacy/utils/colors.dart';
-import 'package:oaks_legacy/utils/extensions.dart';
-import 'package:zoom_tap_animation/zoom_tap_animation.dart';
+import 'package:oaks_legacy/pokedex/dex_data.dart';
 
-class PkmNewsIcon extends StatefulWidget {
+class PkmNewsIcon extends StatelessWidget {
   final String? resetCode;
 
   const PkmNewsIcon({
@@ -14,181 +13,128 @@ class PkmNewsIcon extends StatefulWidget {
   });
 
   @override
-  State<PkmNewsIcon> createState() => _PkmNewsIconState();
+  Widget build(BuildContext context) {
+    return DexIconButton(
+      icon: Icons.newspaper_outlined,
+      tooltip: 'News',
+      onTap: () {
+        showDialog(
+          context: context,
+          barrierColor: const Color(0x9E080812),
+          builder: (context) => const _NewsDialog(),
+        );
+      },
+    );
+  }
 }
 
-class _PkmNewsIconState extends State<PkmNewsIcon>
-    with TickerProviderStateMixin {
-  bool isHovered = false;
-
-  void onEntered(isHovering) {
-    setState(() {
-      isHovered = isHovering;
-    });
-  }
+class _NewsDialog extends StatelessWidget {
+  const _NewsDialog();
 
   @override
   Widget build(BuildContext context) {
-    bool isMobile = PkmGrid.getCardsPerRow(context) == 1;
-    double iconSize = (isMobile) ? 25 : 40;
-    double textSize = (isMobile) ? 10 : 15;
-    double width = (isMobile) ? MediaQuery.of(context).size.width - 25 : 600;
-    double height = (isMobile) ? 300 : 350;
-    return Padding(
-      padding: const EdgeInsets.all(10.0),
-      child: ZoomTapAnimation(
-        child: GestureDetector(
-          onTap: () {
-            showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return Stack(
+    final height = MediaQuery.sizeOf(context).height;
+    return Dialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      backgroundColor: Colors.transparent,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: 460,
+          maxHeight: height * 0.72,
+        ),
+        child: Material(
+          color: kDexPanel,
+          elevation: 16,
+          shadowColor: Colors.black,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: const BorderSide(color: Color(0x24FFFADE)),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 10, 8, 4),
+                child: Row(
                   children: [
-                    Align(
-                      alignment: Alignment.topRight,
-                      child: Padding(
-                        padding: const EdgeInsets.all(15.0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            boxShadow: [
-                              BoxShadow(
-                                color: cCardShadowColor,
-                                blurRadius: 5,
-                                spreadRadius: 0.5,
-                                offset: const Offset(3, 3),
-                              ),
-                            ],
-                            color: cCardMainColor,
-                            borderRadius: const BorderRadius.all(
-                              Radius.circular(10),
-                            ),
-                          ),
-                          width: width,
-                          height: height,
-                          child: Column(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Text(
-                                  "What's Up",
-                                  style: TextStyle(
-                                    color: cTitleColor,
-                                    fontSize: 20,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                child: ListView.builder(
-                                  itemCount: kNews
-                                      .length, // Number of items in the list
-                                  itemBuilder: (context, index) {
-                                    return Material(
-                                      child: ListTile(
-                                        textColor: cTitleColor,
-                                        tileColor: cCardMainColor,
-                                        leading: Text(
-                                          kNews[index].date.formatDateTime(),
-                                          style: TextStyle(
-                                            fontSize: textSize,
-                                          ),
-                                        ),
-                                        title: Text(
-                                          kNews[index].news,
-                                          style: TextStyle(
-                                            fontSize: textSize,
-                                          ),
-                                        ),
-                                        // color: Colors.black12,
-                                        // child: Padding(
-                                        //   padding: const EdgeInsets.all(5),
-                                        //   child: Row(
-                                        //     children: [
-                                        //       Text(
-                                        //         '${kNews[index].date.formatDateTime()}: ',
-                                        //         style: TextStyle(
-                                        //           color: Colors.white,
-                                        //           fontSize: textSize,
-                                        //         ),
-                                        //       ),
-                                        //       Text(
-                                        //         kNews[index].news,
-                                        //         style: TextStyle(
-                                        //           color: Colors.white,
-                                        //           fontSize: textSize,
-                                        //         ),
-                                        //       ),
-                                        //     ],
-                                        //   ),
-                                        // ),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
+                    const Expanded(
+                      child: Text(
+                        'News',
+                        style: TextStyle(
+                          fontFamily: 'SigmarOne',
+                          color: kDexCream,
+                          fontSize: 26,
+                          height: 1.1,
                         ),
                       ),
                     ),
-                    Align(
-                      alignment: Alignment.topRight,
-                      child: ZoomTapAnimation(
-                        child: GestureDetector(
-                          onTap: () {
-                            Navigator.pop(context);
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.all(15),
-                            child: Icon(
-                              Icons.close,
-                              color: Colors.red,
-                              size: iconSize,
-                            ),
-                          ),
-                        ),
-                      ),
+                    IconButton(
+                      tooltip: 'Close',
+                      onPressed: () => Navigator.pop(context),
+                      icon: const Icon(Icons.close, color: kDexCream),
                     ),
                   ],
-                );
-              },
-            );
-          },
-          child: MouseRegion(
-            onEnter: (event) => onEntered(true),
-            onExit: (event) => onEntered(false),
-            child: Transform.scale(
-              scale: isHovered ? 1.2 : 1.0,
-              child: Stack(
-                children: [
-                  Icon(
-                    Icons.newspaper,
-                    size: iconSize,
-                    color: cIconAltColor,
-                  ),
-                  // Positioned(
-                  //   right: 0,
-                  //   top: 5,
-                  //   child: Container(
-                  //     decoration: new BoxDecoration(
-                  //       color: Colors.red,
-                  //       borderRadius: BorderRadius.circular(7),
-                  //     ),
-                  //     constraints: const BoxConstraints(
-                  //       minWidth: 10,
-                  //       minHeight: 10,
-                  //     ),
-                  //     child: const SizedBox(
-                  //       width: 1,
-                  //       height: 1,
-                  //     ),
-                  //   ),
-                  // ),
-                ],
+                ),
               ),
-            ),
+              if (kNews.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(20, 8, 20, 24),
+                  child: Text(
+                    'Nothing new right now.',
+                    style: TextStyle(color: kDexMuted, fontSize: 15),
+                  ),
+                )
+              else
+                Flexible(
+                  child: ListView.separated(
+                    shrinkWrap: true,
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 18),
+                    itemCount: kNews.length,
+                    separatorBuilder: (_, __) => const Divider(
+                      height: 22,
+                      color: Color(0x14FFFADE),
+                    ),
+                    itemBuilder: (context, index) {
+                      final item = kNews[index];
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _newsDate(item.date),
+                            style: const TextStyle(
+                              color: kDexMint,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            item.news,
+                            style: const TextStyle(
+                              color: kDexCream,
+                              fontSize: 15,
+                              height: 1.35,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+            ],
           ),
         ),
       ),
     );
+  }
+}
+
+String _newsDate(String raw) {
+  try {
+    return DateFormat('d MMM y').format(DateTime.parse(raw).toLocal());
+  } catch (_) {
+    return raw;
   }
 }

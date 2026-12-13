@@ -1,20 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:oaks_legacy/pokedex/dex_data.dart';
 
 class PkmScrollbar extends StatelessWidget {
   const PkmScrollbar({
     super.key,
     required this.scrollController,
     required this.child,
+    this.thumbColor,
   });
 
   final ScrollController scrollController;
   final Widget child;
 
+  /// Defaults to the app mint; tracker screens pass their game accent.
+  final Color? thumbColor;
+
   @override
   Widget build(BuildContext context) {
     return RawScrollbar(
         controller: scrollController,
-        thumbColor: Colors.red,
+        thumbColor: thumbColor ?? kDexMint,
         thickness: 10,
         minThumbLength: 50,
         radius: const Radius.circular(10),

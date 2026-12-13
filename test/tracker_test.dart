@@ -16,7 +16,7 @@ void main() {
     kPokedex = await Pokemon.createPokedex(file);
   });
 
-  group('Tracker_Manager.dart', () async {
+  group('Tracker_Manager.dart', () {
     for (final trackerData in trackers) {
       test('Create Tracker -> ${trackerData['testFileName']}', () async {
         // Arrange

@@ -50,7 +50,7 @@ class ScreenShotButton extends StatelessWidget {
         try {
           imageBytes = await screenshotController.capture();
         } catch (err) {
-          if (context.mounted) showSnackbar(context, err.toString());
+          if (context.mounted) showSnackbar(context, err.toString(), error: true);
         }
 
         if (imageBytes == null) {

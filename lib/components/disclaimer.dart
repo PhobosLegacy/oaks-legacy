@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:oaks_legacy/utils/colors.dart';
+import 'package:oaks_legacy/pokedex/dex_data.dart';
 
 class Disclaimer extends StatelessWidget {
   const Disclaimer({
@@ -9,7 +9,7 @@ class Disclaimer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Padding(
-      padding: EdgeInsets.all(5),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, 10),
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,
@@ -47,11 +47,12 @@ class DisclaimerText extends StatelessWidget {
       fit: BoxFit.scaleDown,
       child: Text(
         text,
-        style: TextStyle(
-            fontSize: 10,
-            color: cWarningTextColor,
-            fontWeight: FontWeight.w300,
-            fontStyle: FontStyle.italic),
+        style: const TextStyle(
+          fontSize: 11,
+          height: 1.35,
+          color: kDexMuted,
+          fontWeight: FontWeight.w400,
+        ),
         textAlign: TextAlign.center,
       ),
     );
