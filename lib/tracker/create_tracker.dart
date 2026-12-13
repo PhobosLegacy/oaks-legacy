@@ -65,7 +65,7 @@ class _CreateTrackerScreenState extends State<CreateTrackerScreen> {
     final name = await showDialog<String>(
       context: context,
       barrierColor: const Color(0x9E080812),
-      builder: (_) => _NameDialog(initial: suggested),
+      builder: (_) => TrackerNameDialog(initial: suggested),
     );
     if (name == null || name.isEmpty || !mounted) return;
     final navigator = Navigator.of(context);
@@ -396,16 +396,17 @@ class _MenuState extends State<_Menu> {
   }
 }
 
-class _NameDialog extends StatefulWidget {
-  const _NameDialog({required this.initial});
+/// Asks for a tracker name; resolves to the trimmed name, or null.
+class TrackerNameDialog extends StatefulWidget {
+  const TrackerNameDialog({super.key, required this.initial});
 
   final String initial;
 
   @override
-  State<_NameDialog> createState() => _NameDialogState();
+  State<TrackerNameDialog> createState() => _NameDialogState();
 }
 
-class _NameDialogState extends State<_NameDialog> {
+class _NameDialogState extends State<TrackerNameDialog> {
   late final TextEditingController _name = TextEditingController(text: widget.initial);
 
   @override

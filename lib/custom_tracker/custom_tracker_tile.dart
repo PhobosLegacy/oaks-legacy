@@ -1,225 +1,172 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:oaks_legacy/components/pkm_tile.dart';
-import 'package:oaks_legacy/components/pkm_image.dart';
 import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/models/enums.dart';
-import 'package:zoom_tap_animation/zoom_tap_animation.dart';
-import '../models/item.dart';
+import 'package:oaks_legacy/models/item.dart';
+import 'package:oaks_legacy/pokedex/dex_data.dart';
 
+/// One entry while building a custom tracker, styled like the other cards.
+///
+/// The number is edited in place (it becomes the entry's number in the
+/// tracker); Shiny and Costume toggle on the card; ✕ removes the entry.
 class CustomTrackerTile extends StatefulWidget {
-  const CustomTrackerTile(
-      {super.key,
-      required this.pokemons,
-      required this.indexes,
-      required this.isLowerTile,
-      required this.trackerInfo,
-      this.onStateChange});
+  const CustomTrackerTile({
+    super.key,
+    required this.item,
+    required this.onChanged,
+    required this.onRemove,
+  });
 
-  final bool isLowerTile;
-  final List<Item> pokemons;
-  final List<int> indexes;
-  final List<String> trackerInfo;
-  final Function(Item)? onStateChange;
+  final Item item;
+
+  /// Called after the number, shiny or costume changes.
+  final VoidCallback onChanged;
+  final VoidCallback onRemove;
 
   @override
-  State<CustomTrackerTile> createState() => _CustomTrackerTile();
+  State<CustomTrackerTile> createState() => _CustomTrackerTileState();
 }
 
-class _CustomTrackerTile extends State<CustomTrackerTile> {
-  TextEditingController textEditingController = TextEditingController();
-  bool isEditEnable = false;
+class _CustomTrackerTileState extends State<CustomTrackerTile> {
+  late final TextEditingController _number =
+      TextEditingController(text: widget.item.number);
+
+  @override
+  void didUpdateWidget(CustomTrackerTile oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Numbers can change from outside (e.g. "Number in order").
+    if (_number.text != widget.item.number) _number.text = widget.item.number;
+  }
+
+  @override
+  void dispose() {
+    _number.dispose();
+    super.dispose();
+  }
+
+  void _toggle(PokemonAttributes attribute) {
+    final item = widget.item;
+    setState(() {
+      // A new list each time: copied items can share the old one.
+      item.attributes = item.attributes.contains(attribute)
+          ? item.attributes.where((a) => a != attribute).toList()
+          : [...item.attributes, attribute];
+      if (attribute == PokemonAttributes.isShiny) {
+        try {
+          item.displayImage = item.updateDisplayImage();
+        } catch (_) {}
+      }
+    });
+    widget.onChanged();
+  }
 
   @override
   Widget build(BuildContext context) {
-    Item pokemon = widget.pokemons.current(widget.indexes);
-    textEditingController.text = pokemon.number;
-    return PkmTile(
-      isLowerTile: widget.isLowerTile,
-      desktopContent: tileContent(pokemon, false),
-      mobileContent: tileContent(pokemon, true),
-      onTap: () => {},
-    );
+    final item = widget.item;
+    return LayoutBuilder(builder: (context, box) {
+      final compact = box.maxHeight < 112;
+      final spriteSize = compact ? 72.0 : 84.0;
+      return Material(
+        color: Colors.black.withValues(alpha: 0.28),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: Color(0x0AFFFFFF)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(4, 6, 4, 8),
+          child: Row(
+            children: [
+              dexSprite('${kImageLocalPrefix}mons/${item.displayImage}',
+                  spriteSize),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.displayName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        fontSize: compact ? 16 : 18,
+                        height: 1.15,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        _numberField(),
+                        const SizedBox(width: 8),
+                        typeIcon(item.type1, compact ? 16 : 18),
+                        if (item.type2 != null) ...[
+                          const SizedBox(width: 3),
+                          typeIcon(item.type2, compact ? 16 : 18),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        _toggleChip(PokemonAttributes.isShiny,
+                            Icons.auto_awesome, 'Shiny', kDexWarn),
+                        const SizedBox(width: 6),
+                        _toggleChip(PokemonAttributes.hasCostume,
+                            Icons.checkroom, 'Costume', kDexMint),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: 'Remove',
+                onPressed: widget.onRemove,
+                icon: const Icon(Icons.close, color: kDexMuted, size: 20),
+              ),
+            ],
+          ),
+        ),
+      );
+    });
   }
 
-  tileContent(Item pokemon, bool isMobileView) {
-    Widget pokeImage = Expanded(
-      flex: 2,
-      child: PkmImage(
-        heroTag: pokemon.ref,
-        image: "mons/${pokemon.displayImage}",
-        shadowOnly: kPreferences.revealUncaught == false &&
-            Item.isCaptured(pokemon) != CaptureType.full,
-      ),
-    );
-
-    //NAME
-    Widget pokeName = Expanded(
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Text(
-          pokemon.displayName,
-          textScaler: const TextScaler.linear(1.3),
-          style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              fontSize: (isMobileView) ? 15 : 30),
-        ),
-      ),
-    );
-
-    //NUMBER
-    Widget pokeNumber = Expanded(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Text(
-            '#',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 25,
-            ),
-          ),
-          SizedBox(
-            width: 60,
-            child: TextField(
-              cursorColor: Colors.amber,
-              decoration: const InputDecoration(
-                enabledBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: Colors.white),
-                ),
-                focusedBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: Colors.amber),
-                ),
-              ),
-              // focusedBorder: ...
-              // border: ...,
-              onChanged: (value) {
-                pokemon.number = textEditingController.text.replaceAll('#', '');
-              },
-              inputFormatters: <TextInputFormatter>[
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(4),
-              ],
-              enabled: true,
-              controller: textEditingController,
-
-              //  textScaler: const TextScaler.linear(1.3),
-              style: TextStyle(
-                  color: Colors.white, fontSize: (isMobileView) ? 12 : 25),
-            ),
-          ),
-        ],
-      ),
-    );
-
-    Widget pokeButtons = //ICONS
-        Expanded(
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          Tooltip(
-            message: 'Pokemon is shiny',
-            child: ZoomTapAnimation(
-              child: GestureDetector(
-                  onTap: () {
-                    if (pokemon.attributes
-                        .contains(PokemonAttributes.isShiny)) {
-                      pokemon.attributes.remove(PokemonAttributes.isShiny);
-                    } else {
-                      pokemon.attributes.add(PokemonAttributes.isShiny);
-                    }
-                    pokemon.displayImage = pokemon.updateDisplayImage();
-                    setState(() {});
-                  },
-                  child:
-                      (pokemon.attributes.contains(PokemonAttributes.isShiny))
-                          ? const Icon(
-                              Icons.auto_awesome,
-                              color: Colors.amber,
-                              size: 30,
-                            )
-                          : const Icon(
-                              Icons.auto_awesome_rounded,
-                              color: Colors.grey,
-                              size: 30,
-                            )
-                  // : Image.network(
-                  //     '$kImageLocalPrefix/icons/box_icon_shiny_01.png',
-                  //     color: Colors.grey,
-                  //     height: 25,
-                  //     width: 25,
-                  //   ),
-                  ),
-            ),
-          ),
-          Tooltip(
-            message: 'Pokemon has costume',
-            child: ZoomTapAnimation(
-              child: GestureDetector(
-                  onTap: () {
-                    if (pokemon.attributes
-                        .contains(PokemonAttributes.hasCostume)) {
-                      pokemon.attributes.remove(PokemonAttributes.hasCostume);
-                    } else {
-                      pokemon.attributes.add(PokemonAttributes.hasCostume);
-                    }
-                    setState(() {});
-                  },
-                  child: (pokemon.attributes
-                          .contains(PokemonAttributes.hasCostume))
-                      ? const Icon(
-                          Icons.yard_rounded,
-                          color: Colors.amber,
-                          size: 30,
-                        )
-                      : const Icon(
-                          Icons.yard_outlined,
-                          color: Colors.grey,
-                          size: 30,
-                        )
-                  // : Image.network(
-                  //     '$kImageLocalPrefix/icons/box_icon_shiny_01.png',
-                  //     color: Colors.grey,
-                  //     height: 25,
-                  //     width: 25,
-                  //   ),
-                  ),
-            ),
-          ),
-        ],
-      ),
-    );
-
+  /// "#" plus a small inline field: the entry's number in this tracker.
+  Widget _numberField() {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        //IMAGE
-        pokeImage,
-
-        Expanded(
-          child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.max,
-              children: [
-                pokeName,
-                pokeNumber,
-                pokeButtons,
-              ]),
-        ),
-
-        //DELETE
-        Expanded(
-          child: Align(
-            alignment: Alignment.topRight,
-            child: IconButton(
-              onPressed: () {
-                markAsCaptured(pokemon);
-              },
-              icon: Icon(
-                Icons.delete,
-                size: (isMobileView) ? 25 : 30,
-                color: Colors.white,
-              ),
+        const Text('#',
+            style: TextStyle(
+                color: kDexMuted, fontSize: 13, fontWeight: FontWeight.w800)),
+        SizedBox(
+          width: 46,
+          child: TextField(
+            controller: _number,
+            keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.done,
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              LengthLimitingTextInputFormatter(4),
+            ],
+            onChanged: (value) {
+              widget.item.number = value;
+              widget.onChanged();
+            },
+            cursorColor: kDexMint,
+            style: const TextStyle(
+                color: kDexCream, fontSize: 13, fontWeight: FontWeight.w800),
+            decoration: const InputDecoration(
+              isDense: true,
+              hintText: '—',
+              hintStyle: TextStyle(color: Color(0x73FFFADE)),
+              contentPadding: EdgeInsets.symmetric(horizontal: 2, vertical: 4),
+              enabledBorder: UnderlineInputBorder(
+                  borderSide: BorderSide(color: Color(0x33FFFADE))),
+              focusedBorder: UnderlineInputBorder(
+                  borderSide: BorderSide(color: kDexMint, width: 2)),
             ),
           ),
         ),
@@ -227,13 +174,34 @@ class _CustomTrackerTile extends State<CustomTrackerTile> {
     );
   }
 
-  markAsCaptured(Item pokemon) {
-    setState(
-      () {
-        pokemon.captured = !pokemon.captured;
-        pokemon.catchDate = (pokemon.captured) ? DateTime.now().toString() : "";
-        widget.onStateChange!(pokemon);
-      },
+  Widget _toggleChip(
+      PokemonAttributes attribute, IconData icon, String label, Color color) {
+    final on = widget.item.attributes.contains(attribute);
+    return Material(
+      color: on ? color.withValues(alpha: 0.18) : Colors.transparent,
+      shape: StadiumBorder(
+        side: BorderSide(
+            color: on ? color.withValues(alpha: 0.8) : const Color(0x24FFFADE)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _toggle(attribute),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 14, color: on ? color : kDexMuted),
+              const SizedBox(width: 4),
+              Text(label,
+                  style: TextStyle(
+                      color: on ? kDexCream : kDexMuted,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800)),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
