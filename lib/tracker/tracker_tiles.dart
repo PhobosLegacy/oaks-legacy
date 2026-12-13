@@ -193,9 +193,19 @@ class _TrackerTile extends State<TrackerTile> {
             ],
           ],
         ),
-        if (notes.isNotEmpty) ...[
+        if (notes.isNotEmpty ||
+            pokemon.attributes.contains(PokemonAttributes.hasCostume)) ...[
           const SizedBox(height: 5),
-          _exclusive(notes),
+          Row(
+            children: [
+              if (notes.isNotEmpty) Flexible(child: _exclusive(notes)),
+              if (notes.isNotEmpty &&
+                  pokemon.attributes.contains(PokemonAttributes.hasCostume))
+                const SizedBox(width: 6),
+              if (pokemon.attributes.contains(PokemonAttributes.hasCostume))
+                _pill('Customized', kDexMint),
+            ],
+          ),
         ],
       ],
     );
@@ -204,6 +214,10 @@ class _TrackerTile extends State<TrackerTile> {
   Widget _exclusive(String notes) {
     final raw = Game.getGameExclusiveBannerColor(notes);
     final color = raw is Color && raw != Colors.black ? raw : kDexWarn;
+    return _pill(notes, color);
+  }
+
+  Widget _pill(String text, Color color) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
@@ -212,7 +226,7 @@ class _TrackerTile extends State<TrackerTile> {
         border: Border.all(color: color.withValues(alpha: 0.7)),
       ),
       child: Text(
-        notes,
+        text,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(

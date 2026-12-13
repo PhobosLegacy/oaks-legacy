@@ -88,12 +88,19 @@ class _CreateTrackerScreenState extends State<CreateTrackerScreen> {
   }
 
   void _makeYourOwn() {
-    final tracker = Tracker.create('Custom', 'Custom', 'Custom', 'Custom', []);
     final navigator = Navigator.of(context);
+    final notify = widget.onTrackerCreation;
     navigator.pop();
     navigator
         .push(MaterialPageRoute(
-          builder: (_) => CustomTrackerScreen(tracker: tracker),
+          builder: (_) => CustomTrackerScreen(
+            tracker: Tracker.custom(),
+            // Once saved, leave the builder and open the new tracker.
+            onTrackerCreation: (tracker) {
+              navigator.pop();
+              notify(tracker, closeForm: false);
+            },
+          ),
         ))
         .then((_) => widget.onClosed?.call());
   }

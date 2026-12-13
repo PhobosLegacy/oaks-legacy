@@ -11,7 +11,6 @@ import 'package:zoom_tap_animation/zoom_tap_animation.dart';
 import '../components/app_bar.dart';
 import '../components/base_background.dart';
 import '../components/button_search.dart';
-import '../components/button_screenshot.dart';
 import '../components/search_bar.dart';
 import '../models/enums.dart';
 import '../models/group.dart';
@@ -24,9 +23,10 @@ import '../utils/trackers_manager.dart';
 class CustomTrackerScreen extends StatefulWidget {
   final String screenKey = '';
   final Tracker tracker;
-
+  final Function(Tracker) onTrackerCreation;
   const CustomTrackerScreen({
     required this.tracker,
+    required this.onTrackerCreation,
     super.key,
   });
 
@@ -49,19 +49,17 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
   List<Pokemon> originalPokedex = [];
   List<Item> filteredAllItems = [];
   TextEditingController textEditingController = TextEditingController();
-  String name = "Custom Name";
 
   @override
   void initState() {
-    textEditingController.text = name;
+    textEditingController.text = widget.tracker.name;
+
     setState(() {
       collection = widget.tracker.pokemons;
       _dataLoaded = true;
     });
 
     originalPokedex.addAll(kPokedex.asFlatList());
-    widget.tracker.pokemons.add(
-        Item.createPlaceholderItem([7], widget.screenKey, originalPokedex));
     super.initState();
     // Schedule the openEndDrawer call after the first frame is rendered
     // WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -83,13 +81,13 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
                 context: context,
                 barrierColor: Colors.black87,
                 builder: (BuildContext otContext) {
-                  textEditingController.text = name;
+                  textEditingController.text = widget.tracker.name;
                   return PkmTextEditDialog(
                     title: 'Change Name',
                     textController: textEditingController,
                     onChange: () {
                       setState(() {
-                        name = textEditingController.text;
+                        widget.tracker.name = textEditingController.text;
                       });
                     },
                   );
@@ -100,7 +98,7 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  '$name ',
+                  '${widget.tracker.name} ',
                   style: const TextStyle(
                     color: Colors.white,
                   ),
@@ -321,6 +319,42 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
   }
 
   List<Widget> appBarActions() {
+    bool isMobile = PkmGrid.getCardsPerRow(context) == 1;
+
+    if (isMobile) {
+      return [
+        SearchButton(
+          onPressed: () {
+            setState(() {
+              _isSearchOpened = !_isSearchOpened;
+            });
+          },
+        ),
+        PopupMenuButton<String>(
+          onSelected: (String result) {
+            if (result == 'ShinyUp') {
+              makeAllShiny();
+            } else if (result == 'Save') {
+              saveCustomTracker();
+            }
+          },
+          itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+            const PopupMenuItem<String>(
+              value: 'ShinyUp',
+              child: Text('Make it all shiny!'),
+            ),
+            const PopupMenuItem<String>(
+              value: 'Save',
+              child: Text('Save'),
+            ),
+          ],
+          icon: const Icon(
+            Icons.more_vert_outlined,
+            size: 30,
+          ),
+        )
+      ];
+    }
     return [
       SearchButton(
         onPressed: () {
@@ -347,60 +381,31 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
         tooltip: 'Save',
         icon: const Icon(Icons.save),
         onPressed: () async {
-          widget.tracker.name = name;
           await saveTracker(widget.tracker);
           if (!mounted) return;
           showSnackbar(context, 'Tracker saved', success: true);
         },
       ),
-      IconButton(
-        icon: const Icon(Icons.more_vert),
-        onPressed: () {},
-      ),
-      if (_selectedTab == 0 && kFlags.screenshot)
-        ScreenShotButton(
-          screenshotController: controller,
-          shouldTrim: collection.length < PkmGrid.getCardsPerRow(context),
-        ),
-      // if (_selectedTab == 0) FiltersButton(scaffoldKey: scaffoldKey),
     ];
   }
 
-  // List<Widget> trackerFilters() {
-  //   return [
-  //     GroupListBy(
-  //       currentDisplay: displayType,
-  //       onDisplaySelected: (newDisplay) {
-  //         setState(() {
-  //           displayType = newDisplay;
-  //           applyFilters();
-  //         });
-  //       },
-  //     ),
-  //   ];
-  // }
+  makeAllShiny() {
+    setState(() {
+      for (var i = 0; i < widget.tracker.pokemons.length; i++) {
+        Item pkm = widget.tracker.pokemons[i];
+        if (!pkm.attributes.contains(PokemonAttributes.isShiny)) {
+          pkm.attributes.add(PokemonAttributes.isShiny);
+        }
+        pkm.displayImage = pkm.updateDisplayImage();
+      }
+    });
+  }
 
-  // This is the Second Tab Bits
-  // pokedex() {
-  //   kPreferences.revealUncaught = true;
-  //   return Expanded(
-  //     child: PkmGrid(
-  //       itemCount: filteredAllItems.length,
-  //       itemBuilder: (context, index) {
-  //         return CustomTrackerTile(
-  //           isLowerTile: false,
-  //           pokemons: filteredAllItems,
-  //           indexes: [index],
-  //           trackerInfo: widget.tracker.trackerInfo(),
-  //           onStateChange: (pokemon) {
-  //             widget.tracker.pokemons.add(pokemon);
-  //             setState(() {});
-  //           },
-  //         );
-  //       },
-  //     ),
-  //   );
-  // }
+  saveCustomTracker() async {
+    await saveTracker(widget.tracker);
+    widget.onTrackerCreation(widget.tracker);
+  }
+
   pokedex() {
     return Expanded(
       child: PkmGrid(
@@ -417,23 +422,6 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
               widget.tracker.pokemons.add(item);
               collection = widget.tracker.pokemons;
               setState(() {});
-              // Navigator.push(
-              //   context,
-              //   MaterialPageRoute(
-              //     builder: (context) {
-              //       return TrackerDetailsPage(
-              //         pokemons: items,
-              //         indexes: const [0],
-              //         onStateChange: () {
-              //           setState(() {
-              //             saveToCollection(items.current([0]));
-              //           });
-              //           showSnackbar(context, '${items[0].name} added.');
-              //         },
-              //       );
-              //     },
-              //   ),
-              // );
             },
             button1Icon: Text(
               widget.tracker.pokemons
@@ -450,14 +438,6 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
                 color: Colors.white,
               ),
             ),
-            // button1OnPressed: (pokemon) => {
-            //   saveToCollection(
-            //     createPlaceholderItem([0], widget.screenKey, [pokemon]),
-            //   ),
-            //   showSnackbar(context, '${pokemon.name} added.'),
-            // },
-            // button2Icon: const Icon(Icons.edit_square, color: Colors.amber),
-            // button2OnPressed: (pokemon) => {print(pokemon.number)},
           );
         },
       ),

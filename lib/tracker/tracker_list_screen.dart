@@ -192,7 +192,9 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
                 ),
               ),
               Text(
-                '${widget.collection.dex}  ${widget.collection.percentage()}%',
+                widget.collection.game == 'Custom'
+                    ? '${widget.collection.percentage()}%'
+                    : '${widget.collection.dex}  ${widget.collection.percentage()}%',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
