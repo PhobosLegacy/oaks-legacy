@@ -22,7 +22,8 @@ void main() {
       // Assert
       expect(kPokedex, isNotNull);
       expect(kPokedex, isNotEmpty);
-      expect(kPokedex.length, equals(1025));
+      // One entry per species: 1025 plus the Gen 10 entries in the data.
+      expect(kPokedex.length, equals(1028));
     });
 
     for (final pokemon in createPokemonPkmSample) {

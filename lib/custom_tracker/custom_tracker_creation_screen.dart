@@ -340,7 +340,6 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
               pkm.displayImage = pkm.updateDisplayImage();
             }
             setState(() {});
-            print('all shiny!');
           },
         ),
       ),

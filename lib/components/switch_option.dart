@@ -31,7 +31,7 @@ class SwitchOption extends StatelessWidget {
           ),
           Switch(
             value: switchValue,
-            activeColor: Colors.green,
+            activeThumbColor: Colors.green,
             onChanged: (bool value) => {onSwitch(value)},
           )
         ],

@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
           appBarTheme: const AppBarTheme(
-            color: Color(0xFF1D1E33),
+            backgroundColor: Color(0xFF1D1E33),
           ),
           drawerTheme: const DrawerThemeData(
             // backgroundColor: Colors.blueGrey[800],

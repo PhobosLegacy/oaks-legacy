@@ -253,31 +253,44 @@ class _YourTrackersScreenState extends State<YourTrackersScreen> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final columns = constraints.maxWidth >= 760 ? 2 : 1;
-        final scale = MediaQuery.textScalerOf(context).scale(1);
-        final extent = (150 * scale).clamp(150.0, 210.0);
+        Widget card(Tracker tracker, {required bool fill}) => _TrackerCard(
+              tracker: tracker,
+              percentage: _percent(tracker),
+              fill: fill,
+              onOpen: () => _open(tracker),
+              onDelete: () => _confirmDelete(tracker),
+            );
+        const padding = EdgeInsets.fromLTRB(16, 12, 16, 32);
+        // One column: each card is as tall as its content.
+        // Two columns: rows share a height that fits the tallest case
+        // (two-line name and "Complete"), so little space is left over.
+        final Widget list = columns == 1
+            ? ListView.separated(
+                padding: padding,
+                itemCount: shown.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 10),
+                itemBuilder: (context, index) =>
+                    card(shown[index], fill: false),
+              )
+            : GridView.builder(
+                padding: padding,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: columns,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  mainAxisExtent: (124 *
+                          MediaQuery.textScalerOf(context).scale(1))
+                      .clamp(124.0, 190.0),
+                ),
+                itemCount: shown.length,
+                itemBuilder: (context, index) =>
+                    card(shown[index], fill: true),
+              );
         return Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 980),
-            child: GridView.builder(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
-                mainAxisSpacing: 10,
-                crossAxisSpacing: 10,
-                mainAxisExtent: extent,
-              ),
-              itemCount: shown.length,
-              itemBuilder: (context, index) {
-                final tracker = shown[index];
-                return _TrackerCard(
-                  tracker: tracker,
-                  percentage: _percent(tracker),
-                  onOpen: () => _open(tracker),
-                  onDelete: () => _confirmDelete(tracker),
-                );
-              },
-            ),
+            child: list,
           ),
         );
       },
@@ -479,10 +492,15 @@ class _TrackerCard extends StatelessWidget {
     required this.percentage,
     required this.onOpen,
     required this.onDelete,
+    this.fill = false,
   });
 
   final Tracker tracker;
   final double percentage;
+
+  /// In a fixed-height grid cell, push the progress bar to the bottom so
+  /// bars line up across a row; otherwise size to the content.
+  final bool fill;
   final VoidCallback onOpen;
   final VoidCallback onDelete;
 
@@ -514,9 +532,10 @@ class _TrackerCard extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 10, 4, 12),
           child: Column(
+            mainAxisSize: fill ? MainAxisSize.max : MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-                Row(
+              Row(
                 children: [
                   if (tracker.game == 'Custom') ...[
                     ClipRRect(
@@ -581,7 +600,8 @@ class _TrackerCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const Spacer(),
+              const SizedBox(height: 10),
+              if (fill) const Spacer(),
               Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: ProgressBar(percentage: percentage),

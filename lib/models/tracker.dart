@@ -199,8 +199,6 @@ class Tracker {
         return true;
       case CaptureType.empty:
         return false;
-      default:
-        return false;
     }
   }
 }

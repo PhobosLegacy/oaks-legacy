@@ -165,7 +165,8 @@ class Pokemon {
       case PokemonGender.genderless:
         genderCode = "-g.";
         break;
-      case PokemonGender.undefinied:
+      // undefined, maleOnly and femaleOnly share the combined sprite.
+      default:
         genderCode = "-mf.";
         break;
     }
@@ -374,8 +375,6 @@ class Pokemon {
         return (!isSecondaryColor)
             ? const Color.fromRGBO(52, 148, 220, 1)
             : const Color.fromRGBO(144, 196, 236, 1);
-      default:
-        throw ("Pokemon Type do not have a primary color defined");
     }
   }
 

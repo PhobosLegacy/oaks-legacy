@@ -165,7 +165,6 @@ class _ToastViewState extends State<_ToastView>
       case DexToastKind.error:
         return Icons.error_outline;
       case DexToastKind.info:
-      default:
         return Icons.info_outline;
     }
   }
@@ -177,7 +176,6 @@ class _ToastViewState extends State<_ToastView>
       case DexToastKind.error:
         return const Color(0xFFFF6B6B);
       case DexToastKind.info:
-      default:
         return kDexMint;
     }
   }

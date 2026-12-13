@@ -61,13 +61,12 @@ Color makeItDarker(Color color, double percent) {
   // Ensure the percentage is between 0 and 1
   percent = percent.clamp(0.0, 1.0);
 
-  // Calculate darker values for each channel
-  int red = (color.red * (1 - percent)).round();
-  int green = (color.green * (1 - percent)).round();
-  int blue = (color.blue * (1 - percent)).round();
-
-  // Create a new Color with the darker values
-  return Color.fromARGB(color.alpha, red, green, blue);
+  // Scale each channel towards black, keeping the alpha.
+  return color.withValues(
+    red: color.r * (1 - percent),
+    green: color.g * (1 - percent),
+    blue: color.b * (1 - percent),
+  );
 }
 
 Future<void> exportFile(String fileName, String content) async {

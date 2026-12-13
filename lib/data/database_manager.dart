@@ -13,7 +13,7 @@ class DatabaseManager {
   static initSupabase() async {
     await Supabase.initialize(
       url: kSupabaseUrl,
-      anonKey: kSupabaseKey,
+      publishableKey: kSupabaseKey,
     );
   }
 

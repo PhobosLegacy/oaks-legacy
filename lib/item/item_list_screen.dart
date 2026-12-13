@@ -1,4 +1,3 @@
-import 'dart:collection';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -219,7 +218,6 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
           // Newest first reads naturally for dates.
           return db.compareTo(da);
         case _Sort.number:
-        default:
           return byNumber(a, b);
       }
     }
@@ -242,8 +240,9 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
   String _gameLabel(String game) => game.replaceFirst(RegExp(r'^Pokemon '), '');
 
   /// Groups keep the current sort order within and between groups.
-  LinkedHashMap<String, List<Item>> _groups(List<Item> list) {
-    final groups = LinkedHashMap<String, List<Item>>();
+  Map<String, List<Item>> _groups(List<Item> list) {
+    // Map literals keep insertion order.
+    final groups = <String, List<Item>>{};
     for (final item in list) {
       final String key;
       switch (_grouping) {
@@ -666,7 +665,6 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
       case CollectionDisplayType.groupByOriginalGame:
         return 'Original game';
       case CollectionDisplayType.flatList:
-      default:
         return 'None';
     }
   }

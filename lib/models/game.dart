@@ -55,7 +55,7 @@ class Game extends Dex {
       case "Pokemon Legends: Arceus":
         return const Color.fromARGB(255, 232, 232, 214);
       case "Pokemon Legends: Z-A":
-        return const Color.fromARGB(255, 88, 72, 168);
+        return const Color(0xFF8ED44A);
       case "Pokemon Winds":
         return const Color.fromARGB(255, 126, 196, 214);
       case "Pokemon Waves":
