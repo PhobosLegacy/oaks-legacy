@@ -140,6 +140,30 @@ void main() {
     }
   });
 
+  test('Pokemon Go can be chosen for a tracker', () async {
+    expect(Dex.availableGames(), contains('Pokemon Go'));
+    expect(Dex.availableDex('Pokemon Go'), ['Regional', 'Megas']);
+    for (final type in Dex.availableTrackerType('Pokemon Go', 'Regional')) {
+      final tracker =
+          await createTracker('', 'Pokemon Go', 'Regional', type, save: false);
+      expect(tracker.pokemons.length, greaterThan(500), reason: type);
+    }
+  });
+
+  test('Dusk Form Lycanroc is an event form in Ultra Sun and Ultra Moon',
+      () async {
+    for (final game in ['Pokemon Ultra Sun', 'Pokemon Ultra Moon']) {
+      final living =
+          await createTracker('', game, 'Regional', 'Living Dex', save: false);
+      final group =
+          living.pokemons.singleWhere((item) => item.natDexNumber == '0745');
+      final dusk =
+          group.forms.singleWhere((form) => form.formName == 'Dusk Form');
+      expect(group.forms.length, 3, reason: game);
+      expect(dusk.game.notes, 'Event', reason: game);
+    }
+  });
+
   test('a living dex shows male and female separately', () async {
     final tracker = await createTracker(
         '', 'Pokemon Scarlet', 'Regional', 'Shiny Living Dex',

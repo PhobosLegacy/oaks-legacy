@@ -160626,6 +160626,48 @@
         "genderRatio": { "male": "50", "female": "50", "genderless": "0" },
         "games": [
           {
+            "name": "Pokemon Ultra Sun",
+            "dex": "Regional",
+            "number": "127",
+            "shinyLocked": "UNLOCKED",
+            "notes": "Event"
+          },
+          {
+            "name": "Pokemon Ultra Sun",
+            "dex": "Melemele Island",
+            "number": "127",
+            "shinyLocked": "UNLOCKED",
+            "notes": "Event"
+          },
+          {
+            "name": "Pokemon Ultra Sun",
+            "dex": "Poni Island",
+            "number": "066",
+            "shinyLocked": "UNLOCKED",
+            "notes": "Event"
+          },
+          {
+            "name": "Pokemon Ultra Moon",
+            "dex": "Regional",
+            "number": "127",
+            "shinyLocked": "UNLOCKED",
+            "notes": "Event"
+          },
+          {
+            "name": "Pokemon Ultra Moon",
+            "dex": "Melemele Island",
+            "number": "127",
+            "shinyLocked": "UNLOCKED",
+            "notes": "Event"
+          },
+          {
+            "name": "Pokemon Ultra Moon",
+            "dex": "Poni Island",
+            "number": "066",
+            "shinyLocked": "UNLOCKED",
+            "notes": "Event"
+          },
+          {
             "name": "Pokemon Scarlet",
             "dex": "Regional",
             "number": "090",
