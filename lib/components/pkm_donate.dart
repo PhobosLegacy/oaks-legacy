@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:oaks_legacy/components/dex_icon_button.dart';
 import 'package:oaks_legacy/constants.dart';
-import 'package:oaks_legacy/data/data_manager.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class PkmDonateIcon extends StatefulWidget {
@@ -14,19 +13,6 @@ class PkmDonateIcon extends StatefulWidget {
 
   @override
   State<PkmDonateIcon> createState() => _PkmDonateIconState();
-}
-
-bool isUserLogged = false;
-bool displayNews = false;
-void logUser(id) {
-  if (id != null) {
-    isUserLogged = true;
-    loggedUserId = id;
-  } else {
-    isUserLogged = false;
-    loggedUserId = '';
-  }
-  DataManager.setUserPreferences();
 }
 
 class _PkmDonateIconState extends State<PkmDonateIcon> {

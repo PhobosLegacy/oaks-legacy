@@ -1,17 +1,15 @@
-import 'dart:convert';
-
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:oaks_legacy/components/dex_toast.dart';
 import 'package:flutter/services.dart';
 import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/custom_tracker/custom_tracker_creation_screen.dart';
+import 'package:oaks_legacy/data/catalog.dart';
 import 'package:oaks_legacy/models/game.dart';
 import 'package:oaks_legacy/models/tracker.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
 import 'package:oaks_legacy/utils/functions.dart';
 import 'package:oaks_legacy/utils/trackers_manager.dart';
-import 'package:uuid/uuid.dart';
 
 class CreateTrackerScreen extends StatefulWidget {
   const CreateTrackerScreen({
@@ -53,7 +51,7 @@ class _CreateTrackerScreenState extends State<CreateTrackerScreen> {
   void _pickDex(String value) {
     setState(() {
       _dex = value;
-      _types = Dex.availableTrackerType(value);
+      _types = Dex.availableTrackerType(_game, value);
       _type = '';
     });
   }
@@ -83,7 +81,7 @@ class _CreateTrackerScreenState extends State<CreateTrackerScreen> {
       notify(tracker, closeForm: false);
     } catch (error) {
       navigator.pop();
-      toast.show(error.toString(), kind: DexToastKind.error);
+      toast.show(errorText(error), kind: DexToastKind.error);
     }
   }
 
@@ -106,12 +104,15 @@ class _CreateTrackerScreenState extends State<CreateTrackerScreen> {
   }
 
   Future<void> _import() async {
-    final data = await importFile();
-    if (data.isEmpty) return;
-    final tracker = Tracker.fromJson(json.decode(data));
-    tracker.ref = kTrackerPrefix + const Uuid().v4().toString();
-    await saveTracker(tracker);
-    widget.onTrackerCreation(tracker, closeForm: true);
+    final toast = DexToast.of(context);
+    try {
+      final data = await importFile();
+      if (data.isEmpty) return;
+      final tracker = await importTracker(data);
+      if (mounted) widget.onTrackerCreation(tracker, closeForm: true);
+    } catch (error) {
+      toast.show(errorText(error), kind: DexToastKind.error);
+    }
   }
 
   @override
@@ -182,7 +183,7 @@ class _CreateTrackerScreenState extends State<CreateTrackerScreen> {
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
             ),
           ),
-          if (kFlags.displayImport) ...[
+          if (kFlags.export) ...[
             const SizedBox(height: 8),
             TextButton(
               onPressed: _import,
@@ -235,20 +236,16 @@ class _GameLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final icon = Game.gameIcon(game);
-    final path = icon is String && icon.contains('.') ? icon : null;
     return Row(
       children: [
-        if (path != null) ...[
-          Image.network(
-            '$kImageLocalPrefix$path',
-            width: 28,
-            height: 28,
-            fit: BoxFit.contain,
-            errorBuilder: (_, __, ___) => const SizedBox(width: 28, height: 28),
-          ),
-          const SizedBox(width: 10),
-        ],
+        Image.network(
+          Catalog.current.gameImage(game),
+          width: 28,
+          height: 28,
+          fit: BoxFit.contain,
+          errorBuilder: (_, __, ___) => const SizedBox(width: 28, height: 28),
+        ),
+        const SizedBox(width: 10),
         Expanded(
           child: Text(
             game,

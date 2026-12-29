@@ -1,34 +1,17 @@
+/// Parts of the app the backend can switch off.
 class Flags {
-  bool underMaintenance;
-  bool screenshot;
-  bool displayNews;
-  bool displayContactUs;
-  bool displayDonate;
-  bool displayExport;
-  bool displayImport;
-  bool displayCustomTracker;
+  const Flags({this.news = true, this.contact = true, this.export = true, this.screenshot = false});
 
-  Flags({
-    required this.underMaintenance,
-    required this.screenshot,
-    required this.displayNews,
-    required this.displayContactUs,
-    required this.displayDonate,
-    required this.displayExport,
-    required this.displayImport,
-    required this.displayCustomTracker,
-  });
+  final bool news;
+  final bool contact;
+  final bool export;
 
-  factory Flags.fromDataBase(Map<String, dynamic> record) {
-    return Flags(
-      underMaintenance: record['underMaintenance'],
-      screenshot: record['screenshot'],
-      displayNews: record['displayNews'],
-      displayContactUs: record['displayContactUs'],
-      displayDonate: record['displayDonate'],
-      displayExport: record['displayExport'],
-      displayImport: record['displayImport'],
-      displayCustomTracker: record['displayCustomTracker'],
-    );
-  }
+  /// Not offered yet.
+  final bool screenshot;
+
+  Flags.fromJson(Map<String, dynamic> json)
+      : news = json['news'] ?? true,
+        contact = json['contact'] ?? true,
+        export = json['export'] ?? true,
+        screenshot = json['screenshot'] ?? false;
 }

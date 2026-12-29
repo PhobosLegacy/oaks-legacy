@@ -71,3 +71,6 @@ build/
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
 .vercel
 .flutter-plugins-dependencies
+# Local app settings
+env/*.json
+!env/*.example.json

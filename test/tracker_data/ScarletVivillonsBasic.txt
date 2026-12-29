@@ -1,0 +1,19 @@
+# | 0666 | Vivillon | form=Icy Snow Pattern | shows=Icy Snow Pattern | bug/flying
+# | 0666 | Vivillon | form=Polar Pattern | shows=Polar Pattern | bug/flying
+# | 0666 | Vivillon | form=Tundra Pattern | shows=Tundra Pattern | bug/flying
+# | 0666 | Vivillon | form=Continental Pattern | shows=Continental Pattern | bug/flying
+# | 0666 | Vivillon | form=Garden Pattern | shows=Garden Pattern | bug/flying
+# | 0666 | Vivillon | form=Elegant Pattern | shows=Elegant Pattern | bug/flying
+# | 0666 | Vivillon | form=Meadow Pattern | shows=Meadow Pattern | bug/flying
+# | 0666 | Vivillon | form=Modern Pattern | shows=Modern Pattern | bug/flying
+# | 0666 | Vivillon | form=Marine Pattern | shows=Marine Pattern | bug/flying
+# | 0666 | Vivillon | form=Archipelago Pattern | shows=Archipelago Pattern | bug/flying
+# | 0666 | Vivillon | form=High Plains Pattern | shows=High Plains Pattern | bug/flying
+# | 0666 | Vivillon | form=Sandstorm Pattern | shows=Sandstorm Pattern | bug/flying
+# | 0666 | Vivillon | form=River Pattern | shows=River Pattern | bug/flying
+# | 0666 | Vivillon | form=Monsoon Pattern | shows=Monsoon Pattern | bug/flying
+# | 0666 | Vivillon | form=Savanna Pattern | shows=Savanna Pattern | bug/flying
+# | 0666 | Vivillon | form=Sun Pattern | shows=Sun Pattern | bug/flying
+# | 0666 | Vivillon | form=Ocean Pattern | shows=Ocean Pattern | bug/flying
+# | 0666 | Vivillon | form=Jungle Pattern | shows=Jungle Pattern | bug/flying
+# | 0666 | Vivillon | form=Fancy Pattern | shows=Fancy Pattern | bug/flying

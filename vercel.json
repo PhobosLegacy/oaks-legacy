@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/__/auth/:path*",
+      "destination": "https://daedalus-apps.firebaseapp.com/__/auth/:path*"
+    }
+  ]
+}

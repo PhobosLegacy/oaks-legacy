@@ -9,12 +9,12 @@ import 'package:oaks_legacy/custom_tracker/custom_tracker_tile.dart';
 import 'package:oaks_legacy/models/enums.dart';
 import 'package:oaks_legacy/models/game.dart';
 import 'package:oaks_legacy/models/item.dart';
-import 'package:oaks_legacy/models/pokemon.dart';
 import 'package:oaks_legacy/models/tracker.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
 import 'package:oaks_legacy/pokedex/pokedex_list_screen.dart';
 import 'package:oaks_legacy/tracker/create_tracker.dart'
     show TrackerNameDialog;
+import 'package:oaks_legacy/utils/functions.dart';
 import 'package:oaks_legacy/utils/trackers_manager.dart';
 
 /// Builds a custom tracker: pick any Pokémon or forms from the Pokédex,
@@ -78,15 +78,11 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
   /// A tracker entry for one Pokédex form (its own forms are not included).
   Item _itemFor(DexForm form) {
     final item = Item.fromDex(
-      Pokemon.copy(form.pokemon, false),
-      Game(name: 'Unknown', dex: '', number: '', notes: '', shinyLocked: ''),
-      '',
-      useGameDexNumber: true,
+      form.pokemon.withForms(const []),
+      Game.none(),
     );
-    // Start from the National Dex number; it can be edited on the card.
-    item.number = item.natDexNumber;
-    item.displayName = form.label;
-    item.currentLocation = 'Unknown';
+    // Starts with the National Dex number; it can be edited on the card.
+    item.label = form.label;
     return item;
   }
 
@@ -102,7 +98,7 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
             if (!mounted) return;
             _changed(() => _items.add(_itemFor(form)));
             final count = _items
-                .where((item) => item.ref.startsWith('${form.pokemon.ref}_'))
+                .where((item) => item.slug == form.pokemon.slug)
                 .length;
             showDexToast(
               context,
@@ -148,9 +144,6 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
                 : item.attributes
                     .where((a) => a != PokemonAttributes.isShiny)
                     .toList();
-            try {
-              item.displayImage = item.updateDisplayImage();
-            } catch (_) {}
           }
         });
       case _Bulk.numberInOrder:
@@ -190,7 +183,7 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
       toast.show('${widget.tracker.name} saved.', kind: DexToastKind.success);
       widget.onTrackerCreation(widget.tracker);
     } catch (error) {
-      toast.show("Couldn't save the tracker. ($error)",
+      toast.show("Couldn't save the tracker. (${errorText(error)})",
           kind: DexToastKind.error);
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -506,7 +499,7 @@ class _CustomTrackerScreenState extends State<CustomTrackerScreen> {
                     (context, index) {
                       final item = shown[index];
                       return CustomTrackerTile(
-                        key: ValueKey(item.ref),
+                        key: ValueKey(item.id),
                         item: item,
                         onChanged: () => _changed(),
                         onRemove: () => _remove(item),

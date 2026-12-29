@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:oaks_legacy/components/catch_card.dart';
 import 'package:oaks_legacy/constants.dart';
+import 'package:oaks_legacy/data/catalog.dart';
 import 'package:oaks_legacy/models/enums.dart';
-import 'package:oaks_legacy/models/game.dart';
 import 'package:oaks_legacy/models/item.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
 
@@ -54,9 +54,8 @@ class ItemTile extends StatelessWidget {
             child: Row(
               children: [
                 Hero(
-                  tag: item.ref,
-                  child: dexSprite(
-                      '${kImageLocalPrefix}mons/${item.displayImage}',
+                  tag: item.id,
+                  child: dexNetworkImage(item.imageUrl,
                       spriteSize),
                 ),
                 const SizedBox(width: 6),
@@ -231,7 +230,7 @@ class ItemTile extends StatelessWidget {
               dimension: 22,
               child: hasGame
                   ? dexNetworkImage(
-                      '$kImageLocalPrefix${Game.gameIcon(game)}', 22)
+                      Catalog.current.gameImage(game), 22)
                   : _emptySlot(circle: false),
             ),
           ),

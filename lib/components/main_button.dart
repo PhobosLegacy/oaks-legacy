@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:oaks_legacy/constants.dart';
+import 'package:oaks_legacy/data/catalog.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
 
 class MainScreenButton extends StatefulWidget {
@@ -56,7 +56,7 @@ class _MainScreenButtonState extends State<MainScreenButton> {
                 padding: const EdgeInsets.fromLTRB(6, 8, 14, 8),
                 child: Row(
                   children: [
-                    dexNetworkImage('$kImageLocalPrefix${widget.image}', 84),
+                    dexNetworkImage(Catalog.current.image(widget.image), 84),
                     const SizedBox(width: 4),
                     Expanded(
                       child: Column(

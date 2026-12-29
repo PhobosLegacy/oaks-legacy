@@ -3,48 +3,41 @@ import 'package:oaks_legacy/models/preferences.dart';
 import 'package:oaks_legacy/models/flag.dart';
 import 'models/pokemon.dart';
 
-const String kSupabaseUrl = 'https://gfoeebribnlwseyepwlx.supabase.co';
-const String kSupabaseKey =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdmb2VlYnJpYm5sd3NleWVwd2x4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MTA3NTEwMTQsImV4cCI6MjAyNjMyNzAxNH0.x8KDWj1iJe3Wo24Br-xfsbRVAcHQdCQUyDS6QBqKHgo';
-const String kPokedexFileLocation = 'data/pokedex.json';
+/// The backend (Blowar's BFF). Set with --dart-define-from-file, see README.
+const String kApiUrl =
+    String.fromEnvironment('API_URL', defaultValue: 'http://localhost:3000');
+const String kApiKey = String.fromEnvironment('API_KEY');
+const String kAppKey = 'oaks';
+
+/// The web app in Firebase (project settings, "Your apps"). These are public
+/// identifiers, not secrets. Without them nobody can sign in.
+const String kFirebaseApiKey = String.fromEnvironment('FIREBASE_API_KEY');
+const String kFirebaseAppId = String.fromEnvironment('FIREBASE_APP_ID');
+const String kFirebaseProject =
+    String.fromEnvironment('FIREBASE_PROJECT', defaultValue: 'daedalus-apps');
+
+/// The site that runs the sign-in window. Online this is the app's own address
+/// (vercel.json passes it on to Firebase), so that no browser blocks it.
+const String kFirebaseAuthDomain = String.fromEnvironment(
+    'FIREBASE_AUTH_DOMAIN',
+    defaultValue: '$kFirebaseProject.firebaseapp.com');
+
+/// Only needed once the backend asks for terms to be accepted.
+const String kTermsUrl = String.fromEnvironment('TERMS_URL');
 
 const String kImagesRoot = 'images/';
-const String kImageLocalPrefix =
-    "https://gfoeebribnlwseyepwlx.supabase.co/storage/v1/object/public/";
-// "https://raw.githubusercontent.com/Icaroto/FlutterTraining/main/Art/";
-
-const String kServerVersionLocation =
-    'https://raw.githubusercontent.com/Icaroto/FlutterTraining/main/ServerVersions/versions.json';
-
-const String kServerPokedexLocation =
-    'https://gfoeebribnlwseyepwlx.supabase.co/storage/v1/object/public/resources/pokedex.json';
-//  'https://raw.githubusercontent.com/Icaroto/FlutterTraining/main/ServerVersions/pokedex.json';
 
 const kDonateLink = 'https://buymeacoffee.com/phoboslegacy';
 
-const String kFlagsKey = 'system_flags';
-const String kNewsKey = 'system_news';
-const String kPreferencesKey = 'user_preferences';
-const String kMessagesKey = 'user_messages';
-const String kCollectionKey = 'user_collections';
-const String kLookingFor = 'user_lookingFor';
-const String kForTrade = 'user_forTrade';
-const String kTrackersKey = 'user_trackers';
-
-const String kTrackerPrefix = 't_';
-const String kVersionsKey = 'versions';
-const String kPokedexKey = 'pokedex';
+const String kBootstrapKey = 'bootstrap';
 
 const String kValueNotFound = "?";
 
 List<Pokemon> kPokedex = [];
 
-const int kMaxNumberOfMessagesDaily = 5;
-
-late Preferences kPreferences;
-late Flags kFlags;
-late List<News> kNews;
+/// Loaded at start-up.
+Preferences kPreferences = Preferences();
+Flags kFlags = const Flags();
+List<News> kNews = const [];
 
 List<double> kBreakpoints = [768, 1024, 1440];
-String loggedUserId = '';
-const String tempUser = '14c92086-32ef-47bb-8b8b-02341b30840e';

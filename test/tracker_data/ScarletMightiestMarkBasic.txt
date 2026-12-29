@@ -1,0 +1,54 @@
+# | 0003 | Venusaur | grass/poison | shiny locked
+# | 0006 | Charizard | fire/flying | shiny locked
+# | 0009 | Blastoise | water | shiny locked
+# | 0025 | Pikachu | electric | shiny locked
+# | 0129 | Magikarp | water | shiny locked
+# | 0133 | Eevee | normal | shiny locked
+# | 0149 | Dragonite | dragon/flying | shiny locked
+# | 0150 | Mewtwo | psychic | genderless | shiny locked
+# | 0151 | Mew | psychic | genderless | shiny locked
+# | 0154 | Meganium | grass | shiny locked
+# | 0157 | Typhlosion | fire | shiny locked
+# | 0157 | Hisuian Typhlosion | fire/ghost | shiny locked
+# | 0160 | Feraligatr | water | shiny locked
+# | 0233 | Porygon2 | normal | genderless | shiny locked
+# | 0248 | Tyranitar | rock/dark | shiny locked
+# | 0254 | Sceptile | grass | shiny locked
+# | 0257 | Blaziken | fire/fighting | shiny locked
+# | 0260 | Swampert | water/ground | shiny locked
+# | 0373 | Salamence | dragon/flying | shiny locked
+# | 0376 | Metagross | steel/psychic | genderless | shiny locked
+# | 0389 | Torterra | grass/ground | shiny locked
+# | 0392 | Infernape | fire/fighting | shiny locked
+# | 0395 | Empoleon | water/steel | shiny locked
+# | 0445 | Garchomp | dragon/ground | shiny locked
+# | 0497 | Serperior | grass | shiny locked
+# | 0500 | Emboar | fire/fighting | shiny locked
+# | 0503 | Samurott | water | shiny locked
+# | 0503 | Hisuian Samurott | water/dark | shiny locked
+# | 0635 | Hydreigon | dark/dragon | shiny locked
+# | 0652 | Chesnaught | grass/fighting | shiny locked
+# | 0655 | Delphox | fire/psychic | shiny locked
+# | 0658 | Greninja | water/dark | shiny locked
+# | 0706 | Goodra | dragon | shiny locked
+# | 0724 | Decidueye | grass/ghost | shiny locked
+# | 0724 | Hisuian Decidueye | grass/fighting | shiny locked
+# | 0727 | Incineroar | fire/dark | shiny locked
+# | 0730 | Primarina | water/fairy | shiny locked
+# | 0784 | Kommo-o | dragon/fighting | shiny locked
+# | 0812 | Rillaboom | grass | shiny locked
+# | 0815 | Cinderace | fire | shiny locked
+# | 0818 | Inteleon | water | shiny locked
+# | 0887 | Dragapult | dragon/ghost | shiny locked
+# | 0908 | Meowscarada | grass/dark | shiny locked
+# | 0911 | Skeledirge | fire/ghost | shiny locked
+# | 0914 | Quaquaval | water/fighting | shiny locked
+# | 0970 | Glimmora | rock/poison | shiny locked
+# | 0977 | Dondozo | water | shiny locked
+# | 0979 | Annihilape | fighting/ghost | shiny locked
+# | 0981 | Farigiraf | normal/psychic | shiny locked
+# | 0983 | Kingambit | dark/steel | shiny locked
+# | 0991 | Iron Bundle | ice/water | genderless | shiny locked
+# | 0998 | Baxcalibur | dragon/ice | shiny locked
+# | 1005 | Roaring Moon | dragon/dark | genderless | Scarlet Exclusive | shiny locked
+# | 1006 | Iron Valiant | fairy/fighting | genderless | Violet Exclusive | shiny locked

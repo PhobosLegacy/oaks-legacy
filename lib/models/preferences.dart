@@ -1,28 +1,14 @@
-import 'package:oaks_legacy/data/data_manager.dart';
-
 class Preferences {
+  Preferences({this.revealUncaught = false, List<String>? trainerNames})
+      : trainerNames = trainerNames ?? [];
+
   bool revealUncaught;
-  List<String> trainerNames = [];
+  List<String> trainerNames;
 
-  Preferences({required this.revealUncaught, required this.trainerNames});
+  Preferences.fromJson(Map<String, dynamic> json)
+      : revealUncaught = json['reveal_uncaught'] ?? false,
+        trainerNames = List<String>.from(json['trainer_names'] ?? const []);
 
-  factory Preferences.fromDataBase(Map<String, dynamic> record) {
-    return Preferences(
-      revealUncaught: record['revealUncaught'],
-      trainerNames: List<String>.from(
-        record['trainerNames'].map(
-          (model) => (model),
-        ),
-      ),
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'revealUncaught': revealUncaught,
-      'trainerNames': trainerNames,
-    };
-  }
-
-  save() => DataManager.saveUserPreferences(this);
+  Map<String, dynamic> toJson() =>
+      {'reveal_uncaught': revealUncaught, 'trainer_names': trainerNames};
 }

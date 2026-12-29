@@ -24324,7 +24324,7 @@
       }
     ],
     "evolutions": [
-      { "to": "0076", "method": "Trade" },
+      { "to": "0076", "method": "Trade or Linking Cord" },
       { "to": "0076", "method": "Trade", "fromTag": "Alolan", "toTag": "Alolan" }
     ],
     "generation": "1"
@@ -31078,7 +31078,13 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0208", "method": "Trade holding a Metal Coat" }
+      {
+        "to": "0208",
+        "method": "Trade holding a Metal Coat",
+        "also": [
+          "Use a Metal Coat (Legends: Arceus)"
+        ]
+      }
     ],
     "generation": "1"
   },
@@ -35739,7 +35745,13 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0464", "method": "Trade holding a Protector" }
+      {
+        "to": "0464",
+        "method": "Trade holding a Protector",
+        "also": [
+          "Use a Protector (Legends: Arceus)"
+        ]
+      }
     ],
     "generation": "1"
   },
@@ -39330,7 +39342,13 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0212", "method": "Trade holding a Metal Coat" },
+      {
+        "to": "0212",
+        "method": "Trade holding a Metal Coat",
+        "also": [
+          "Use a Metal Coat (Legends: Arceus)"
+        ]
+      },
       { "to": "0900", "method": "Black Augurite" }
     ],
     "generation": "1"
@@ -39861,7 +39879,13 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0466", "method": "Trade holding an Electirizer" }
+      {
+        "to": "0466",
+        "method": "Trade holding an Electirizer",
+        "also": [
+          "Use an Electirizer (Legends: Arceus)"
+        ]
+      }
     ],
     "generation": "1"
   },
@@ -40155,7 +40179,13 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0467", "method": "Trade holding a Magmarizer" }
+      {
+        "to": "0467",
+        "method": "Trade holding a Magmarizer",
+        "also": [
+          "Use a Magmarizer (Legends: Arceus)"
+        ]
+      }
     ],
     "generation": "1"
   },
@@ -44412,7 +44442,13 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0233", "method": "Trade holding an Up Grade" }
+      {
+        "to": "0233",
+        "method": "Trade holding an Upgrade",
+        "also": [
+          "Use an Upgrade (Legends: Arceus)"
+        ]
+      }
     ],
     "generation": "1"
   },
@@ -48917,7 +48953,13 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0156", "method": "Level 14" }
+      {
+        "to": "0156",
+        "method": "Level 14",
+        "also": [
+          "Level 17 (Legends: Arceus)"
+        ]
+      }
     ],
     "generation": "2"
   },
@@ -61918,7 +61960,14 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0982", "method": "Level up knowing Hyper Drill" }
+      {
+        "to": "0982",
+        "method": "Level up knowing Hyper Drill",
+        "byForm": {
+          "Two-Segment Form": "Level up knowing Hyper Drill (99% chance)",
+          "Three-Segment Form": "Level up knowing Hyper Drill (1% chance)"
+        }
+      }
     ],
     "generation": "2"
   },
@@ -62105,7 +62154,13 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0472", "method": "Level up holding a Razor Fang at night" }
+      {
+        "to": "0472",
+        "method": "Level up holding a Razor Fang at night",
+        "also": [
+          "Use a Razor Fang at night (Legends: Arceus)"
+        ]
+      }
     ],
     "generation": "2"
   },
@@ -63077,7 +63132,15 @@
       }
     ],
     "evolutions": [
-      { "to": "0904", "method": "Use Barb Barrage in Strong Style 20 times", "fromTag": "Hisuian" }
+      {
+        "to": "0904",
+        "method": "Use Barb Barrage in Strong Style 20 times",
+        "fromTag": "Hisuian",
+        "also": [
+          "Level up knowing Barb Barrage (Scarlet/Violet)",
+          "Use Barb Barrage 20 times (Legends: Z-A)"
+        ]
+      }
     ],
     "generation": "2"
   },
@@ -64309,8 +64372,21 @@
       }
     ],
     "evolutions": [
-      { "to": "0461", "method": "Level up holding a Razor Claw at night" },
-      { "to": "0903", "method": "Razor Claw, day", "fromTag": "Hisuian" }
+      {
+        "to": "0461",
+        "method": "Level up holding a Razor Claw at night",
+        "also": [
+          "Use a Razor Claw at night (Legends: Arceus)"
+        ]
+      },
+      {
+        "to": "0903",
+        "method": "Use a Razor Claw during the day",
+        "fromTag": "Hisuian",
+        "also": [
+          "Level up holding a Razor Claw during the day (Scarlet/Violet)"
+        ]
+      }
     ],
     "generation": "2"
   },
@@ -68447,7 +68523,13 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0474", "method": "Trade holding a Dubious Disc" }
+      {
+        "to": "0474",
+        "method": "Trade holding a Dubious Disc",
+        "also": [
+          "Use a Dubious Disc (Legends: Arceus)"
+        ]
+      }
     ],
     "generation": "2"
   },
@@ -92983,7 +93065,13 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0477", "method": "Trade holding a Reaper Cloth" }
+      {
+        "to": "0477",
+        "method": "Trade holding a Reaper Cloth",
+        "also": [
+          "Use a Reaper Cloth (Legends: Arceus)"
+        ]
+      }
     ],
     "generation": "3"
   },
@@ -108148,7 +108236,13 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0113", "method": "Level up holding an Oval Stone during the day" }
+      {
+        "to": "0113",
+        "method": "Level up holding an Oval Stone during the day",
+        "also": [
+          "Use an Oval Stone during the day (Legends: Arceus)"
+        ]
+      }
     ],
     "generation": "4"
   },
@@ -126817,7 +126911,14 @@
     ],
     "evolutions": [
       { "to": "0563", "method": "Level 34" },
-      { "to": "0867", "method": "Take 49+ damage, then walk under the Dusty Bowl arch", "fromTag": "Galarian" }
+      {
+        "to": "0867",
+        "method": "Take 49+ damage, then walk under the Dusty Bowl arch",
+        "fromTag": "Galarian",
+        "also": [
+          "Take 49+ damage, then visit the bridge between Wild Zones 11 and 17 (Legends: Z-A)"
+        ]
+      }
     ],
     "generation": "5"
   },
@@ -140814,7 +140915,7 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0666", "method": "Level 12" }
+      { "to": "0666", "method": "Level 12 (pattern set by region)" }
     ],
     "generation": "6"
   },
@@ -144201,7 +144302,14 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0678", "method": "Level 25" }
+      {
+        "to": "0678",
+        "method": "Level 25",
+        "byForm": {
+          "Meowstic ♂": "Level 25 (male)",
+          "Meowstic ♀": "Level 25 (female)"
+        }
+      }
     ],
     "generation": "6"
   },
@@ -149601,7 +149709,31 @@
         "notes": ""
       }
     ],
-    "forms": [],
+    "forms": [
+      {
+        "name": "Xerneas",
+        "formName": "Active Mode",
+        "species": "Life Pokémon",
+        "height": "3.0m",
+        "weight": "215.0kg",
+        "breeding": { "groups": ["Undiscovered"], "cycles": "120" },
+        "number": "0716",
+        "ref": "716.1",
+        "type1": "fairy",
+        "type2": null,
+        "image": ["716-002-normal-g.png", "716-002-shiny-g.png"],
+        "abilities": ["Fairy Aura"],
+        "hiddenAbility": "",
+        "weaknessquarter": [],
+        "weaknesshalf": ["fighting", "bug", "dark"],
+        "weaknessnone": ["dragon"],
+        "weaknessdouble": ["poison", "steel"],
+        "weaknessquadruple": [],
+        "genderRatio": { "male": "0", "female": "0", "genderless": "100" },
+        "games": [],
+        "generation": "6"
+      }
+    ],
     "evolutions": [],
     "generation": "6"
   },
@@ -154265,7 +154397,15 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0745", "method": "Level 25 (Midday or Midnight form by time)" }
+      {
+        "to": "0745",
+        "method": "Level 25 (form by time of day)",
+        "byForm": {
+          "Midday Form": "Level 25 during the day",
+          "Midnight Form": "Level 25 at night",
+          "Dusk Form": "Level 25 at dusk, with the Own Tempo Ability"
+        }
+      }
     ],
     "generation": "7"
   },
@@ -161586,8 +161726,8 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0791", "method": "Level 53 in Sun / Ultra Sun" },
-      { "to": "0792", "method": "Level 53 in Moon / Ultra Moon" }
+      { "to": "0791", "method": "Level 53 in Sun, Ultra Sun, Sword or Scarlet" },
+      { "to": "0792", "method": "Level 53 in Moon, Ultra Moon, Shield or Violet" }
     ],
     "generation": "7"
   },
@@ -166991,7 +167131,14 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0849", "method": "Level 30 (form by Nature)" }
+      {
+        "to": "0849",
+        "method": "Level 30 (form by Nature)",
+        "byForm": {
+          "Amped Form": "Level 30 with a Adamant, Brave, Docile, Hardy, Hasty, Impish, Jolly, Lax, Naive, Naughty, Quirky, Rash or Sassy Nature",
+          "Low Key Form": "Level 30 with a Bashful, Bold, Calm, Careful, Gentle, Lonely, Mild, Modest, Quiet, Relaxed, Serious or Timid Nature"
+        }
+      }
     ],
     "generation": "8"
   },
@@ -167727,7 +167874,14 @@
       }
     ],
     "evolutions": [
-      { "to": "0855", "method": "Cracked or Chipped Pot" }
+      {
+        "to": "0855",
+        "method": "Cracked or Chipped Pot",
+        "byForm": {
+          "Authentic": "Chipped Pot",
+          "Phony": "Cracked Pot"
+        }
+      }
     ],
     "generation": "8"
   },
@@ -169041,7 +169195,75 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0869", "method": "Spin while holding a Sweet" }
+      {
+        "to": "0869",
+        "method": "Spin while holding a Sweet",
+        "byForm": {
+          "Strawberry Sweet: Vanilla Cream": "Hold a Strawberry Sweet and spin clockwise for under 5 seconds during the day",
+          "Strawberry Sweet: Ruby Cream": "Hold a Strawberry Sweet and spin counterclockwise for under 5 seconds during the day",
+          "Strawberry Sweet: Matcha Cream": "Hold a Strawberry Sweet and spin clockwise for under 5 seconds at night",
+          "Strawberry Sweet: Mint Cream": "Hold a Strawberry Sweet and spin counterclockwise for 5 seconds or more at night",
+          "Strawberry Sweet: Lemon Cream": "Hold a Strawberry Sweet and spin clockwise for 5 seconds or more at night",
+          "Strawberry Sweet: Salted Cream": "Hold a Strawberry Sweet and spin counterclockwise for under 5 seconds at night",
+          "Strawberry Sweet: Ruby Swirl": "Hold a Strawberry Sweet and spin counterclockwise for 5 seconds or more during the day",
+          "Strawberry Sweet: Caramel Swirl": "Hold a Strawberry Sweet and spin clockwise for 5 seconds or more during the day",
+          "Strawberry Sweet: Rainbow Swirl": "Hold a Strawberry Sweet and spin either way for 10 seconds or more between 7 and 8 PM",
+          "Berry Sweet: Vanilla Cream": "Hold a Berry Sweet and spin clockwise for under 5 seconds during the day",
+          "Berry Sweet: Ruby Cream": "Hold a Berry Sweet and spin counterclockwise for under 5 seconds during the day",
+          "Berry Sweet: Matcha Cream": "Hold a Berry Sweet and spin clockwise for under 5 seconds at night",
+          "Berry Sweet: Mint Cream": "Hold a Berry Sweet and spin counterclockwise for 5 seconds or more at night",
+          "Berry Sweet: Lemon Cream": "Hold a Berry Sweet and spin clockwise for 5 seconds or more at night",
+          "Berry Sweet: Salted Cream": "Hold a Berry Sweet and spin counterclockwise for under 5 seconds at night",
+          "Berry Sweet: Ruby Swirl": "Hold a Berry Sweet and spin counterclockwise for 5 seconds or more during the day",
+          "Berry Sweet: Caramel Swirl": "Hold a Berry Sweet and spin clockwise for 5 seconds or more during the day",
+          "Berry Sweet: Rainbow Swirl": "Hold a Berry Sweet and spin either way for 10 seconds or more between 7 and 8 PM",
+          "Love Sweet: Vanilla Cream": "Hold a Love Sweet and spin clockwise for under 5 seconds during the day",
+          "Love Sweet: Ruby Cream": "Hold a Love Sweet and spin counterclockwise for under 5 seconds during the day",
+          "Love Sweet: Matcha Cream": "Hold a Love Sweet and spin clockwise for under 5 seconds at night",
+          "Love Sweet: Mint Cream": "Hold a Love Sweet and spin counterclockwise for 5 seconds or more at night",
+          "Love Sweet: Lemon Cream": "Hold a Love Sweet and spin clockwise for 5 seconds or more at night",
+          "Love Sweet: Salted Cream": "Hold a Love Sweet and spin counterclockwise for under 5 seconds at night",
+          "Love Sweet: Ruby Swirl": "Hold a Love Sweet and spin counterclockwise for 5 seconds or more during the day",
+          "Love Sweet: Caramel Swirl": "Hold a Love Sweet and spin clockwise for 5 seconds or more during the day",
+          "Love Sweet: Rainbow Swirl": "Hold a Love Sweet and spin either way for 10 seconds or more between 7 and 8 PM",
+          "Star Sweet: Vanilla Cream": "Hold a Star Sweet and spin clockwise for under 5 seconds during the day",
+          "Star Sweet: Ruby Cream": "Hold a Star Sweet and spin counterclockwise for under 5 seconds during the day",
+          "Star Sweet: Matcha Cream": "Hold a Star Sweet and spin clockwise for under 5 seconds at night",
+          "Star Sweet: Mint Cream": "Hold a Star Sweet and spin counterclockwise for 5 seconds or more at night",
+          "Star Sweet: Lemon Cream": "Hold a Star Sweet and spin clockwise for 5 seconds or more at night",
+          "Star Sweet: Salted Cream": "Hold a Star Sweet and spin counterclockwise for under 5 seconds at night",
+          "Star Sweet: Ruby Swirl": "Hold a Star Sweet and spin counterclockwise for 5 seconds or more during the day",
+          "Star Sweet: Caramel Swirl": "Hold a Star Sweet and spin clockwise for 5 seconds or more during the day",
+          "Star Sweet: Rainbow Swirl": "Hold a Star Sweet and spin either way for 10 seconds or more between 7 and 8 PM",
+          "Clover Sweet: Vanilla Cream": "Hold a Clover Sweet and spin clockwise for under 5 seconds during the day",
+          "Clover Sweet: Ruby Cream": "Hold a Clover Sweet and spin counterclockwise for under 5 seconds during the day",
+          "Clover Sweet: Matcha Cream": "Hold a Clover Sweet and spin clockwise for under 5 seconds at night",
+          "Clover Sweet: Mint Cream": "Hold a Clover Sweet and spin counterclockwise for 5 seconds or more at night",
+          "Clover Sweet: Lemon Cream": "Hold a Clover Sweet and spin clockwise for 5 seconds or more at night",
+          "Clover Sweet: Salted Cream": "Hold a Clover Sweet and spin counterclockwise for under 5 seconds at night",
+          "Clover Sweet: Ruby Swirl": "Hold a Clover Sweet and spin counterclockwise for 5 seconds or more during the day",
+          "Clover Sweet: Caramel Swirl": "Hold a Clover Sweet and spin clockwise for 5 seconds or more during the day",
+          "Clover Sweet: Rainbow Swirl": "Hold a Clover Sweet and spin either way for 10 seconds or more between 7 and 8 PM",
+          "Flower Sweet: Vanilla Cream": "Hold a Flower Sweet and spin clockwise for under 5 seconds during the day",
+          "Flower Sweet: Ruby Cream": "Hold a Flower Sweet and spin counterclockwise for under 5 seconds during the day",
+          "Flower Sweet: Matcha Cream": "Hold a Flower Sweet and spin clockwise for under 5 seconds at night",
+          "Flower Sweet: Mint Cream": "Hold a Flower Sweet and spin counterclockwise for 5 seconds or more at night",
+          "Flower Sweet: Lemon Cream": "Hold a Flower Sweet and spin clockwise for 5 seconds or more at night",
+          "Flower Sweet: Salted Cream": "Hold a Flower Sweet and spin counterclockwise for under 5 seconds at night",
+          "Flower Sweet: Ruby Swirl": "Hold a Flower Sweet and spin counterclockwise for 5 seconds or more during the day",
+          "Flower Sweet: Caramel Swirl": "Hold a Flower Sweet and spin clockwise for 5 seconds or more during the day",
+          "Flower Sweet: Rainbow Swirl": "Hold a Flower Sweet and spin either way for 10 seconds or more between 7 and 8 PM",
+          "Ribbon Sweet: Vanilla Cream": "Hold a Ribbon Sweet and spin clockwise for under 5 seconds during the day",
+          "Ribbon Sweet: Ruby Cream": "Hold a Ribbon Sweet and spin counterclockwise for under 5 seconds during the day",
+          "Ribbon Sweet: Matcha Cream": "Hold a Ribbon Sweet and spin clockwise for under 5 seconds at night",
+          "Ribbon Sweet: Mint Cream": "Hold a Ribbon Sweet and spin counterclockwise for 5 seconds or more at night",
+          "Ribbon Sweet: Lemon Cream": "Hold a Ribbon Sweet and spin clockwise for 5 seconds or more at night",
+          "Ribbon Sweet: Salted Cream": "Hold a Ribbon Sweet and spin counterclockwise for under 5 seconds at night",
+          "Ribbon Sweet: Ruby Swirl": "Hold a Ribbon Sweet and spin counterclockwise for 5 seconds or more during the day",
+          "Ribbon Sweet: Caramel Swirl": "Hold a Ribbon Sweet and spin clockwise for 5 seconds or more during the day",
+          "Ribbon Sweet: Rainbow Swirl": "Hold a Ribbon Sweet and spin either way for 10 seconds or more between 7 and 8 PM"
+        }
+      }
     ],
     "generation": "8"
   },
@@ -174101,7 +174323,14 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0892", "method": "Tower of Darkness or Tower of Waters" }
+      {
+        "to": "0892",
+        "method": "Tower of Darkness or Tower of Waters",
+        "byForm": {
+          "Single Strike Style": ["Tower of Darkness", "Scroll of Darkness (Scarlet/Violet)"],
+          "Rapid Strike Style": ["Tower of Waters", "Scroll of Waters (Scarlet/Violet)"]
+        }
+      }
     ],
     "generation": "8"
   },
@@ -174194,6 +174423,13 @@
           {
             "name": "Pokemon HOME",
             "dex": "Full Dex",
+            "number": "0892",
+            "shinyLocked": "LOCKED",
+            "notes": ""
+          },
+          {
+            "name": "Pokemon Go",
+            "dex": "Regional",
             "number": "0892",
             "shinyLocked": "LOCKED",
             "notes": ""
@@ -174298,6 +174534,13 @@
           {
             "name": "Pokemon HOME",
             "dex": "Full Dex",
+            "number": "0892",
+            "shinyLocked": "LOCKED",
+            "notes": ""
+          },
+          {
+            "name": "Pokemon Go",
+            "dex": "Regional",
             "number": "0892",
             "shinyLocked": "LOCKED",
             "notes": ""
@@ -175837,7 +176080,14 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0916", "method": "Level 18" }
+      {
+        "to": "0916",
+        "method": "Level 18",
+        "byForm": {
+          "Oinkologne ♂": "Level 18 (male)",
+          "Oinkologne ♀": "Level 18 (female)"
+        }
+      }
     ],
     "generation": "9"
   },
@@ -176393,7 +176643,14 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0925", "method": "Level 25" }
+      {
+        "to": "0925",
+        "method": "Level 25 in battle",
+        "byForm": {
+          "Family of Four": "Level 25 in battle (99% chance)",
+          "Family of Three": "Level 25 in battle (1% chance)"
+        }
+      }
     ],
     "generation": "9"
   },
@@ -178968,7 +179225,7 @@
     ],
     "forms": [],
     "evolutions": [
-      { "to": "0964", "method": "Level 38" }
+      { "to": "0964", "method": "Level 38 in a Union Circle group" }
     ],
     "generation": "9"
   },
@@ -181515,7 +181772,7 @@
       }
     ],
     "evolutions": [
-      { "to": "1000", "method": "Collect 999 Gimmighoul Coins" }
+      { "to": "1000", "method": "Level up with 999 Gimmighoul Coins" }
     ],
     "generation": "9"
   },
@@ -182284,7 +182541,15 @@
       }
     ],
     "evolutions": [
-      { "to": "1013", "method": "Unremarkable or Masterpiece Teacup", "forms": { "Counterfeit Form": "Unremarkable Form", "Artisan Form": "Masterpiece Form" } }
+      {
+        "to": "1013",
+        "method": "Unremarkable or Masterpiece Teacup",
+        "forms": { "Counterfeit Form": "Unremarkable Form", "Artisan Form": "Masterpiece Form" },
+        "byForm": {
+          "Unremarkable Form": "Unremarkable Teacup",
+          "Masterpiece Form": "Masterpiece Teacup"
+        }
+      }
     ],
     "generation": "9"
   },

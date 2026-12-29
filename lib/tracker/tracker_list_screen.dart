@@ -1,11 +1,9 @@
-import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:oaks_legacy/components/dex_toast.dart';
 import 'package:oaks_legacy/components/dex_filters.dart';
 import 'package:oaks_legacy/components/pkm_scrollbar.dart';
-import 'package:oaks_legacy/components/pkm_login.dart';
 import 'package:oaks_legacy/components/pkm_warning_icon.dart';
 import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/models/enums.dart';
@@ -48,8 +46,6 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   final ScrollController _gridScroll = ScrollController();
 
-  /// Last state known to be persisted, used to roll back a failed save.
-  late String _lastSavedPokemons;
   bool _saving = false;
   bool _saveQueued = false;
 
@@ -72,8 +68,15 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
   @override
   void initState() {
     filteredList.addAll(widget.collection.pokemons.toList());
-    _lastSavedPokemons = jsonEncode(widget.collection.pokemons);
     super.initState();
+    final added = widget.collection.added;
+    if (added == 0) return;
+    widget.collection.added = 0;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      showDexToast(context,
+          '$added new Pokémon joined this dex since you last opened it.');
+    });
   }
 
   @override
@@ -176,7 +179,7 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (!isUserLogged) const PkmWarningIcon(),
+        const PkmWarningIcon(),
         Flexible(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -257,7 +260,6 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
   /// tab counts and percentage right away, then persist in the background.
   void _onTrackerChanged() {
     if (mounted) applyFilters();
-    widget.callBackAction();
     _persist();
   }
 
@@ -272,9 +274,8 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
     try {
       do {
         _saveQueued = false;
-        final snapshot = jsonEncode(widget.collection.pokemons);
         await saveTracker(widget.collection);
-        _lastSavedPokemons = snapshot;
+        widget.callBackAction();
       } while (_saveQueued);
     } catch (error) {
       _saveQueued = false;
@@ -285,14 +286,10 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
   }
 
   void _rollback(Object error) {
-    widget.collection.pokemons = List<Item>.from(
-      (jsonDecode(_lastSavedPokemons) as List)
-          .map((model) => Item.fromJson(model)),
-    );
-    widget.callBackAction();
+    restoreTracker(widget.collection);
     if (!mounted) return;
     applyFilters();
-    showDexToast(context, "Couldn't save your change, so it was undone. ($error)",
+    showDexToast(context, "Couldn't save your change, so it was undone. (${errorText(error)})",
         kind: DexToastKind.error);
   }
 
@@ -353,22 +350,21 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
         _desc = false;
       });
 
-  List<Item> get _caughtShown => filteredList
-      .where((element) =>
-          Tracker.isPokemonCaptured(element) == CaptureType.full ||
-          Tracker.isPokemonCaptured(element) == CaptureType.partial)
-      .toList();
+  List<Item> get _caughtShown =>
+      filteredList.asFlatList().where((item) => item.captured).toList();
 
   Future<void> _sendToCollection() async {
     final caught = _caughtShown;
     final toast = DexToast.of(context);
     scaffoldKey.currentState?.closeEndDrawer();
-    await addItems(kCollectionKey, caught);
-    toast.show(
-        caught.length == 1
-            ? 'Sent 1 Pokémon to your collection.'
-            : 'Sent ${caught.length} Pokémon to your collection.',
-        kind: DexToastKind.success);
+    try {
+      final sent = await sendToCollection(widget.collection.id, caught);
+      toast.show('Sent $sent Pokémon to your collection.',
+          kind: DexToastKind.success);
+    } catch (error) {
+      toast.show("Couldn't send them to your collection. (${errorText(error)})",
+          kind: DexToastKind.error);
+    }
   }
 
   Widget _filtersDrawer() {
@@ -429,13 +425,13 @@ class _TrackerListScreenState extends State<TrackerListScreen> {
                 : '$caught shown ${caught == 1 ? 'entry' : 'entries'}',
             onTap: caught == 0 ? null : _sendToCollection,
           ),
-          if (kFlags.displayExport)
+          if (kFlags.export)
             DexDrawerAction(
               icon: Icons.file_download_outlined,
               label: 'Export tracker',
               hint: 'Save a .oak backup file',
               onTap: () => exportFile(
-                  widget.collection.name, jsonEncode(widget.collection.toJson())),
+                  widget.collection.name, exportTracker(widget.collection)),
             ),
         ]),
       ],

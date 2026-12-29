@@ -1,75 +1,90 @@
 import 'package:collection/collection.dart';
+import 'package:oaks_legacy/constants.dart';
+import 'package:oaks_legacy/data/catalog.dart';
 import 'package:oaks_legacy/data/data_manager.dart';
-import '../models/game.dart';
-import '../models/group.dart';
-import '../models/item.dart';
+import 'package:oaks_legacy/data/list_file.dart';
+import 'package:oaks_legacy/models/game.dart';
+import 'package:oaks_legacy/models/item.dart';
+import 'package:oaks_legacy/models/list_info.dart';
+import 'package:oaks_legacy/pokedex/dex_data.dart';
 
-retrieveItems(String key) async {
-  return await DataManager.getItemCollection(key);
+/// A saved Pokémon ready for the screens. Null when this version of the
+/// catalog doesn't have it.
+Item? itemFromEntry(Entry entry, {bool custom = false}) {
+  final pokemon = Catalog.current.form(entry['form']);
+  if (pokemon == null) return null;
+  DexData.ensure(kPokedex);
+  final item = Item.fromDex(pokemon.withForms(const []), Game.none())
+    ..label = DexData.formFor(pokemon)?.label ?? pokemon.name
+    ..apply(entry);
+  if (custom) item.number = entry['custom_number'] ?? '';
+  return item;
 }
 
-saveItems(String key, List<Item> collection) async {
-  await DataManager.saveCollection(key, collection);
+/// An open personal list: Collection, Looking For or For Trade.
+class ItemList {
+  ItemList._(this._file) {
+    final hidden = <String>[];
+    for (final entry in _file.entries) {
+      final item = itemFromEntry(entry);
+      item == null ? hidden.add(entry['id']) : items.add(item);
+    }
+    _file.hide(hidden);
+  }
+
+  final ListFile _file;
+  final List<Item> items = [];
+
+  static Future<ListInfo> _find(ListKind kind) async =>
+      (await DataManager.store.lists()).firstWhere((list) => list.kind == kind);
+
+  static Future<ItemList> open(ListKind kind) async {
+    final (:info, :entries) =
+        await DataManager.store.open((await _find(kind)).id);
+    return ItemList._(ListFile(DataManager.store, info, entries));
+  }
+
+  Future<void> save() =>
+      _file.save([for (final item in items) item.toEntry()]);
+
+  /// Adds one Pokémon without reading the rest of the list.
+  static Future<void> add(ListKind kind, Item item) async =>
+      ListFile(DataManager.store, await _find(kind), const [])
+          .save([item.toEntry()]);
 }
 
-addItems(String key, List<Item> items) async {
-  List<Item> collection = await retrieveItems(key);
-  List<Item> toAddToCollection = [];
-  for (var item in items) {
-    if (item.forms.isEmpty) {
-      toAddToCollection.add(item);
+/// Copies caught Pokémon from a tracker into the collection. Sending the same
+/// ones again updates the copies instead of adding more. Returns how many.
+Future<int> sendToCollection(String trackerId, List<Item> shown) async {
+  final caught = shown.asFlatList().where((item) => item.captured).toList();
+  final collection = await ItemList.open(ListKind.collection);
+  // A custom tracker can hold the same form more than once.
+  final sent = groupBy(
+      collection.items.where((item) => item.sourceList == trackerId),
+      (Item item) => item.slot);
+  for (final item in caught) {
+    final copy = Item.copy(item)..sourceList = trackerId;
+    final earlier = sent[item.slot];
+    if (earlier != null && earlier.isNotEmpty) {
+      final old = earlier.removeAt(0);
+      copy.id = old.id;
+      collection.items[collection.items.indexOf(old)] = copy;
     } else {
-      // Only the caught forms; never edit the source list (a tracker's own
-      // items are passed in, and removing forms there would lose them).
-      toAddToCollection.addAll(item.forms.where((form) => form.captured));
+      collection.items.add(copy);
     }
   }
-
-  for (var pokemon in toAddToCollection) {
-    collection.removeWhere((element) =>
-        element.ref == pokemon.ref && element.origin == pokemon.origin);
-    collection.add(pokemon);
-  }
-  await saveItems(key, collection);
+  await collection.save();
+  return caught.length;
 }
 
-groupByPokemon(List<Item> collection) {
-  List<Group> groups = [];
-  var newMap = groupBy(collection, (Item obj) => obj.name);
-  for (var map in newMap.entries) {
-    Group group = Group(
-        name: map.value.first.name,
-        items: map.value,
-        image: 'mons/${map.value.first.image.first}');
-    group.items.sortBy((element) => element.natDexNumber);
-    groups.add(group);
-  }
-  groups.sortBy((element) => element.items.first.ref);
-  return groups;
-}
-
-groupByCurrentGame(List<Item> collection) {
-  List<Group> groups = [];
-  var newMap = groupBy(collection, (Item obj) => obj.currentLocation);
-  for (var map in newMap.entries) {
-    Group group =
-        Group(name: map.key, items: map.value, image: Game.gameIcon(map.key));
-    group.items.sortBy((element) => element.number);
-    group.color = Game.gameColor(group.name);
-    groups.add(group);
-  }
-  return groups;
-}
-
-groupByOriginGame(List<Item> collection) {
-  List<Group> groups = [];
-  var newMap = groupBy(collection, (Item obj) => obj.originalLocation);
-  for (var map in newMap.entries) {
-    Group group =
-        Group(name: map.key, items: map.value, image: Game.gameIcon(map.key));
-    group.items.sortBy((element) => element.number);
-    group.color = Game.gameColor(group.name);
-    groups.add(group);
-  }
-  return groups;
-}
+/// How many of one form are in each personal list.
+Future<Map<ListKind, int>> countInLists(String slug) async => {
+      for (final list in await DataManager.store.lists())
+        if (list.kind.isPersonal)
+          list.kind: list.entries == 0
+              ? 0
+              : (await DataManager.store.open(list.id, revision: list.revision))
+                  .entries
+                  .where((entry) => entry['form'] == slug)
+                  .length
+    };

@@ -1,0 +1,150 @@
+#001 | 0001 | Bulbasaur | grass/poison
+#002 | 0002 | Ivysaur | grass/poison
+#003 | 0003 | Venusaur | grass/poison
+#004 | 0004 | Charmander | fire
+#005 | 0005 | Charmeleon | fire
+#006 | 0006 | Charizard | fire/flying
+#007 | 0007 | Squirtle | water
+#008 | 0008 | Wartortle | water
+#009 | 0009 | Blastoise | water
+#010 | 0010 | Caterpie | bug
+#011 | 0011 | Metapod | bug
+#012 | 0012 | Butterfree | bug/flying
+#013 | 0013 | Weedle | bug/poison
+#014 | 0014 | Kakuna | bug/poison
+#015 | 0015 | Beedrill | bug/poison
+#016 | 0016 | Pidgey | normal/flying
+#017 | 0017 | Pidgeotto | normal/flying
+#018 | 0018 | Pidgeot | normal/flying
+#019 | 0019 | Rattata | normal
+#020 | 0020 | Raticate | normal
+#021 | 0021 | Spearow | normal/flying
+#022 | 0022 | Fearow | normal/flying
+#023 | 0023 | Ekans | poison | Eevee Exclusive
+#024 | 0024 | Arbok | poison | Eevee Exclusive
+#025 | 0025 | Pikachu | electric
+#026 | 0026 | Raichu | electric
+#027 | 0027 | Sandshrew | ground | Pikachu Exclusive
+#028 | 0028 | Sandslash | ground | Pikachu Exclusive
+#029 | 0029 | Nidoran ♀ | poison | femaleOnly
+#030 | 0030 | Nidorina | poison | femaleOnly
+#031 | 0031 | Nidoqueen | poison/ground | femaleOnly
+#032 | 0032 | Nidoran ♂ | poison | maleOnly
+#033 | 0033 | Nidorino | poison | maleOnly
+#034 | 0034 | Nidoking | poison/ground | maleOnly
+#035 | 0035 | Clefairy | fairy
+#036 | 0036 | Clefable | fairy
+#037 | 0037 | Vulpix | fire | Eevee Exclusive
+#038 | 0038 | Ninetales | fire | Eevee Exclusive
+#039 | 0039 | Jigglypuff | normal/fairy
+#040 | 0040 | Wigglytuff | normal/fairy
+#041 | 0041 | Zubat | poison/flying
+#042 | 0042 | Golbat | poison/flying
+#043 | 0043 | Oddish | grass/poison | Pikachu Exclusive
+#044 | 0044 | Gloom | grass/poison | Pikachu Exclusive
+#045 | 0045 | Vileplume | grass/poison | Pikachu Exclusive
+#046 | 0046 | Paras | bug/grass
+#047 | 0047 | Parasect | bug/grass
+#048 | 0048 | Venonat | bug/poison
+#049 | 0049 | Venomoth | bug/poison
+#050 | 0050 | Diglett | ground
+#051 | 0051 | Dugtrio | ground
+#052 | 0052 | Meowth | normal | Eevee Exclusive
+#053 | 0053 | Persian | normal | Eevee Exclusive
+#054 | 0054 | Psyduck | water
+#055 | 0055 | Golduck | water
+#056 | 0056 | Mankey | fighting | Pikachu Exclusive
+#057 | 0057 | Primeape | fighting | Pikachu Exclusive
+#058 | 0058 | Growlithe | fire | Pikachu Exclusive
+#059 | 0059 | Arcanine | fire | Pikachu Exclusive
+#060 | 0060 | Poliwag | water
+#061 | 0061 | Poliwhirl | water
+#062 | 0062 | Poliwrath | water/fighting
+#063 | 0063 | Abra | psychic
+#064 | 0064 | Kadabra | psychic
+#065 | 0065 | Alakazam | psychic
+#066 | 0066 | Machop | fighting
+#067 | 0067 | Machoke | fighting
+#068 | 0068 | Machamp | fighting
+#069 | 0069 | Bellsprout | grass/poison | Eevee Exclusive
+#070 | 0070 | Weepinbell | grass/poison | Eevee Exclusive
+#071 | 0071 | Victreebel | grass/poison | Eevee Exclusive
+#072 | 0072 | Tentacool | water/poison
+#073 | 0073 | Tentacruel | water/poison
+#074 | 0074 | Geodude | rock/ground
+#075 | 0075 | Graveler | rock/ground
+#076 | 0076 | Golem | rock/ground
+#077 | 0077 | Ponyta | fire
+#078 | 0078 | Rapidash | fire
+#079 | 0079 | Slowpoke | water/psychic
+#080 | 0080 | Slowbro | water/psychic
+#081 | 0081 | Magnemite | electric/steel | genderless
+#082 | 0082 | Magneton | electric/steel | genderless
+#083 | 0083 | Farfetch'd | normal/flying
+#084 | 0084 | Doduo | normal/flying
+#085 | 0085 | Dodrio | normal/flying
+#086 | 0086 | Seel | water
+#087 | 0087 | Dewgong | water/ice
+#088 | 0088 | Grimer | poison | Pikachu Exclusive
+#089 | 0089 | Muk | poison | Pikachu Exclusive
+#090 | 0090 | Shellder | water
+#091 | 0091 | Cloyster | water/ice
+#092 | 0092 | Gastly | ghost/poison
+#093 | 0093 | Haunter | ghost/poison
+#094 | 0094 | Gengar | ghost/poison
+#095 | 0095 | Onix | rock/ground
+#096 | 0096 | Drowzee | psychic
+#097 | 0097 | Hypno | psychic
+#098 | 0098 | Krabby | water
+#099 | 0099 | Kingler | water
+#100 | 0100 | Voltorb | electric | genderless
+#101 | 0101 | Electrode | electric | genderless
+#102 | 0102 | Exeggcute | grass/psychic
+#103 | 0103 | Exeggutor | grass/psychic
+#104 | 0104 | Cubone | ground
+#105 | 0105 | Marowak | ground
+#106 | 0106 | Hitmonlee | fighting | maleOnly
+#107 | 0107 | Hitmonchan | fighting | maleOnly
+#108 | 0108 | Lickitung | normal
+#109 | 0109 | Koffing | poison | Eevee Exclusive
+#110 | 0110 | Weezing | poison | Eevee Exclusive
+#111 | 0111 | Rhyhorn | ground/rock
+#112 | 0112 | Rhydon | ground/rock
+#113 | 0113 | Chansey | normal | femaleOnly
+#114 | 0114 | Tangela | grass
+#115 | 0115 | Kangaskhan | normal | femaleOnly
+#116 | 0116 | Horsea | water
+#117 | 0117 | Seadra | water
+#118 | 0118 | Goldeen | water
+#119 | 0119 | Seaking | water
+#120 | 0120 | Staryu | water | genderless
+#121 | 0121 | Starmie | water/psychic | genderless
+#122 | 0122 | Mr. Mime | psychic/fairy
+#123 | 0123 | Scyther | bug/flying | Pikachu Exclusive
+#124 | 0124 | Jynx | ice/psychic | femaleOnly
+#125 | 0125 | Electabuzz | electric
+#126 | 0126 | Magmar | fire
+#127 | 0127 | Pinsir | bug | Eevee Exclusive
+#128 | 0128 | Tauros | normal | maleOnly
+#129 | 0129 | Magikarp | water
+#130 | 0130 | Gyarados | water/flying
+#131 | 0131 | Lapras | water/ice
+#132 | 0132 | Ditto | normal | genderless
+#133 | 0133 | Eevee | normal
+#134 | 0134 | Vaporeon | water
+#135 | 0135 | Jolteon | electric
+#136 | 0136 | Flareon | fire
+#137 | 0137 | Porygon | normal | genderless
+#138 | 0138 | Omanyte | rock/water
+#139 | 0139 | Omastar | rock/water
+#140 | 0140 | Kabuto | rock/water
+#141 | 0141 | Kabutops | rock/water
+#142 | 0142 | Aerodactyl | rock/flying
+#143 | 0143 | Snorlax | normal
+#144 | 0144 | Articuno | ice/flying | genderless
+#145 | 0145 | Zapdos | electric/flying | genderless
+#146 | 0146 | Moltres | fire/flying | genderless
+#147 | 0147 | Dratini | dragon
+#148 | 0148 | Dragonair | dragon
+#149 | 0149 | Dragonite | dragon/flying
+#150 | 0150 | Mewtwo | psychic | genderless

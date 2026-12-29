@@ -118,7 +118,7 @@ class _TrackerTile extends State<TrackerTile> {
                     alignment: Alignment.center,
                     children: [
                       Hero(
-                        tag: pokemon.ref,
+                        tag: pokemon.id,
                         child: _sprite(pokemon, spriteSize),
                       ),
                       PkmConfetti(
@@ -148,7 +148,7 @@ class _TrackerTile extends State<TrackerTile> {
   /// Uncaught Pokémon show as a silhouette unless the user reveals them.
   Widget _sprite(Item pokemon, double size) {
     final sprite =
-        dexSprite('${kImageLocalPrefix}mons/${pokemon.displayImage}', size);
+        dexNetworkImage(pokemon.imageUrl, size);
     final hidden = kPreferences.revealUncaught == false &&
         Item.isCaptured(pokemon) != CaptureType.full;
     if (!hidden) return sprite;
@@ -159,7 +159,8 @@ class _TrackerTile extends State<TrackerTile> {
   }
 
   Widget _identity(Item pokemon, bool compact) {
-    final notes = pokemon.game.notes;
+    final entry = pokemon.game;
+    final notes = entry.notes;
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,7 +199,7 @@ class _TrackerTile extends State<TrackerTile> {
           const SizedBox(height: 5),
           Row(
             children: [
-              if (notes.isNotEmpty) Flexible(child: _exclusive(notes)),
+              if (notes.isNotEmpty) Flexible(child: _exclusive(entry)),
               if (notes.isNotEmpty &&
                   pokemon.attributes.contains(PokemonAttributes.hasCostume))
                 const SizedBox(width: 6),
@@ -211,11 +212,8 @@ class _TrackerTile extends State<TrackerTile> {
     );
   }
 
-  Widget _exclusive(String notes) {
-    final raw = Game.getGameExclusiveBannerColor(notes);
-    final color = raw is Color && raw != Colors.black ? raw : kDexWarn;
-    return _pill(notes, color);
-  }
+  Widget _exclusive(Game entry) =>
+      _pill(entry.notes, Game.noteColor(entry) ?? kDexWarn);
 
   Widget _pill(String text, Color color) {
     return Container(

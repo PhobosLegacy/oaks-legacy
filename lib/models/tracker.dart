@@ -1,113 +1,79 @@
-import 'item.dart';
-import '../constants.dart';
-import 'package:uuid/uuid.dart';
+import 'package:oaks_legacy/data/catalog.dart';
+import 'package:oaks_legacy/data/list_file.dart';
 import 'package:oaks_legacy/models/enums.dart';
+import 'package:oaks_legacy/models/item.dart';
+import 'package:oaks_legacy/models/list_info.dart';
+import 'package:uuid/uuid.dart';
 
+const _custom = 'Custom';
+
+/// What the list of trackers shows for each one.
+class TrackerSummary {
+  TrackerSummary(this.info, {required this.total, required this.added});
+
+  final ListInfo info;
+  final int total;
+
+  /// How many Pokémon joined its dex since it was last opened.
+  final int added;
+
+  String get id => info.id;
+  String get name => info.name;
+  bool get isCustom => info.kind == ListKind.customTracker;
+  String get game => isCustom
+      ? _custom
+      : Catalog.current.gameBySlug(info.game)?.name ?? info.game!;
+  String get dex => isCustom
+      ? _custom
+      : Catalog.current.dexBySlug(info.game, info.dex)?.name ?? info.dex!;
+  String get type =>
+      isCustom ? _custom : Catalog.trackerTypes[info.trackerType]!;
+  DateTime? get completedAt => info.completedAt;
+  int get missing => total > info.caught ? total - info.caught : 0;
+
+  double get percentage =>
+      total == 0 ? 0 : (info.caught / total * 100).clamp(0, 100).toDouble();
+}
+
+/// An open tracker. Its Pokémon come from the catalog, filled in with what
+/// was logged, so a dex that grows shows up by itself.
 class Tracker {
-  String name;
-  String ref;
-  String game;
-  String dex;
-  String type;
-  List<Item> pokemons;
-
-  Tracker.fromJson(Map<String, dynamic> json)
-      : name = json['name'],
-        ref = json['ref'],
-        game = json['game'],
-        dex = json['dex'],
-        type = json['type'],
-        pokemons = json['pokemons'] != null
-            ? List<Item>.from(
-                json['pokemons'].map((model) => Item.fromJson(model)))
-            : [];
-
-  Tracker.fromDatabase(Map<String, dynamic> record)
-      : name = record['name'],
-        ref = record['ref'],
-        game = record['game'],
-        dex = record['dex'],
-        type = record['type'],
-        pokemons = record['pokemons'] != null
-            ? List<Item>.from(
-                record['pokemons'].map((model) => Item.fromJson(model)))
-            : [];
-
-  Tracker.create(String trackerName, String gameName, String dexName,
-      String trackerType, List<Item> pokemonList)
-      : name = trackerName,
-        ref = kTrackerPrefix + const Uuid().v4().toString(),
-        game = gameName,
-        dex = dexName,
-        type = trackerType,
-        pokemons = pokemonList;
+  Tracker.create(this.name, this.game, this.dex, this.type, this.pokemons,
+      {String? id})
+      : id = id ?? const Uuid().v4();
 
   Tracker.custom()
-      : name = 'Custom Tracker',
-        ref = kTrackerPrefix + const Uuid().v4().toString(),
-        game = 'Custom',
-        dex = 'Custom',
-        type = 'Custom',
-        pokemons = [];
+      : this.create('Custom Tracker', _custom, _custom, _custom, []);
 
-  Map<String, dynamic> toJson() {
-    return {
-      'name': name,
-      'ref': ref,
-      'game': game,
-      'dex': dex,
-      'type': type,
-      'pokemons': pokemons.map((i) => i.toJson()).toList(),
-    };
-  }
+  final String id;
+  String name;
+  final String game;
+  final String dex;
+  final String type;
+  List<Item> pokemons;
 
-  total() {
-    var count = pokemons.where((element) => element.forms.isEmpty).length;
+  /// Its saved state. Null until the first save.
+  ListFile? file;
 
-    pokemons
-        .where((element) => element.forms.isNotEmpty)
-        .toList()
-        .forEach((element) {
-      count += element.forms.length;
-    });
+  /// How many Pokémon joined its dex since it was last opened.
+  int added = 0;
 
-    return count;
-  }
+  bool get isCustom => game == _custom;
 
-  capturedTotal() {
-    var count = pokemons
-        .where((element) => element.forms.isEmpty && element.captured == true)
-        .length;
+  /// Every single Pokémon to catch, without the entries that only group them.
+  List<Item> get _slots => pokemons.asFlatList();
 
-    pokemons
-        .where((element) => element.forms.isNotEmpty)
-        .toList()
-        .forEach((pokemon) {
-      count += pokemon.forms.where((form) => form.captured == true).length;
-    });
+  int total() => _slots.length;
 
-    return count;
-  }
+  int capturedTotal() => _slots.where((item) => item.captured).length;
 
-  missingTotal() {
-    var count = pokemons
-        .where((element) => element.forms.isEmpty && element.captured == false)
-        .length;
+  int missingTotal() => total() - capturedTotal();
 
-    pokemons
-        .where((element) => element.forms.isNotEmpty)
-        .toList()
-        .forEach((pokemon) {
-      count += pokemon.forms.where((form) => form.captured == false).length;
-    });
+  bool get isComplete => total() > 0 && missingTotal() == 0;
 
-    return count;
-  }
-
-  percentage() {
-    var perc = (capturedTotal() / total()) * 100;
-
-    return perc.toStringAsFixed(2);
+  String percentage() {
+    final all = total();
+    return (all == 0 ? 0.0 : capturedTotal() / all * 100).toStringAsFixed(2);
   }
 
   applyAllFilters(
@@ -180,25 +146,10 @@ class Tracker {
   //   return values!.contains(type.name);
   // }
 
-  trackerInfo() {
-    return [game, dex, type];
-  }
+  List<String> trackerInfo() => [game, dex, type];
 
-  static CaptureType isPokemonCaptured(Item pokemon) {
-    if (pokemon.forms.isNotEmpty) {
-      if (pokemon.forms.every((element) => element.captured == true)) {
-        return CaptureType.full;
-      }
-
-      if (pokemon.forms.every((element) => element.captured == false)) {
-        return CaptureType.empty;
-      }
-
-      return CaptureType.partial;
-    } else {
-      return (pokemon.captured) ? CaptureType.full : CaptureType.empty;
-    }
-  }
+  static CaptureType isPokemonCaptured(Item pokemon) =>
+      Item.isCaptured(pokemon);
 
   static bool keepTabOpen(Item pokemon) {
     switch (isPokemonCaptured(pokemon)) {

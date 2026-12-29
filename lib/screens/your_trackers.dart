@@ -1,18 +1,18 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:oaks_legacy/components/dex_toast.dart';
 import 'package:oaks_legacy/components/dex_icon_button.dart';
-import 'package:oaks_legacy/components/pkm_login.dart';
 import 'package:oaks_legacy/components/pkm_warning_icon.dart';
 import 'package:oaks_legacy/components/progress_bar.dart';
-import 'package:oaks_legacy/constants.dart';
-import 'package:oaks_legacy/models/game.dart';
+import 'package:oaks_legacy/data/catalog.dart';
 import 'package:oaks_legacy/models/tracker.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
 import 'package:oaks_legacy/tracker/create_tracker.dart';
 import 'package:oaks_legacy/tracker/tracker_list_screen.dart';
 import 'package:oaks_legacy/utils/colors.dart';
+import 'package:oaks_legacy/utils/functions.dart';
 import 'package:oaks_legacy/utils/trackers_manager.dart';
 
 class YourTrackersScreen extends StatefulWidget {
@@ -24,7 +24,7 @@ class YourTrackersScreen extends StatefulWidget {
 
 class _YourTrackersScreenState extends State<YourTrackersScreen> {
   final TextEditingController _search = TextEditingController();
-  List<Tracker> _trackers = [];
+  List<TrackerSummary> _trackers = [];
   bool _loading = true;
   String? _error;
   String? _game;
@@ -45,9 +45,10 @@ class _YourTrackersScreenState extends State<YourTrackersScreen> {
     super.dispose();
   }
 
+  /// Reloads behind the list that is already on screen.
   Future<void> _load() async {
     setState(() {
-      _loading = true;
+      _loading = _trackers.isEmpty;
       _error = null;
     });
     try {
@@ -63,7 +64,7 @@ class _YourTrackersScreenState extends State<YourTrackersScreen> {
     } catch (error) {
       if (!mounted) return;
       setState(() {
-        _error = error.toString();
+        _error = errorText(error);
         _loading = false;
       });
     }
@@ -93,7 +94,22 @@ class _YourTrackersScreenState extends State<YourTrackersScreen> {
     );
   }
 
-  Future<void> _confirmDelete(Tracker tracker) async {
+  Future<void> _openSaved(TrackerSummary summary) async {
+    final navigator = Navigator.of(context);
+    final toast = DexToast.of(context);
+    navigator.push(dexBallLoadingRoute(label: 'Opening tracker'));
+    await WidgetsBinding.instance.endOfFrame;
+    try {
+      final tracker = await getTracker(summary.id);
+      navigator.pop();
+      if (mounted) _open(tracker);
+    } catch (error) {
+      navigator.pop();
+      toast.show(errorText(error), kind: DexToastKind.error);
+    }
+  }
+
+  Future<void> _confirmDelete(TrackerSummary tracker) async {
     final confirmed = await showDialog<bool>(
       context: context,
       barrierColor: const Color(0x9E080812),
@@ -105,12 +121,12 @@ class _YourTrackersScreenState extends State<YourTrackersScreen> {
     navigator.push(dexBallLoadingRoute(label: 'Deleting tracker'));
     await WidgetsBinding.instance.endOfFrame;
     try {
-      await deleteTracker(tracker.ref);
+      await deleteTracker(tracker.id);
       navigator.pop();
       _refresh();
     } catch (error) {
       navigator.pop();
-      toast.show(error.toString(), kind: DexToastKind.error);
+      toast.show(errorText(error), kind: DexToastKind.error);
     }
   }
 
@@ -167,11 +183,11 @@ class _YourTrackersScreenState extends State<YourTrackersScreen> {
         foregroundColor: kDexCream,
         elevation: 0,
         centerTitle: true,
-        title: Row(
+        title: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (!isUserLogged) const PkmWarningIcon(),
-            const Text(
+            PkmWarningIcon(),
+            Text(
               'Trackers',
               style: TextStyle(
                 color: kDexCream,
@@ -218,7 +234,7 @@ class _YourTrackersScreenState extends State<YourTrackersScreen> {
     );
   }
 
-  Widget _body(List<Tracker> shown) {
+  Widget _body(List<TrackerSummary> shown) {
     if (_loading) {
       return const Center(child: DexSpinningBall(size: 64));
     }
@@ -253,11 +269,11 @@ class _YourTrackersScreenState extends State<YourTrackersScreen> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final columns = constraints.maxWidth >= 760 ? 2 : 1;
-        Widget card(Tracker tracker, {required bool fill}) => _TrackerCard(
+        Widget card(TrackerSummary tracker, {required bool fill}) => _TrackerCard(
               tracker: tracker,
-              percentage: _percent(tracker),
+              percentage: tracker.percentage,
               fill: fill,
-              onOpen: () => _open(tracker),
+              onOpen: () => _openSaved(tracker),
               onDelete: () => _confirmDelete(tracker),
             );
         const padding = EdgeInsets.fromLTRB(16, 12, 16, 32);
@@ -297,13 +313,13 @@ class _YourTrackersScreenState extends State<YourTrackersScreen> {
     );
   }
 
-  List<Tracker> _shown(List<Tracker> trackers) {
+  List<TrackerSummary> _shown(List<TrackerSummary> trackers) {
     final query = _search.text.trim().toLowerCase();
     return [
       for (final tracker in trackers)
         if ((query.isEmpty || tracker.name.toLowerCase().contains(query)) &&
             (_game == null || tracker.game == _game) &&
-            (!_onlyComplete || _percent(tracker) >= 100))
+            (!_onlyComplete || tracker.percentage >= 100))
           tracker,
     ];
   }
@@ -480,12 +496,6 @@ class _YourTrackersScreenState extends State<YourTrackersScreen> {
   }
 }
 
-double _percent(Tracker tracker) {
-  final raw = double.tryParse(tracker.percentage());
-  if (raw == null || !raw.isFinite) return 0;
-  return raw;
-}
-
 class _TrackerCard extends StatelessWidget {
   const _TrackerCard({
     required this.tracker,
@@ -495,7 +505,7 @@ class _TrackerCard extends StatelessWidget {
     this.fill = false,
   });
 
-  final Tracker tracker;
+  final TrackerSummary tracker;
   final double percentage;
 
   /// In a fixed-height grid cell, push the progress bar to the bottom so
@@ -504,14 +514,32 @@ class _TrackerCard extends StatelessWidget {
   final VoidCallback onOpen;
   final VoidCallback onDelete;
 
+  /// A finished tracker stays finished in this line when its dex grows.
+  String? _status(bool complete) {
+    final done = tracker.completedAt;
+    if (complete) {
+      return done == null ? 'Complete' : 'Complete · ${_day(done)}';
+    }
+    final parts = [
+      if (done != null) 'Completed ${_day(done)}',
+      if (tracker.added > 0)
+        '${tracker.added} new Pokémon'
+      else if (done != null)
+        '${tracker.missing} missing now',
+    ];
+    return parts.isEmpty ? null : parts.join(' · ');
+  }
+
+  static String _day(DateTime date) =>
+      DateFormat('d MMM y').format(date.toLocal());
+
   @override
   Widget build(BuildContext context) {
     final detail = [tracker.game, tracker.dex, tracker.type]
         .where((part) => part.trim().isNotEmpty)
         .join('  ');
-    final icon = Game.gameIcon(tracker.game);
-    final iconPath = icon is String && icon.contains('.') ? icon : null;
     final complete = percentage >= 100;
+    final status = _status(complete);
     return Material(
       color: complete
           ? const Color(0x14F9F871)
@@ -548,8 +576,9 @@ class _TrackerCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 10),
-                  ] else if (iconPath != null) ...[
-                    dexNetworkImage('$kImageLocalPrefix$iconPath', 40),
+                  ] else ...[
+                    dexNetworkImage(
+                        Catalog.current.gameImage(tracker.game), 40),
                     const SizedBox(width: 10),
                   ],
                   Expanded(
@@ -567,12 +596,14 @@ class _TrackerCard extends StatelessWidget {
                             height: 1.2,
                           ),
                         ),
-                        if (complete) ...[
+                        if (status != null) ...[
                           const SizedBox(height: 2),
-                          const Text(
-                            'Complete',
+                          Text(
+                            status,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: kDexWarn,
+                              color: complete ? kDexWarn : kDexMint,
                               fontSize: 13,
                               fontWeight: FontWeight.w800,
                             ),

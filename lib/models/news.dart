@@ -1,16 +1,10 @@
 class News {
-  String news;
-  String date;
+  const News({required this.news, required this.date});
 
-  News({
-    required this.news,
-    required this.date,
-  });
+  final String news;
+  final String date;
 
-  factory News.fromDataBase(Map<String, dynamic> record) {
-    return News(
-      news: record['news'],
-      date: record['created_at'],
-    );
-  }
+  News.fromJson(Map<String, dynamic> json)
+      : news = json['body'],
+        date = json['published_at'];
 }

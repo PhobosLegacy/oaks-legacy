@@ -28,10 +28,8 @@ enum PokemonGender {
   undefinied,
 }
 
-enum PokemonVariant {
-  normal,
-  shiny,
-}
+/// Which gender a sprite shows.
+enum SpriteGender { male, female, both }
 
 enum PokeballType {
   undefined,

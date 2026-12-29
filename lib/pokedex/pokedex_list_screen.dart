@@ -4,7 +4,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:oaks_legacy/components/dex_filters.dart';
-import 'package:oaks_legacy/components/pkm_login.dart';
 import 'package:oaks_legacy/components/pkm_warning_icon.dart';
 import 'package:oaks_legacy/models/enums.dart';
 import 'package:oaks_legacy/models/pokemon.dart';
@@ -377,7 +376,7 @@ class _PokedexListScreenState extends State<PokedexListScreen> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (!isUserLogged) const PkmWarningIcon(),
+            const PkmWarningIcon(),
             InkWell(
               borderRadius: BorderRadius.circular(8),
               onTap: widget.onPick != null
@@ -569,8 +568,6 @@ class _PokedexListScreenState extends State<PokedexListScreen> {
 
   Widget _filtersDrawer() {
     final width = math.min(320.0, MediaQuery.sizeOf(context).width * 0.88);
-    final gens = DexData.species.map((s) => s.generation).toSet().toList()
-      ..sort((a, b) => int.parse(a).compareTo(int.parse(b)));
     return Drawer(
       width: width,
       backgroundColor: kDexPanel,
@@ -578,6 +575,12 @@ class _PokedexListScreenState extends State<PokedexListScreen> {
       child: SafeArea(
         child: StatefulBuilder(
           builder: (context, setDrawer) {
+            // Read when the drawer opens; the data isn't ready any earlier.
+            final gens = DexData.species
+                .map((s) => s.generation)
+                .toSet()
+                .toList()
+              ..sort((a, b) => int.parse(a).compareTo(int.parse(b)));
             void update(VoidCallback change) {
               setState(change);
               setDrawer(() {});
@@ -711,7 +714,7 @@ class _DexCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final spriteSize = compact ? 72.0 : 96.0;
-    final sprite = dexSprite(form.sprite(), spriteSize);
+    final sprite = dexNetworkImage(form.sprite(), spriteSize);
     final extra = form.children.length;
     return Material(
       color: anchored
@@ -918,7 +921,7 @@ class _FormChooserState extends State<_FormChooser> {
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             child: Row(
               children: [
-                dexSprite(form.sprite(), 36),
+                dexNetworkImage(form.sprite(), 36),
                 const SizedBox(width: 8),
                 Flexible(
                   child: Column(

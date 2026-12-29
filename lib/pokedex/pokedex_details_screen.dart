@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:oaks_legacy/components/dex_ui.dart';
 import 'package:oaks_legacy/constants.dart';
+import 'package:oaks_legacy/data/catalog.dart';
 import 'package:oaks_legacy/models/game.dart';
 import 'package:oaks_legacy/models/pokemon.dart';
 import 'package:oaks_legacy/pokedex/add_to_list_sheet.dart';
+import 'package:oaks_legacy/models/enums.dart';
+import 'package:oaks_legacy/models/list_info.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
 import 'package:oaks_legacy/pokedex/evolution_line.dart';
 
@@ -41,7 +44,7 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
   DexForm? _form;
   late bool _shiny = widget.shiny;
   SpriteGender? _gender;
-  Future<Map<String, int>>? _saved;
+  Future<Map<ListKind, int>>? _saved;
 
   DexForm get form => _form!;
 
@@ -166,7 +169,7 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
             bottom: -11,
             child: TypeBall(form: form, size: 302),
           ),
-          dexSprite(form.sprite(shiny: _shiny, gender: _shownGender), 240),
+          dexNetworkImage(form.sprite(shiny: _shiny, gender: _shownGender), 240),
         ],
       ),
     );
@@ -250,7 +253,7 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
           spacing: 12,
           runSpacing: 8,
           children: [
-            FutureBuilder<Map<String, int>>(
+            FutureBuilder<Map<ListKind, int>>(
               future: _saved,
               builder: (context, snapshot) {
                 final counts = snapshot.data ?? {};
@@ -409,9 +412,9 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
     final p = form.pokemon;
     final abilities = [
       for (final a in p.abilities)
-        if ('$a'.isNotEmpty) '$a',
+        if (a.isNotEmpty) a,
     ];
-    final hidden = p.hiddenAbility ?? '';
+    final hidden = p.hiddenAbility;
     final matchups = _matchupRows();
     return [
       if (extras.isNotEmpty)
@@ -534,7 +537,7 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
                     width: current ? 2 : 1,
                   ),
                 ),
-                child: dexSprite(f.sprite(shiny: _shiny), 64),
+                child: dexNetworkImage(f.sprite(shiny: _shiny), 64),
               ),
               const SizedBox(height: 4),
               Text(f.short,
@@ -673,7 +676,7 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
       ),
       child: Row(
         children: [
-          dexNetworkImage('$kImageLocalPrefix${Game.gameIcon(game.name)}',
+          dexNetworkImage(Catalog.current.gameImage(game.name),
               single ? 32 : 26),
           const SizedBox(width: 8),
           Expanded(
@@ -761,7 +764,7 @@ class _PokedexDetailsPageState extends State<PokedexDetailsPage> {
                   color: kDexCream, fontSize: 15, fontWeight: FontWeight.w800)),
         ],
       );
-      final sprite = dexSprite(species.base.sprite(), 44);
+      final sprite = dexNetworkImage(species.base.sprite(), 44);
       return InkWell(
         borderRadius: BorderRadius.circular(14),
         onTap: () => _open(species.base),

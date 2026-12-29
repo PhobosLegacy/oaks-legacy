@@ -42,6 +42,10 @@ Path drawStar(Size size) {
   return path;
 }
 
+/// What to tell people about a failure: "Exception: Full" says "Full".
+String errorText(Object error) =>
+    '$error'.replaceFirst(RegExp(r'^Exception: '), '');
+
 /// Shows an app toast. Errors stay until closed; everything else hides
 /// itself after a few seconds.
 void showSnackbar(BuildContext context, String message,
