@@ -7,11 +7,12 @@ import 'package:oaks_legacy/components/pkm_login.dart';
 import 'package:oaks_legacy/components/pkm_news.dart';
 import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/data/app_startup.dart';
+import 'package:oaks_legacy/data/data_manager.dart';
+import 'package:oaks_legacy/data/session.dart';
 import 'package:oaks_legacy/item/item_list_screen.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
 import 'package:oaks_legacy/pokedex/pokedex_list_screen.dart';
 import 'package:oaks_legacy/screens/your_trackers.dart';
-import 'package:oaks_legacy/screens/forgotpassword_screen.dart';
 import 'package:oaks_legacy/screens/maintainance_screen.dart';
 import 'preferences_screen.dart';
 
@@ -23,32 +24,16 @@ class StartScreen extends StatefulWidget {
 }
 
 class _StartScreenState extends State<StartScreen> {
-  /// Started once per app session; later visits to this screen (e.g. after
-  /// a password reset) reuse the finished load and show the menu at once.
+  /// Started once per app session; later visits to this screen reuse the
+  /// finished load and show the menu at once.
   static Future<AppStart>? _boot;
 
   late Future<AppStart> _ready = _boot ??= startApp();
-  static bool _openedReset = false;
 
   void _retry() {
     setState(() {
       _boot = null;
       _ready = _boot ??= startApp();
-    });
-  }
-
-  /// A password-reset link opens its screen on top once loading is done.
-  void _openReset(String code) {
-    if (_openedReset) return;
-    _openedReset = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => ForgotPasswordScreen(resetCode: code),
-        ),
-      );
     });
   }
 
@@ -58,13 +43,15 @@ class _StartScreenState extends State<StartScreen> {
       future: _ready,
       builder: (context, snapshot) {
         final start = snapshot.data;
-        if (start != null && start.maintenance) {
+        if (start == AppStart.maintenance) {
           return const MaintainanceScreen();
         }
-        if (start?.resetCode != null) _openReset(start!.resetCode!);
-        return _scaffold(
-          ready: start != null,
-          failed: snapshot.hasError,
+        return ValueListenableBuilder(
+          valueListenable: DataManager.changes,
+          builder: (_, __, ___) => _scaffold(
+            ready: start != null,
+            failed: snapshot.hasError,
+          ),
         );
       },
     );
@@ -116,17 +103,14 @@ class _StartScreenState extends State<StartScreen> {
             ),
           ),
           if (ready) ...[
-            Positioned(
+            const Positioned(
               top: 0,
               left: 0,
               child: SafeArea(
                 bottom: false,
                 child: Padding(
-                  padding: const EdgeInsets.only(left: 8),
-                  child: PkmAccountIcon(
-                    overlay: false,
-                    callBack: () => setState(() {}),
-                  ),
+                  padding: EdgeInsets.only(left: 8),
+                  child: PkmAccountIcon(),
                 ),
               ),
             ),
@@ -140,10 +124,10 @@ class _StartScreenState extends State<StartScreen> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (kFlags.displayNews) const PkmNewsIcon(),
-                      if (loggedUserId != '' && kFlags.displayContactUs)
+                      if (kFlags.news) const PkmNewsIcon(),
+                      if (isUserLogged && kFlags.contact)
                         const PkmContactIcon(),
-                      if (kFlags.displayDonate) const PkmDonateIcon(),
+                      const PkmDonateIcon(),
                     ],
                   ),
                 ),
@@ -212,37 +196,37 @@ class _HomeMenu extends StatelessWidget {
       MainScreenButton(
         title: 'Pokédex',
         subtitle: 'Check data of all Pokemon!',
-        image: 'main/mew.png',
+        image: 'main/mew',
         screen: PokedexListScreen(pokemons: kPokedex),
       ),
       const MainScreenButton(
         title: 'Collection',
         subtitle: 'See and edit your collection.',
-        image: 'main/pikachu.png',
+        image: 'main/pikachu',
         screen: CollectionScreen(),
       ),
       const MainScreenButton(
         title: 'Trackers',
         subtitle: 'Track your progress through game pokedex!',
-        image: 'main/eevee.png',
+        image: 'main/eevee',
         screen: YourTrackersScreen(),
       ),
       const MainScreenButton(
         title: 'Looking For',
         subtitle: 'Make a list of the pokemon you are looking for.',
-        image: 'main/bulbasaur.png',
+        image: 'main/bulbasaur',
         screen: LookingForScreen(),
       ),
       const MainScreenButton(
         title: 'For Trade',
         subtitle: 'Show everyone what you have for trade!',
-        image: 'main/charmander.png',
+        image: 'main/charmander',
         screen: ForTradeScreen(),
       ),
       const MainScreenButton(
         title: 'Settings',
         subtitle: 'Set up trainer names and other configs',
-        image: 'main/squirtle.png',
+        image: 'main/squirtle',
         screen: PreferencesScreen(),
       ),
     ];

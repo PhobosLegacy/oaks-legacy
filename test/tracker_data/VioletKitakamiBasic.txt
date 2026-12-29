@@ -1,0 +1,200 @@
+#001 | 0167 | Spinarak | bug/poison
+#002 | 0168 | Ariados | bug/poison
+#003 | 0193 | Yanma | bug/flying
+#004 | 0469 | Yanmega | bug/flying
+#005 | 0194 | Wooper | water/ground
+#006 | 0195 | Quagsire | water/ground
+#007 | 0261 | Poochyena | dark
+#008 | 0262 | Mightyena | dark
+#009 | 0313 | Volbeat | bug | maleOnly
+#010 | 0314 | Illumise | bug | femaleOnly
+#011 | 0341 | Corphish | water
+#012 | 0342 | Crawdaunt | water/dark
+#013 | 0540 | Sewaddle | bug/grass
+#014 | 0541 | Swadloon | bug/grass
+#015 | 0542 | Leavanny | bug/grass
+#016 | 0742 | Cutiefly | bug/fairy
+#017 | 0743 | Ribombee | bug/fairy
+#018 | 0023 | Ekans | poison
+#019 | 0024 | Arbok | poison
+#020 | 0172 | Pichu | electric
+#021 | 0025 | Pikachu | electric
+#022 | 0026 | Raichu | electric
+#023 | 0069 | Bellsprout | grass/poison
+#024 | 0070 | Weepinbell | grass/poison
+#025 | 0071 | Victreebel | grass/poison
+#026 | 0161 | Sentret | normal
+#027 | 0162 | Furret | normal
+#028 | 0396 | Starly | normal/flying
+#029 | 0397 | Staravia | normal/flying
+#030 | 0398 | Staraptor | normal/flying
+#031 | 0753 | Fomantis | grass
+#032 | 0754 | Lurantis | grass
+#033 | 0840 | Applin | grass/dragon
+#034 | 0841 | Flapple | grass/dragon
+#035 | 0842 | Appletun | grass/dragon
+#036 | 1011 | Dipplin | grass/dragon
+#037 | 0037 | Vulpix | fire
+#038 | 0038 | Ninetales | fire
+#039 | 0060 | Poliwag | water
+#040 | 0061 | Poliwhirl | water
+#041 | 0062 | Poliwrath | water/fighting
+#042 | 0186 | Politoed | water
+#043 | 0129 | Magikarp | water
+#044 | 0130 | Gyarados | water/flying
+#045 | 0163 | Hoothoot | normal/flying
+#046 | 0164 | Noctowl | normal/flying
+#047 | 0190 | Aipom | normal
+#048 | 0424 | Ambipom | normal
+#049 | 0214 | Heracross | bug/fighting
+#050 | 0220 | Swinub | ice/ground
+#051 | 0221 | Piloswine | ice/ground
+#052 | 0473 | Mamoswine | ice/ground
+#053 | 0234 | Stantler | normal
+#054 | 0273 | Seedot | grass
+#055 | 0274 | Nuzleaf | grass/dark
+#056 | 0275 | Shiftry | grass/dark
+#057 | 0280 | Ralts | psychic/fairy
+#058 | 0281 | Kirlia | psychic/fairy
+#059 | 0282 | Gardevoir | psychic/fairy
+#060 | 0475 | Gallade | psychic/fighting | maleOnly
+#061 | 0401 | Kricketot | bug
+#062 | 0402 | Kricketune | bug
+#063 | 0417 | Pachirisu | electric
+#064 | 0447 | Riolu | fighting
+#065 | 0448 | Lucario | fighting/steel
+#066 | 0548 | Petilil | grass | femaleOnly
+#067 | 0549 | Lilligant | grass | femaleOnly
+#068 | 0708 | Phantump | ghost/grass
+#069 | 0709 | Trevenant | ghost/grass
+#070 | 0744 | Rockruff | rock
+#071 | 0745 | Lycanroc | form=Midday Form | rock
+#072 | 0819 | Skwovet | normal
+#073 | 0820 | Greedent | normal
+#074 | 0948 | Toedscool | ground/grass
+#075 | 0949 | Toedscruel | ground/grass
+#076 | 1012 | Poltchageist | form=Artisan Form | grass/ghost | genderless
+#077 | 1013 | Sinistcha | form=Masterpiece Form | grass/ghost | genderless
+#078 | 0058 | Growlithe | fire
+#079 | 0059 | Arcanine | fire
+#080 | 0074 | Geodude | rock/ground
+#081 | 0075 | Graveler | rock/ground
+#082 | 0076 | Golem | rock/ground
+#083 | 0438 | Bonsly | rock
+#084 | 0185 | Sudowoodo | rock
+#085 | 0532 | Timburr | fighting
+#086 | 0533 | Gurdurr | fighting
+#087 | 0534 | Conkeldurr | fighting
+#088 | 0714 | Noibat | flying/dragon
+#089 | 0715 | Noivern | flying/dragon
+#090 | 0846 | Arrokuda | water
+#091 | 0847 | Barraskewda | water
+#092 | 0856 | Hatenna | psychic | femaleOnly
+#093 | 0857 | Hattrem | psychic | femaleOnly
+#094 | 0858 | Hatterene | psychic/fairy | femaleOnly
+#095 | 0877 | Morpeko | form=Full Belly Mode | electric/dark
+#096 | 0968 | Orthworm | steel
+#097 | 0924 | Tandemaus | normal | genderless
+#098 | 0925 | Maushold | form=Family of Four | normal | genderless
+#099 | 0056 | Mankey | fighting
+#100 | 0057 | Primeape | fighting
+#101 | 0979 | Annihilape | fighting/ghost
+#102 | 0446 | Munchlax | normal
+#103 | 0143 | Snorlax | normal
+#104 | 0270 | Lotad | water/grass
+#105 | 0271 | Lombre | water/grass
+#106 | 0272 | Ludicolo | water/grass
+#107 | 0299 | Nosepass | rock
+#108 | 0476 | Probopass | rock/steel
+#109 | 0403 | Shinx | electric
+#110 | 0404 | Luxio | electric
+#111 | 0405 | Luxray | electric
+#112 | 0736 | Grubbin | bug
+#113 | 0737 | Charjabug | bug/electric
+#114 | 0738 | Vikavolt | bug/electric
+#115 | 0741 | Oricorio | form=Baile Style | fire/flying
+#116 | 0027 | Sandshrew | ground
+#117 | 0028 | Sandslash | ground
+#118 | 0092 | Gastly | ghost/poison
+#119 | 0093 | Haunter | ghost/poison
+#120 | 0094 | Gengar | ghost/poison
+#121 | 0207 | Gligar | ground/flying | Scarlet Exclusive
+#122 | 0472 | Gliscor | ground/flying | Scarlet Exclusive
+#123 | 0228 | Houndour | dark/fire
+#124 | 0229 | Houndoom | dark/fire
+#125 | 0325 | Spoink | psychic
+#126 | 0326 | Grumpig | psychic
+#127 | 0629 | Vullaby | dark/flying | femaleOnly
+#128 | 0630 | Mandibuzz | dark/flying | femaleOnly
+#129 | 0749 | Mudbray | ground
+#130 | 0750 | Mudsdale | ground
+#131 | 0782 | Jangmo-o | dragon
+#132 | 0783 | Hakamo-o | dragon/fighting
+#133 | 0784 | Kommo-o | dragon/fighting
+#134 | 0962 | Bombirdier | flying/dark
+#135 | 0109 | Koffing | poison
+#136 | 0110 | Weezing | poison
+#137 | 0619 | Mienfoo | fighting
+#138 | 0620 | Mienshao | fighting
+#139 | 0355 | Duskull | ghost
+#140 | 0356 | Dusclops | ghost
+#141 | 0477 | Dusknoir | ghost
+#142 | 0433 | Chingling | psychic
+#143 | 0358 | Chimecho | psychic
+#144 | 0218 | Slugma | fire
+#145 | 0219 | Magcargo | fire/rock
+#146 | 0607 | Litwick | ghost/fire
+#147 | 0608 | Lampent | ghost/fire
+#148 | 0609 | Chandelure | ghost/fire
+#149 | 0283 | Surskit | bug/water
+#150 | 0284 | Masquerain | bug/flying
+#151 | 0173 | Cleffa | fairy
+#152 | 0035 | Clefairy | fairy
+#153 | 0036 | Clefable | fairy
+#154 | 0436 | Bronzor | steel/psychic | genderless
+#155 | 0437 | Bronzong | steel/psychic | genderless
+#156 | 0969 | Glimmet | rock/poison
+#157 | 0970 | Glimmora | rock/poison
+#158 | 0349 | Feebas | water
+#159 | 0350 | Milotic | water
+#160 | 0206 | Dunsparce | normal
+#161 | 0982 | Dudunsparce | form=Two-Segment Form | normal
+#162 | 0339 | Barboach | water/ground
+#163 | 0340 | Whiscash | water/ground
+#164 | 0443 | Gible | dragon/ground
+#165 | 0444 | Gabite | dragon/ground
+#166 | 0445 | Garchomp | dragon/ground
+#167 | 0703 | Carbink | rock/fairy | genderless
+#168 | 0757 | Salandit | poison/fire
+#169 | 0758 | Salazzle | poison/fire | femaleOnly
+#170 | 0215 | Sneasel | dark/ice
+#171 | 0461 | Weavile | dark/ice
+#172 | 0361 | Snorunt | ice
+#173 | 0362 | Glalie | ice
+#174 | 0478 | Froslass | ice/ghost | femaleOnly
+#175 | 0602 | Tynamo | electric
+#176 | 0603 | Eelektrik | electric
+#177 | 0604 | Eelektross | electric
+#178 | 0704 | Goomy | dragon
+#179 | 0705 | Sliggoo | dragon
+#180 | 0706 | Goodra | dragon
+#181 | 0580 | Ducklett | water/flying
+#182 | 0581 | Swanna | water/flying
+#183 | 0833 | Chewtle | water
+#184 | 0834 | Drednaw | water/rock
+#185 | 0845 | Cramorant | flying/water | Scarlet Exclusive
+#186 | 0624 | Pawniard | dark/steel
+#187 | 0625 | Bisharp | dark/steel
+#188 | 0983 | Kingambit | dark/steel
+#189 | 0778 | Mimikyu | ghost/fairy
+#190 | 0859 | Impidimp | dark/fairy | maleOnly
+#191 | 0860 | Morgrem | dark/fairy | maleOnly
+#192 | 0861 | Grimmsnarl | dark/fairy | maleOnly
+#193 | 0876 | Indeedee | form=Indeedee ♂ | psychic/normal
+#194 | 0550 | Basculin | form=White-Striped Form | water
+#195 | 0902 | Basculegion | water/ghost
+#196 | 0901 | Ursaluna | form=Bloodmoon Form | ground/normal | maleOnly | shiny locked
+#197 | 1014 | Okidogi | poison/fighting | maleOnly | shiny locked
+#198 | 1015 | Munkidori | poison/psychic | maleOnly | shiny locked
+#199 | 1016 | Fezandipiti | poison/fairy | maleOnly | shiny locked
+#200 | 1017 | Ogerpon | form=Teal Mask | grass | femaleOnly | shiny locked

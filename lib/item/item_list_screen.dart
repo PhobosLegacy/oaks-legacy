@@ -4,29 +4,30 @@ import 'package:flutter/material.dart';
 import 'package:oaks_legacy/components/button_screenshot.dart';
 import 'package:oaks_legacy/components/dex_filters.dart';
 import 'package:oaks_legacy/components/dex_toast.dart';
-import 'package:oaks_legacy/components/pkm_login.dart';
 import 'package:oaks_legacy/components/pkm_scrollbar.dart';
 import 'package:oaks_legacy/components/pkm_warning_icon.dart';
 import 'package:oaks_legacy/constants.dart';
+import 'package:oaks_legacy/data/catalog.dart';
 import 'package:oaks_legacy/item/item_tile.dart';
 import 'package:oaks_legacy/models/enums.dart';
-import 'package:oaks_legacy/models/game.dart';
 import 'package:oaks_legacy/models/item.dart';
+import 'package:oaks_legacy/models/list_info.dart';
 import 'package:oaks_legacy/pokedex/add_to_list_sheet.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
 import 'package:oaks_legacy/pokedex/pokedex_list_screen.dart';
 import 'package:oaks_legacy/tracker/tracker_details_screen.dart';
+import 'package:oaks_legacy/utils/functions.dart';
 import 'package:oaks_legacy/utils/items_manager.dart';
 import 'package:screenshot/screenshot.dart';
 
 /// Collection, Looking For and For Trade: the same screen over a different
-/// saved list ([screenKey]).
+/// saved list ([kind]).
 class BaseCollectionScreen extends StatefulWidget {
-  final String screenKey;
+  final ListKind kind;
   final String title;
 
   const BaseCollectionScreen({
-    required this.screenKey,
+    required this.kind,
     required this.title,
     super.key,
   });
@@ -42,7 +43,8 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
   final ScrollController _scroll = ScrollController();
   final TextEditingController _search = TextEditingController();
 
-  List<Item> _all = [];
+  ItemList? _list;
+  List<Item> get _all => _list?.items ?? const [];
   bool _loaded = false;
   Object? _loadError;
 
@@ -53,7 +55,7 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
   bool _desc = false;
   CollectionDisplayType _grouping = CollectionDisplayType.flatList;
 
-  bool get _lookingFor => widget.screenKey == kLookingFor;
+  bool get _lookingFor => widget.kind == ListKind.lookingFor;
 
   bool get _filtering =>
       _search.text.trim().isNotEmpty ||
@@ -81,10 +83,10 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
 
   Future<void> _load() async {
     try {
-      final List<Item> items = await retrieveItems(widget.screenKey);
+      final list = await ItemList.open(widget.kind);
       if (!mounted) return;
       setState(() {
-        _all = List<Item>.of(items);
+        _list = list;
         _loaded = true;
         _loadError = null;
       });
@@ -99,10 +101,10 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
 
   Future<void> _save() async {
     try {
-      await saveItems(widget.screenKey, _all);
+      await _list!.save();
     } catch (error) {
       if (mounted) {
-        showDexToast(context, "Couldn't save your list. ($error)",
+        showDexToast(context, "Couldn't save your list. (${errorText(error)})",
             kind: DexToastKind.error);
       }
     }
@@ -110,9 +112,6 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
 
   /// Called by the details screen after every edit.
   void _changed(Item item) {
-    try {
-      item.displayImage = item.updateDisplayImage();
-    } catch (_) {}
     if (mounted) setState(() {});
     _save();
   }
@@ -149,7 +148,7 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
               form: form,
               shiny: false,
               gender: SpriteGender.both,
-              destination: widget.screenKey,
+              destination: widget.kind,
             );
             if (added == true) await _load();
           },
@@ -307,7 +306,7 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (!isUserLogged) const PkmWarningIcon(),
+            const PkmWarningIcon(),
             Flexible(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -425,7 +424,7 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
               (context, index) {
                 final item = list[index];
                 return ItemTile(
-                  key: ValueKey(item.ref),
+                  key: ValueKey(item.id),
                   item: item,
                   lookingFor: _lookingFor,
                   onTap: () => _open(list, index),
@@ -478,11 +477,11 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
     return Row(
       children: [
         if (byGame && known) ...[
-          dexNetworkImage('$kImageLocalPrefix${Game.gameIcon(key)}', 28),
+          dexNetworkImage(Catalog.current.gameImage(key), 28),
           const SizedBox(width: 10),
         ],
         if (!byGame) ...[
-          dexSprite('${kImageLocalPrefix}mons/${items.first.displayImage}', 32),
+          dexNetworkImage(items.first.imageUrl, 32),
           const SizedBox(width: 8),
         ],
         Flexible(
@@ -510,10 +509,10 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
   }
 
   String get _emptyTitle {
-    switch (widget.screenKey) {
-      case kLookingFor:
+    switch (widget.kind) {
+      case ListKind.lookingFor:
         return 'Nothing on your list yet.';
-      case kForTrade:
+      case ListKind.forTrade:
         return 'Nothing up for trade yet.';
       default:
         return 'Your collection is empty.';
@@ -521,10 +520,10 @@ class _BaseCollectionScreenState extends State<BaseCollectionScreen> {
   }
 
   String get _emptyBody {
-    switch (widget.screenKey) {
-      case kLookingFor:
+    switch (widget.kind) {
+      case ListKind.lookingFor:
         return 'Add the Pokémon you are hunting for.';
-      case kForTrade:
+      case ListKind.forTrade:
         return 'Add the Pokémon you are happy to trade.';
       default:
         return 'Add the Pokémon you own to keep track of them.';
@@ -714,7 +713,7 @@ class _AddButton extends StatelessWidget {
 class CollectionScreen extends BaseCollectionScreen {
   const CollectionScreen({super.key})
       : super(
-          screenKey: kCollectionKey,
+          kind: ListKind.collection,
           title: 'My Collection',
         );
 }
@@ -722,7 +721,7 @@ class CollectionScreen extends BaseCollectionScreen {
 class LookingForScreen extends BaseCollectionScreen {
   const LookingForScreen({super.key})
       : super(
-          screenKey: kLookingFor,
+          kind: ListKind.lookingFor,
           title: 'Looking For',
         );
 }
@@ -730,7 +729,7 @@ class LookingForScreen extends BaseCollectionScreen {
 class ForTradeScreen extends BaseCollectionScreen {
   const ForTradeScreen({super.key})
       : super(
-          screenKey: kForTrade,
+          kind: ListKind.forTrade,
           title: 'For Trade',
         );
 }

@@ -1,25 +1,39 @@
+import 'package:flutter/widgets.dart' show StringCharacters;
+import 'package:oaks_legacy/constants.dart';
+import 'package:oaks_legacy/data/catalog.dart';
 import 'package:oaks_legacy/models/enums.dart';
+import 'package:oaks_legacy/models/game.dart';
+import 'package:oaks_legacy/models/list_info.dart';
 import 'package:oaks_legacy/models/pokemon.dart';
 import 'package:uuid/uuid.dart';
 
-import '../constants.dart';
-import 'game.dart';
-
+/// One Pokémon in a tracker or list, as the screens show it.
 class Item {
+  /// Identifies this entry wherever it is saved.
+  String id;
+
+  /// The catalog entry it came from, and the form it stands for.
+  final String ref;
+  final String slug;
+
   final String name;
   final String formName;
   String number;
   final String natDexNumber;
-  final String ref;
   final PokemonType type1;
   final PokemonType? type2;
   final List<Item> forms;
-  final List<dynamic> image;
   final Game game;
-  final String origin;
 
-  String displayName;
-  String displayImage;
+  /// Set when a living dex wants a male and a female: which one this is.
+  SpriteGender genderSlot;
+
+  /// The tracker it was sent to the collection from.
+  String? sourceList;
+
+  /// The name to show without a nickname, such as "Pikachu ♀".
+  String label;
+  String nickname;
   PokemonGender gender;
   String ability;
   PokeballType ball;
@@ -32,57 +46,31 @@ class Item {
   CaptureMethod capturedMethod;
   List<PokemonAttributes> attributes;
 
-  Item.fromJson(Map<String, dynamic> json)
-      : name = json['name'],
-        formName = json['formName'],
-        number = json['number'],
-        natDexNumber = json['natDexNumber'],
-        ref = json['ref'],
-        displayName = json['displayName'],
-        displayImage = json['displayImage'],
-        image = json['image'],
-        gender = PokemonGender.values.byName(json['gender']),
-        type1 = PokemonType.values.byName(json['type1']),
-        type2 = json['type2'] == null
-            ? null
-            : PokemonType.values.byName(json['type2']),
-        ability = json['ability'],
-        ball = PokeballType.values.byName(json['ball']),
-        captured = json['captured'],
-        catchDate = json['catchDate'],
-        origin = json['origin'],
-        currentLocation = json['currentLocation'],
-        originalLocation = json['originalLocation'],
-        level = json['level'],
-        forms = json['forms'] != null
-            ? List<Item>.from(
-                json['forms'].map((model) => Item.fromJson(model)))
-            : [],
-        game = Game.fromJson(json['game']),
-        capturedMethod = CaptureMethod.values.byName(json['capturedMethod']),
-        trainerName = json['trainerName'],
-        attributes = json['attributes'] != null
-            ? List<PokemonAttributes>.from(json['attributes']
-                .map((model) => PokemonAttributes.values.byName(model)))
-            : [];
+  /// Saved values this version of the app has no name for, such as a new
+  /// ball. They are saved again as they were.
+  Entry _unknown = const {};
 
-  Item.fromDex(Pokemon dexPokemon, Game gameSelected, String entryOrigin,
+  /// What this entry looks like before anyone changes it.
+  Entry? _untouched;
+
+  Item.fromDex(Pokemon dexPokemon, Game gameSelected,
       {bool useGameDexNumber = false})
-      : name = dexPokemon.name,
+      : id = newId(),
+        ref = dexPokemon.ref,
+        slug = dexPokemon.slug,
+        name = dexPokemon.name,
         formName = dexPokemon.formName,
         number = (useGameDexNumber) ? gameSelected.number : dexPokemon.number,
         natDexNumber = dexPokemon.number,
-        ref = "${dexPokemon.ref}_${const Uuid().v4().toString()}",
-        displayName = dexPokemon.name,
-        displayImage = dexPokemon.image[0],
-        image = dexPokemon.image.toList(),
+        label = dexPokemon.name,
+        nickname = '',
+        genderSlot = SpriteGender.both,
         type1 = dexPokemon.type1,
         type2 = dexPokemon.type2,
-        forms = dexPokemon.forms.isNotEmpty
-            ? List<Item>.from(dexPokemon.forms.map((model) => Item.fromDex(
-                model, gameSelected, entryOrigin,
-                useGameDexNumber: useGameDexNumber)))
-            : [],
+        forms = [
+          for (final form in dexPokemon.forms)
+            Item.fromDex(form, gameSelected, useGameDexNumber: useGameDexNumber)
+        ],
         gender = (dexPokemon.genderRatio.genderless == "100")
             ? PokemonGender.genderless
             : (dexPokemon.genderRatio.female == "100")
@@ -93,9 +81,8 @@ class Item {
         ball = PokeballType.undefined,
         captured = false,
         catchDate = "",
-        origin = entryOrigin,
         originalLocation = gameSelected.name,
-        currentLocation = entryOrigin,
+        currentLocation = gameSelected.name,
         level = kValueNotFound,
         ability = kValueNotFound,
         game = gameSelected,
@@ -103,15 +90,19 @@ class Item {
         capturedMethod = CaptureMethod.unknown,
         attributes = [];
 
+  /// The same Pokémon as an entry of its own, without its forms.
   Item.copy(Item item)
-      : name = item.name,
+      : id = newId(),
+        ref = item.ref,
+        slug = item.slug,
+        name = item.name,
         formName = item.formName,
         number = item.number,
         natDexNumber = item.natDexNumber,
-        ref = item.ref,
-        image = item.image.toList(),
-        displayName = item.displayName,
-        displayImage = item.displayImage,
+        label = item.label,
+        nickname = item.nickname,
+        genderSlot = item.genderSlot,
+        sourceList = item.sourceList,
         type1 = item.type1,
         type2 = item.type2,
         forms = [],
@@ -119,7 +110,6 @@ class Item {
         ball = item.ball,
         captured = item.captured,
         catchDate = item.catchDate,
-        origin = item.origin,
         currentLocation = item.currentLocation,
         originalLocation = item.originalLocation,
         level = item.level,
@@ -127,52 +117,126 @@ class Item {
         game = item.game,
         trainerName = item.trainerName,
         capturedMethod = item.capturedMethod,
-        attributes = item.attributes;
+        attributes = [...item.attributes],
+        _unknown = item._unknown;
 
-  Map<String, dynamic> toJson() {
-    return {
-      'name': name,
-      'formName': formName,
-      'number': number,
-      'natDexNumber': natDexNumber,
-      'ref': ref,
-      'displayName': displayName,
-      'displayImage': displayImage,
-      'image': image,
-      'type1': type1.name,
-      'type2': type2?.name,
-      'forms': forms.map((i) => i.toJson()).toList(),
-      'gender': gender.name,
-      'ball': ball.name,
+  static String newId() => const Uuid().v4();
+
+  String get displayName => nickname.isEmpty ? label : nickname;
+
+  // ---------------------------------------------------------------- saving
+
+  /// One entry of a tracker is identified by its form and gender slot.
+  String get slot => '$slug|${_slotCode(genderSlot)}';
+
+  static String _slotCode(SpriteGender slot) =>
+      slot == SpriteGender.both ? 'any' : slot.name;
+
+  static String _cut(String text, int max) {
+    final trimmed = text.trim();
+    // By character, so an emoji is never cut in half.
+    return trimmed.length <= max
+        ? trimmed
+        : trimmed.characters.takeWhile((() {
+            var length = 0;
+            return (String c) => (length += c.length) <= max;
+          })()).toString().trim();
+  }
+
+  /// For saving. [position] and the number are only kept in custom trackers.
+  Entry toEntry({int? position}) {
+    final catalog = Catalog.current;
+    final date = DateTime.tryParse(catchDate);
+    final known = compactEntry({
+      'id': id,
+      'form': slug,
+      'gender_slot': _slotCode(genderSlot),
       'captured': captured,
-      'catchDate': catchDate,
-      'origin': origin,
-      'currentLocation': currentLocation,
-      'originalLocation': originalLocation,
-      'ability': ability,
-      'level': level,
-      'game': game.toJson(),
-      'trainerName': trainerName,
-      'capturedMethod': capturedMethod.name,
-      'attributes': attributes.map((e) => e.name).toList()
+      'nickname': _cut(nickname, 40),
+      'gender': switch (gender) {
+        PokemonGender.male || PokemonGender.maleOnly => 'male',
+        PokemonGender.female || PokemonGender.femaleOnly => 'female',
+        PokemonGender.genderless => 'genderless',
+        PokemonGender.undefinied => 'unknown',
+      },
+      'is_shiny': attributes.contains(PokemonAttributes.isShiny),
+      'is_alpha': attributes.contains(PokemonAttributes.isAlpha),
+      'has_costume': attributes.contains(PokemonAttributes.hasCostume),
+      'ball': catalog.ballSlug(ball),
+      'ability': catalog.abilitySlug(ability),
+      'level': int.tryParse(level)?.clamp(1, 100),
+      'caught_on': date == null
+          ? null
+          : '${date.year}-${'${date.month}'.padLeft(2, '0')}-'
+              '${'${date.day}'.padLeft(2, '0')}',
+      'capture_method': capturedMethod.name,
+      'trainer_name': _cut(trainerName, 40),
+      'original_game': catalog.game(originalLocation)?.slug,
+      'current_game': catalog.game(currentLocation)?.slug,
+      'source_list_id': sourceList,
+      if (position != null) ...{
+        'position': position,
+        'custom_number': _cut(number, 20),
+      }
+    });
+    return {..._unknown, ...known};
+  }
+
+  /// Fills in what was saved.
+  void apply(Entry entry) {
+    final catalog = Catalog.current;
+    String game(String field) =>
+        catalog.gameBySlug(entry[field])?.name ?? 'Unknown';
+    id = entry['id'];
+    genderSlot = switch (entry['gender_slot']) {
+      'male' => SpriteGender.male,
+      'female' => SpriteGender.female,
+      _ => SpriteGender.both,
+    };
+    captured = entry['captured'] ?? false;
+    nickname = entry['nickname'] ?? '';
+    // A form with only one option keeps it.
+    if (const [PokemonGender.male, PokemonGender.female, PokemonGender.undefinied]
+        .contains(gender)) {
+      gender = switch (entry['gender']) {
+        'male' => PokemonGender.male,
+        'female' => PokemonGender.female,
+        _ => PokemonGender.undefinied,
+      };
+    }
+    attributes = [
+      if (entry['is_shiny'] == true) PokemonAttributes.isShiny,
+      if (entry['is_alpha'] == true) PokemonAttributes.isAlpha,
+      if (entry['has_costume'] == true) PokemonAttributes.hasCostume,
+    ];
+    ball = catalog.ballBySlug(entry['ball']) ?? PokeballType.undefined;
+    ability = catalog.abilities[entry['ability']] ?? kValueNotFound;
+    level = '${entry['level'] ?? kValueNotFound}';
+    catchDate = entry['caught_on'] ?? '';
+    capturedMethod =
+        CaptureMethod.values.byName(entry['capture_method'] ?? 'unknown');
+    trainerName = entry['trainer_name'] ?? '';
+    originalLocation = game('original_game');
+    currentLocation = game('current_game');
+    sourceList = entry['source_list_id'];
+    number = entry['custom_number'] ?? number;
+    _unknown = {
+      if (entry['ball'] != null && ball == PokeballType.undefined)
+        'ball': entry['ball'],
+      if (entry['ability'] != null && ability == kValueNotFound)
+        'ability': entry['ability'],
+      for (final field in ['original_game', 'current_game'])
+        if (entry[field] != null && game(field) == 'Unknown')
+          field: entry[field],
     };
   }
 
-  static Item createPlaceholderItem(
-      List<int> indexes, String origin, List<Pokemon> pokemons) {
-    Pokemon pokemon = pokemons.current(indexes);
-    Game tempGame =
-        Game(name: "Unknown", dex: "", number: "", notes: "", shinyLocked: "");
-    Item item = Item.fromDex(
-      pokemon,
-      tempGame,
-      origin,
-      useGameDexNumber: true,
-    );
-    item.currentLocation = "Unknown";
-    item.catchDate = DateTime.now().toString();
-    return item;
-  }
+  /// Marks the current state as the empty slot of a tracker, which isn't
+  /// saved.
+  void markUntouched() => _untouched = toEntry();
+
+  bool get isTouched =>
+      _untouched == null || !sameEntry({...toEntry(), 'id': null}, {..._untouched!, 'id': null});
 
   formattedTypes() {
     var union = type1.name;
@@ -183,32 +247,36 @@ class Item {
     return union;
   }
 
-  bool hasGenderDiff() {
-    if (name == "Oinkologne" || name == "Indeedee" || name == "Meowstic") {
-      return false;
-    }
-    return image.any((img) => !img.contains("-mf.") && !img.contains("-g."));
-  }
+  /// This Pokémon in the catalog.
+  Pokemon? get dexForm => Catalog.current.form(slug);
 
-  static isCaptured(Item pokemon) {
-    if (pokemon.forms.isNotEmpty) {
-      if (pokemon.forms.every((element) => element.captured == true)) {
-        return CaptureType.full;
-      }
+  bool get isShiny => attributes.contains(PokemonAttributes.isShiny);
 
-      if (pokemon.forms.every((element) => element.captured == false)) {
-        return CaptureType.empty;
-      }
+  /// Always the picture for the current shiny and gender choices.
+  String get imageUrl =>
+      dexForm?.spriteUrl(
+          shiny: isShiny,
+          gender: switch (gender) {
+            PokemonGender.female => SpriteGender.female,
+            PokemonGender.male => SpriteGender.male,
+            _ => SpriteGender.both,
+          }) ??
+      Catalog.current.notAvailable;
 
-      return CaptureType.partial;
-    } else {
-      return (pokemon.captured) ? CaptureType.full : CaptureType.empty;
-    }
+  bool hasGenderDiff() => dexForm?.hasGenderSprites ?? false;
+
+  /// Looks at every Pokémon below a group, however deep.
+  static CaptureType isCaptured(Item pokemon) {
+    final slots = [pokemon].asFlatList();
+    if (slots.every((item) => item.captured)) return CaptureType.full;
+    return slots.any((item) => item.captured)
+        ? CaptureType.partial
+        : CaptureType.empty;
   }
 }
 
 extension ListItemExtensions on List<Item>? {
-  asFlatList() {
+  List<Item> asFlatList() {
     List<Item> filtered = [];
 
     for (var pokemon in this!) {
@@ -368,43 +436,4 @@ containsType(List<String> filterTypes, List<PokemonType?> pkmTypes) {
     if (!filterTypes.contains(pkmTypes[1]!.name)) return false;
   }
   return true;
-}
-
-extension ItemExtensions on Item {
-  String getImage(PokemonVariant variant, PokemonGender? gender) {
-    String v = (variant == PokemonVariant.shiny) ? "-shiny-" : "-normal-";
-    String g = "";
-    switch (gender) {
-      case PokemonGender.female:
-        hasGenderDiff() ? g = "-f." : g = "-mf.";
-        break;
-      case PokemonGender.genderless:
-        g = "-g.";
-        break;
-      case PokemonGender.male:
-      default:
-        hasGenderDiff() ? g = "-m." : g = "-mf.";
-        break;
-    }
-
-    String image =
-        this.image.firstWhere((img) => img.contains(v) && img.contains(g));
-    return image;
-  }
-
-  imageVariant() {
-    if (displayImage.contains('-normal-')) {
-      return PokemonVariant.normal;
-    }
-
-    return PokemonVariant.shiny;
-  }
-
-  String updateDisplayImage() {
-    if (attributes.contains(PokemonAttributes.isShiny)) {
-      return getImage(PokemonVariant.shiny, gender);
-    } else {
-      return getImage(PokemonVariant.normal, gender);
-    }
-  }
 }

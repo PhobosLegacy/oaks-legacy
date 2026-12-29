@@ -1,132 +1,95 @@
-// import 'package:flutter/foundation.dart'; //for debugPrint(jsonEncode(pkmFromDex));
-import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
-import 'package:oaks_legacy/constants.dart';
-import 'package:oaks_legacy/models/pokemon.dart';
-import 'package:oaks_legacy/models/tracker.dart';
+import 'package:oaks_legacy/data/catalog.dart';
+import 'package:oaks_legacy/models/game.dart';
+import 'package:oaks_legacy/models/item.dart';
 import 'package:oaks_legacy/utils/trackers_manager.dart';
+
 import 'test_scenarios.dart';
 import 'test_utils.dart';
 
+/// After an intended data change, rewrite the expected files with
+/// `UPDATE_TRACKERS=1 flutter test test/tracker_test.dart` and review the diff.
+final _update = Platform.environment.containsKey('UPDATE_TRACKERS');
+
 void main() {
-  setUpAll(() async {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    var file = await File(kPokedexFileLocation).readAsString();
-    kPokedex = await Pokemon.createPokedex(file);
+  setUpAll(useTestCatalog);
+
+  for (final (file, game, dex, type) in trackers) {
+    test('Create tracker: $file', () async {
+      final tracker = await createTracker(file, game, dex, type, save: false);
+      final expected = File('test/tracker_data/$file.txt');
+      final actual = describe(tracker.pokemons);
+      if (_update) expected.writeAsStringSync(actual);
+      expect(actual, expected.readAsStringSync());
+    });
+  }
+
+  test('every Pokémon in every tracker has its own place in the dex', () {
+    var checked = 0;
+    for (final game in Catalog.current.games) {
+      for (final dex in game.dexes) {
+        for (final type in dex.trackerTypes) {
+          final slots = buildTracker('', game.name, dex.name, type)
+              .pokemons
+              .asFlatList();
+          final reason = '${game.name} ${dex.name} $type';
+          expect(slots.map((item) => item.slot).toSet().length, slots.length,
+              reason: reason);
+          for (final item in slots) {
+            expect(Catalog.current.isInDex(item.slug, game.slug, dex.slug),
+                isTrue,
+                reason: '$reason ${item.slug}');
+            expect(item.isTouched, isFalse);
+          }
+          checked++;
+        }
+      }
+    }
+    expect(checked, 345);
   });
 
-  group('Tracker_Manager.dart', () {
-    for (final trackerData in trackers) {
-      test('Create Tracker -> ${trackerData['testFileName']}', () async {
-        // Arrange
-        var file = jsonDecode(
-            await File('test/tracker_data/${trackerData['testFileName']}.json')
-                .readAsString());
-
-        // Act
-        Tracker tracker = await createTracker(
-            trackerData['trackerName'],
-            trackerData['gameName'],
-            trackerData['dexName'],
-            trackerData['trackerType'],
-            save: false);
-
-        // Assert
-        expect(tracker, isNotNull, reason: "Tracker is null.");
-        expect(tracker.pokemons.length, equals(trackerData['lenght']),
-            reason: "Size of pokemons in tracker doesn't match test files.");
-
-        for (var i = 0; i < tracker.pokemons.length; i++) {
-          validateItemFromTracker(
-              tracker.pokemons[i], file['pokemons'][i], tracker.ref, i);
+  test('every offered tracker has Pokémon with pictures', () async {
+    for (final game in Dex.availableGames()) {
+      final dexes = Dex.availableDex(game);
+      expect(dexes, isNotEmpty, reason: game);
+      for (final dex in dexes) {
+        final types = Dex.availableTrackerType(game, dex);
+        expect(types, isNotEmpty, reason: '$game $dex');
+        for (final type in types) {
+          final tracker = await createTracker('', game, dex, type, save: false);
+          // Everything announced for Winds and Waves is still shiny locked.
+          if (!type.contains('Shiny')) {
+            expect(tracker.pokemons, isNotEmpty, reason: '$game $dex $type');
+          }
+          for (final Item item in tracker.pokemons.asFlatList()) {
+            expect(item.dexForm, isNotNull, reason: item.name);
+            expect(item.imageUrl, startsWith(imagesUrl));
+          }
         }
-      });
+      }
     }
+  });
 
-    // for (final trackerData in createTrackers) {
-    //   test('Create Tracker JSON - TEMP', () async {
-    //     // Act
-    //     String gameName = trackerData['gameName'];
-    //     String dexName = trackerData['dexName'];
-    //     String trackerType = trackerData['trackerType'];
-    //     String trackerName =
-    //         '${gameName.replaceAll('Pokemon', '').replaceAll(' ', '')}-${dexName.replaceAll(' ', '')}-${trackerType.replaceAll(' ', '')}';
-    //     // String gameName = 'Pokemon Legends: Arceus';
-    //     // String dexName = 'Regional';
-    //     // String trackerType = 'Shiny Living Dex';
-    //     // String trackerName =
-    //     //     '${gameName.replaceAll('Pokemon ', '')}-$dexName-$trackerType';
+  test('both Urshifu are in the Pokémon GO living dex', () async {
+    final tracker = await createTracker(
+        '', 'Pokemon Go', 'Regional', 'Living Dex',
+        save: false);
+    final urshifu =
+        tracker.pokemons.singleWhere((item) => item.name == 'Urshifu');
+    expect(urshifu.forms.map((form) => form.dexForm?.ref),
+        ['urshifu-single-strike-style', 'urshifu-rapid-strike-style']);
+  });
 
-    //     Tracker tracker = createTracker(
-    //         trackerName, gameName, dexName, trackerType,
-    //         save: false);
-
-    //     String formattedJsonString =
-    //         const JsonEncoder.withIndent('  ').convert(tracker);
-
-    //     RegExp specialChars = RegExp(r'[^\w\s]');
-    //     var fileName = trackerName.replaceAll(specialChars, '');
-
-    //     String filePath = 'test/tracker_data/$fileName.json';
-    //     File(filePath).writeAsStringSync(formattedJsonString);
-
-    //     // debugPrint('--------- STARTS HERE ---------');
-    //     // debugPrint(jsonEncode(tracker));
-    //     // debugPrint(jsonEncode(tracker.pokemons.length));
-    //     debugPrint(jsonEncode({
-    //       'testFileName': fileName,
-    //       'trackerName': trackerName,
-    //       'gameName': gameName,
-    //       'dexName': dexName,
-    //       'trackerType': trackerType,
-    //       'lenght': tracker.pokemons.length
-    //     }));
-    //     // debugPrint('--------- ENDING HERE ---------');
-    //   });
-    // }
-    // test('Create Item .fromDex', () async {
-    //   // Arrange
-    //   var file = await File(kPokedexFileLocation).readAsString();
-    //   List<Pokemon> kPokedex = await Pokemon.createPokedex(file);
-
-    //   Pokemon pkm = kPokedex.firstWhere((element) => element.number == "0257");
-
-    //   Game game = Game(
-    //       name: "Pokemon Violet",
-    //       dex: "Mightiest Mark",
-    //       number: "",
-    //       notes: "",
-    //       shinyLocked: "LOCKED");
-
-    //   String origin = "origin";
-
-    //   // Act
-    //   Item item = Item.fromDex(pkm, game, origin, useGameDexNumber: true);
-
-    //   // Assert
-    //   expect(item, isNotNull);
-    //   debugPrint(jsonEncode(item));
-    // });
+  test('a living dex shows male and female separately', () async {
+    final tracker = await createTracker(
+        '', 'Pokemon Scarlet', 'Regional', 'Shiny Living Dex',
+        save: false);
+    final pyroar =
+        tracker.pokemons.firstWhere((item) => item.name == 'Pyroar');
+    final [male, female] = pyroar.forms;
+    expect([male.displayName, female.displayName], ['Pyroar ♂', 'Pyroar ♀']);
+    expect(male.imageUrl, isNot(female.imageUrl));
   });
 }
-
-// GOOD NOTES:
-        // tracker.ref = "";
-        // file["ref"] = "";
-        // To validate both as THEY ARE (but ref values make it tricky)
-        // var icaro = jsonEncode(tracker);
-        // var other = jsonEncode(file);
-        // expect(icaro, equals(other));
-
-        // debugPrint('--------- STARTS HERE ---------');
-        // debugPrint(jsonEncode(tracker));
-        // debugPrint(jsonEncode(tracker.pokemons.length));
-        // debugPrint('--------- ENDING HERE ---------');
-
-        // debugPrint("ATT DATA");
-        // debugPrint(item.attributes.length.toString());
-        // item.attributes.forEach((attr) => debugPrint(attr.name));
-        // debugPrint(toCompare['attributes'].length.toString());
-        // toCompare['attributes'].forEach((attr) => debugPrint(attr));
-        // debugPrint("ATT DATA END ");

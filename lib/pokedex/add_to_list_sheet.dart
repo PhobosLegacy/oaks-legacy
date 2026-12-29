@@ -4,40 +4,32 @@ import 'package:flutter/services.dart';
 import 'package:oaks_legacy/components/catch_card.dart';
 import 'package:oaks_legacy/components/dex_picker.dart';
 import 'package:oaks_legacy/constants.dart';
+import 'package:oaks_legacy/data/catalog.dart';
 import 'package:oaks_legacy/models/enums.dart';
 import 'package:oaks_legacy/models/game.dart';
 import 'package:oaks_legacy/models/item.dart';
+import 'package:oaks_legacy/models/list_info.dart';
 import 'package:oaks_legacy/models/pokemon.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
+import 'package:oaks_legacy/utils/functions.dart';
 import 'package:oaks_legacy/utils/items_manager.dart';
 
-const Map<String, String> kDexListLabels = {
-  kCollectionKey: 'Collection',
-  kLookingFor: 'Looking for',
-  kForTrade: 'For trade',
+const Map<ListKind, String> kDexListLabels = {
+  ListKind.collection: 'Collection',
+  ListKind.lookingFor: 'Looking for',
+  ListKind.forTrade: 'For trade',
 };
 
 /// Items saved from the Pokédex for [form], counted per list.
-Future<Map<String, int>> savedCounts(DexForm form) async {
-  final counts = <String, int>{};
-  for (final key in kDexListLabels.keys) {
-    final List<Item> items = await retrieveItems(key);
-    counts[key] = items
-        .where((item) =>
-            item.ref.startsWith('${form.pokemon.ref}_') &&
-            item.name == form.pokemon.name &&
-            item.formName == form.pokemon.formName)
-        .length;
-  }
-  return counts;
-}
+Future<Map<ListKind, int>> savedCounts(DexForm form) =>
+    countInLists(form.pokemon.slug);
 
 Future<bool?> showAddToListSheet(
   BuildContext context, {
   required DexForm form,
   required bool shiny,
   required SpriteGender gender,
-  String? destination,
+  ListKind? destination,
 }) {
   return showDialog<bool>(
     context: context,
@@ -61,7 +53,7 @@ class AddToListSheet extends StatefulWidget {
   final SpriteGender gender;
 
   /// List preselected in the sheet (one of [kDexListLabels]' keys).
-  final String? destination;
+  final ListKind? destination;
 
   @override
   State<AddToListSheet> createState() => _AddToListSheetState();
@@ -70,7 +62,7 @@ class AddToListSheet extends StatefulWidget {
 class _AddToListSheetState extends State<AddToListSheet> {
   final _nickname = TextEditingController();
   final _level = TextEditingController();
-  late String _destination = widget.destination ?? kCollectionKey;
+  late ListKind _destination = widget.destination ?? ListKind.collection;
   late PokemonGender _gender;
   PokeballType _ball = PokeballType.undefined;
   late bool _shiny = widget.shiny;
@@ -115,17 +107,13 @@ class _AddToListSheetState extends State<AddToListSheet> {
 
   Future<void> _save() async {
     setState(() => _saving = true);
-    final item = Item.fromDex(
-      Pokemon.copy(_pokemon, false),
-      Game(name: 'Unknown', dex: '', number: '', notes: '', shinyLocked: ''),
-      _destination,
-    );
+    final item = Item.fromDex(_pokemon.withForms(const []), Game.none())
+      ..label = widget.form.label;
     if (_gender != PokemonGender.undefinied ||
         item.gender == PokemonGender.undefinied) {
       item.gender = _gender;
     }
-    final nickname = _nickname.text.trim();
-    if (nickname.isNotEmpty) item.displayName = nickname;
+    item.nickname = _nickname.text.trim();
     item.ball = _ball;
     item.level = _level.text.isEmpty ? kValueNotFound : _level.text;
     item.ability = _ability.isEmpty ? kValueNotFound : _ability;
@@ -134,22 +122,22 @@ class _AddToListSheetState extends State<AddToListSheet> {
     item.originalLocation = _originalGame.isEmpty ? 'Unknown' : _originalGame;
     item.currentLocation = _currentGame.isEmpty ? 'Unknown' : _currentGame;
     item.trainerName = _trainer;
-    item.captured = _destination != kLookingFor;
+    item.captured = _destination != ListKind.lookingFor;
     item.attributes = [
       if (_shiny) PokemonAttributes.isShiny,
       if (_alpha) PokemonAttributes.isAlpha,
       if (_costume) PokemonAttributes.hasCostume,
     ];
-    try {
-      item.displayImage = item.updateDisplayImage();
-    } catch (_) {
-      item.displayImage = item.image.first;
-    }
-    final List<Item> items = await retrieveItems(_destination);
-    items.add(item);
-    await saveItems(_destination, items);
-    if (!mounted) return;
     final toast = DexToast.of(context);
+    try {
+      await ItemList.add(_destination, item);
+    } catch (error) {
+      if (mounted) setState(() => _saving = false);
+      toast.show("Couldn't add it. (${errorText(error)})",
+          kind: DexToastKind.error);
+      return;
+    }
+    if (!mounted) return;
     Navigator.pop(context, true);
     toast.show('${widget.form.label} added to ${kDexListLabels[_destination]}.',
         kind: DexToastKind.success);
@@ -269,7 +257,7 @@ class _AddToListSheetState extends State<AddToListSheet> {
   Widget _header() {
     return Row(
       children: [
-        dexSprite(widget.form.sprite(shiny: _shiny, gender: _spriteGender), 72),
+        dexNetworkImage(widget.form.sprite(shiny: _shiny, gender: _spriteGender), 72),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -538,7 +526,7 @@ class _AddToListSheetState extends State<AddToListSheet> {
 
   Widget _gameFace(String game) => game.isEmpty
       ? Text('Not set', style: _faceStyle(true))
-      : _iconFace('$kImageLocalPrefix${Game.gameIcon(game)}',
+      : _iconFace(Catalog.current.gameImage(game),
           game.replaceFirst(RegExp(r'^Pokemon '), ''));
 
   Widget _abilityText(String ability, bool hidden, {double size = 15}) {
@@ -599,9 +587,9 @@ class _AddToListSheetState extends State<AddToListSheet> {
   Future<void> _pickAbility() async {
     final abilities = [
       for (final a in _pokemon.abilities)
-        if ('$a'.isNotEmpty) '$a',
+        if (a.isNotEmpty) a,
     ];
-    final hidden = _pokemon.hiddenAbility ?? '';
+    final hidden = _pokemon.hiddenAbility;
     final value = await _openPicker<String>(
       title: 'Ability',
       current: _ability,
@@ -623,7 +611,7 @@ class _AddToListSheetState extends State<AddToListSheet> {
         DexChoice('', const Text('Not set')),
         for (final game in Dex.allGames())
           DexChoice(game, Text(game.replaceFirst(RegExp(r'^Pokemon '), '')),
-              image: '$kImageLocalPrefix${Game.gameIcon(game)}'),
+              image: Catalog.current.gameImage(game)),
       ],
     );
     if (value != null) setState(() => assign(value.value));

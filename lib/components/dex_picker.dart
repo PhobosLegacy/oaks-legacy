@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:oaks_legacy/components/catch_card.dart';
 import 'package:oaks_legacy/constants.dart';
+import 'package:oaks_legacy/data/data_manager.dart';
 import 'package:oaks_legacy/models/enums.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
 
@@ -27,7 +28,7 @@ Future<DexChoice<T>?> showDexPicker<T>(
 }
 
 String dexMethodIcon(CaptureMethod method) =>
-    '$kImageLocalPrefix${method.getMethodIcon()}';
+    method.getMethodIcon();
 
 /// Bundled assets live under `images/`; everything else is a storage URL.
 Widget dexPickerIcon(String path, double size) {
@@ -74,9 +75,13 @@ class _DexPickerDialogState<T> extends State<DexPickerDialog<T>> {
   void _addTrainer() {
     final name = _newName.text.trim();
     if (name.isEmpty) return;
-    if (!kPreferences.trainerNames.contains(name)) {
-      kPreferences.trainerNames.add(name);
-      kPreferences.save();
+    final names = kPreferences.trainerNames;
+    if (!names.contains(name) && names.length < 50) {
+      names.add(name);
+      // The Pokémon gets the name either way; only the suggestion is lost.
+      DataManager.savePreferences().catchError((_) {
+        names.remove(name);
+      });
     }
     Navigator.pop(context, DexChoice<T>(name as T, Text(name)));
   }

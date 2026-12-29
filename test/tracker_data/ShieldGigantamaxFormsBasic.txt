@@ -1,0 +1,33 @@
+#003 | 0003 | Gigantamax Venusaur | shows=G.  Venusaur | grass/poison
+#006 | 0006 | Gigantamax Charizard | shows=G.  Charizard | fire/flying
+#009 | 0009 | Gigantamax Blastoise | shows=G.  Blastoise | water
+#012 | 0012 | Gigantamax Butterfree | shows=G.  Butterfree | bug/flying
+#025 | 0025 | Gigantamax Pikachu | shows=G.  Pikachu | electric
+#052 | 0052 | Gigantamax Meowth | shows=G.  Meowth | normal
+#068 | 0068 | Gigantamax Machamp | shows=G.  Machamp | fighting
+#094 | 0094 | Gigantamax Gengar | shows=G.  Gengar | ghost/poison
+#099 | 0099 | Gigantamax Kingler | shows=G.  Kingler | water
+#131 | 0131 | Gigantamax Lapras | shows=G.  Lapras | water/ice
+#133 | 0133 | Gigantamax Eevee | shows=G.  Eevee | normal
+#143 | 0143 | Gigantamax Snorlax | shows=G.  Snorlax | normal
+#569 | 0569 | Gigantamax Garbodor | shows=G.  Garbodor | poison
+#809 | 0809 | Gigantamax Melmetal | shows=G.  Melmetal | steel | genderless
+#812 | 0812 | Gigantamax Rillaboom | shows=G.  Rillaboom | grass
+#815 | 0815 | Gigantamax Cinderace | shows=G.  Cinderace | fire
+#818 | 0818 | Gigantamax Inteleon | shows=G.  Inteleon | water
+#823 | 0823 | Gigantamax Corviknight | shows=G.  Corviknight | flying/steel
+#826 | 0826 | Gigantamax Orbeetle | shows=G.  Orbeetle | bug/psychic
+#834 | 0834 | Gigantamax Drednaw | shows=G.  Drednaw | water/rock
+#839 | 0839 | Gigantamax Coalossal | shows=G.  Coalossal | rock/fire
+#841 | 0841 | Gigantamax Flapple | shows=G.  Flapple | grass/dragon
+#842 | 0842 | Gigantamax Appletun | shows=G.  Appletun | grass/dragon
+#844 | 0844 | Gigantamax Sandaconda | shows=G.  Sandaconda | ground
+#849 | 0849 | Gigantamax Toxtricity | shows=G.  Toxtricity | electric/poison
+#851 | 0851 | Gigantamax Centiskorch | shows=G.  Centiskorch | fire/bug
+#858 | 0858 | Gigantamax Hatterene | shows=G.  Hatterene | psychic/fairy | femaleOnly
+#861 | 0861 | Gigantamax Grimmsnarl | shows=G.  Grimmsnarl | dark/fairy | maleOnly
+#869 | 0869 | Alcremie | form=Gigantamax | fairy | femaleOnly
+#879 | 0879 | Gigantamax Copperajah | shows=G.  Copperajah | steel
+#884 | 0884 | Gigantamax Duraludon | shows=G.  Duraludon | steel/dragon
+#892 | 0892 | Gigantamax Urshifu | form=Single Strike Style | shows=G.  Urshifu | fighting/dark | shiny locked
+#892 | 0892 | Gigantamax Urshifu | form=Rapid Strike Style | shows=G.  Urshifu | fighting/water | shiny locked

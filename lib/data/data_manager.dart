@@ -1,99 +1,87 @@
-import 'dart:convert';
-import 'package:oaks_legacy/components/pkm_login.dart';
+import 'package:flutter/foundation.dart';
 import 'package:oaks_legacy/constants.dart';
-import 'package:oaks_legacy/data/database_manager.dart';
-import 'package:oaks_legacy/data/file_manager.dart';
-import 'package:oaks_legacy/models/item.dart';
-import 'package:oaks_legacy/models/preferences.dart';
-import 'package:oaks_legacy/models/tracker.dart';
+import 'package:oaks_legacy/data/api.dart';
+import 'package:oaks_legacy/data/data_store.dart';
+import 'package:oaks_legacy/data/device_store.dart';
+import 'package:oaks_legacy/data/key_value.dart';
+import 'package:oaks_legacy/data/server_store.dart';
+import 'package:oaks_legacy/data/session.dart';
 
+/// Decides where data lives: in the account when signed in, otherwise on this
+/// device. The device's own data stays put while someone is signed in, and is
+/// back after signing out.
 class DataManager {
-  static start() async {
-    await FileManager.loadPreferences();
-    await DatabaseManager.initSupabase();
-  }
+  static late DeviceStore device;
 
-  static setSystemFlags() async =>
-      kFlags = await DatabaseManager.getSystemFlags();
+  /// Null when logged out.
+  static ServerStore? account;
 
-  static getNews() async => kNews = await DatabaseManager.getLatestNews();
+  static late KeyValue _data;
+  static late Api _api;
 
-  static Future<void> setUserPreferences() async {
-    if (isUserLogged) {
-      kPreferences = await DatabaseManager.getUserPreferences();
-    } else {
-      if (FileManager.exists(kPreferencesKey)) {
-        kPreferences = Preferences.fromDataBase(
-            jsonDecode(FileManager.get(kPreferencesKey)));
-      } else {
-        kPreferences = Preferences(revealUncaught: false, trainerNames: []);
-      }
+  /// Without a login, for signing in.
+  static Api get api => _api;
+
+  static DataStore get store => account ?? device;
+
+  /// Changes when someone signs in or out, or the connection is lost.
+  static final ValueNotifier<int> changes = ValueNotifier(0);
+  static void _changed() => changes.value++;
+
+  /// Opens the right store and loads the preferences.
+  static Future<void> start(Api api, {KeyValue? data}) async {
+    _api = api;
+    _data = data ?? KeyValue();
+    device = DeviceStore(_data);
+    Session.load();
+    final session = Session.current;
+    if (session == null) return _useDevice();
+    try {
+      await _useAccount(session);
+    } on ApiException catch (error) {
+      if (error.status != 401 && error.status != 403) rethrow;
+      Session.clear();
+      await _useDevice();
     }
   }
 
-  static void saveUserPreferences(Preferences preferences) async {
-    if (isUserLogged) {
-      await DatabaseManager.saveUserPreferences(preferences);
-    } else {
-      FileManager.save(kPreferencesKey, jsonEncode(preferences.toJson()));
-    }
+  static Future<void> _useDevice() async {
+    account?.offline.removeListener(_changed);
+    account = null;
+    kPreferences = await device.preferences();
+    _changed();
   }
 
-  static Future<List<Item>> getItemCollection(String table) async {
-    if (isUserLogged) {
-      return await DatabaseManager.getItemCollection(table);
-    } else {
-      String content = FileManager.get(table);
-      if (content.isEmpty) return List<Item>.empty(growable: true);
-      return List<Item>.from(
-          (jsonDecode(content)).map((model) => Item.fromJson(model)));
-    }
+  static Future<void> _useAccount(Session session) async {
+    final store = ServerStore(_api.as(session.token), _data, session.userId);
+    kPreferences = await store.preferences();
+    account?.offline.removeListener(_changed);
+    account = store..offline.addListener(_changed);
+    _changed();
   }
 
-  static saveCollection(String table, List<Item> items) async {
-    if (isUserLogged) {
-      DatabaseManager.saveCollection(table, items);
-    } else {
-      FileManager.save(table, jsonEncode(items));
-    }
+  /// Called with the login the backend returned.
+  static Future<void> signIn(String token) async {
+    final session = Session.parse(token);
+    if (session == null) throw Exception('That sign-in is no longer valid.');
+    await _useAccount(session);
+    Session.save(session);
+    _changed();
   }
 
-  static Future<List<Tracker>> getTrackers() async {
-    if (isUserLogged) {
-      return DatabaseManager.getTrackers();
-    } else {
-      List<Tracker> localTrackers = List<Tracker>.empty(growable: true);
-      var keys = FileManager.getAllByPrefix(kTrackerPrefix);
-      for (var key in keys) {
-        Tracker tracker =
-            Tracker.fromDatabase(jsonDecode(FileManager.get(key)));
-        localTrackers.add(tracker);
-      }
-      return localTrackers;
-    }
+  /// Also removes the account's copy from this device.
+  static Future<void> signOut() async {
+    final leaving = account;
+    Session.clear();
+    await _useDevice();
+    await leaving?.forget();
   }
 
-  static getTracker(String ref) async {
-    if (isUserLogged) {
-      return DatabaseManager.getTracker(ref);
-    } else {
-      return Tracker.fromJson(jsonDecode(FileManager.get(ref)));
-    }
+  /// After a merge, which can add trainer names.
+  static Future<void> reload() async {
+    kPreferences = await store.preferences();
+    _changed();
   }
 
-  static saveTracker(Tracker tracker) async {
-    if (isUserLogged) {
-      await DatabaseManager.saveTracker(tracker);
-    } else {
-      FileManager.save(tracker.ref, jsonEncode(tracker));
-    }
-  }
-
-  static removeTracker(String ref) async {
-    if (isUserLogged) {
-      await DatabaseManager.removeTracker(ref);
-    } else {
-      FileManager.delete(ref);
-    }
-  }
+  static Future<void> savePreferences() => store.savePreferences(kPreferences);
 }

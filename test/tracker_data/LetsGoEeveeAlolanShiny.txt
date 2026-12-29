@@ -1,0 +1,18 @@
+#019 | 0019 | Alolan Rattata | dark/normal | shiny
+#020 | 0020 | Alolan Raticate | dark/normal | shiny
+#026 | 0026 | Alolan Raichu | electric/psychic | shiny
+#027 | 0027 | Alolan Sandshrew | ice/steel | Pikachu Exclusive | shiny
+#028 | 0028 | Alolan Sandslash | ice/steel | Pikachu Exclusive | shiny
+#037 | 0037 | Alolan Vulpix | ice | shiny
+#038 | 0038 | Alolan Ninetales | ice/fairy | shiny
+#050 | 0050 | Alolan Diglett | ground/steel | shiny
+#051 | 0051 | Alolan Dugtrio | ground/steel | shiny
+#052 | 0052 | Alolan Meowth | dark | shiny
+#053 | 0053 | Alolan Persian | dark | shiny
+#074 | 0074 | Alolan Geodude | rock/electric | shiny
+#075 | 0075 | Alolan Graveler | rock/electric | shiny
+#076 | 0076 | Alolan Golem | rock/electric | shiny
+#088 | 0088 | Alolan Grimer | poison/dark | Pikachu Exclusive | shiny
+#089 | 0089 | Alolan Muk | poison/dark | Pikachu Exclusive | shiny
+#103 | 0103 | Alolan Exeggutor | grass/dragon | shiny
+#105 | 0105 | Alolan Marowak | fire/ghost | shiny

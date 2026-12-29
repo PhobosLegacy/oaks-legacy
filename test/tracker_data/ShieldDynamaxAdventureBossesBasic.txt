@@ -1,0 +1,47 @@
+# | 0144 | Articuno | ice/flying | genderless
+# | 0145 | Zapdos | electric/flying | genderless
+# | 0146 | Moltres | fire/flying | genderless
+# | 0150 | Mewtwo | psychic | genderless
+# | 0243 | Raikou | electric | genderless
+# | 0244 | Entei | fire | genderless
+# | 0245 | Suicune | water | genderless
+# | 0249 | Lugia | psychic/flying | genderless
+# | 0250 | Ho-oh | fire/flying | genderless | Sword Exclusive
+# | 0380 | Latias | dragon/psychic | femaleOnly
+# | 0381 | Latios | dragon/psychic | maleOnly | Sword Exclusive
+# | 0382 | Kyogre | water | genderless
+# | 0383 | Groudon | ground | genderless | Sword Exclusive
+# | 0384 | Rayquaza | dragon/flying | genderless
+# | 0480 | Uxie | psychic | genderless
+# | 0481 | Mesprit | psychic | genderless
+# | 0482 | Azelf | psychic | genderless
+# | 0483 | Dialga | steel/dragon | genderless | Sword Exclusive
+# | 0484 | Palkia | water/dragon | genderless
+# | 0485 | Heatran | fire/steel
+# | 0487 | Giratina | form=Altered Forme | ghost/dragon | genderless
+# | 0488 | Cresselia | psychic | femaleOnly
+# | 0641 | Tornadus | flying | maleOnly | Sword Exclusive
+# | 0642 | Thundurus | electric/flying | maleOnly
+# | 0643 | Reshiram | dragon/fire | genderless | Sword Exclusive
+# | 0644 | Zekrom | dragon/electric | genderless
+# | 0645 | Landorus | ground/flying | maleOnly
+# | 0646 | Kyurem | dragon/ice | genderless
+# | 0716 | Xerneas | fairy | genderless | Sword Exclusive
+# | 0717 | Yveltal | dark/flying | genderless
+# | 0718 | Zygarde | form=Complete Forme | dragon/ground | genderless
+# | 0785 | Tapu Koko | electric/fairy | genderless
+# | 0786 | Tapu Lele | psychic/fairy | genderless
+# | 0787 | Tapu Bulu | grass/fairy | genderless
+# | 0788 | Tapu Fini | water/fairy | genderless
+# | 0791 | Solgaleo | psychic/steel | genderless | Sword Exclusive
+# | 0792 | Lunala | psychic/ghost | genderless
+# | 0793 | Nihilego | rock/poison | genderless
+# | 0794 | Buzzwole | bug/fighting | genderless
+# | 0795 | Pheromosa | bug/fighting | genderless
+# | 0796 | Xurkitree | electric | genderless
+# | 0797 | Celesteela | steel/flying | genderless
+# | 0798 | Kartana | grass/steel | genderless
+# | 0799 | Guzzlord | dark/dragon | genderless
+# | 0800 | Necrozma | psychic | genderless
+# | 0805 | Stakataka | rock/steel | genderless
+# | 0806 | Blacephalon | fire/ghost | genderless

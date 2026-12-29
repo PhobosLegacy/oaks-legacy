@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:oaks_legacy/components/pkm_login.dart';
+import 'package:oaks_legacy/components/dex_toast.dart';
 import 'package:oaks_legacy/components/pkm_warning_icon.dart';
 import 'package:oaks_legacy/constants.dart';
+import 'package:oaks_legacy/data/data_manager.dart';
+import 'package:oaks_legacy/models/preferences.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
+import 'package:oaks_legacy/utils/functions.dart';
 
 class PreferencesScreen extends StatefulWidget {
   const PreferencesScreen({super.key});
@@ -21,18 +24,27 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
     super.dispose();
   }
 
-  void _setReveal(bool value) {
-    kPreferences.revealUncaught = value;
-    kPreferences.save();
-    setState(() {});
+  /// Applies [change] and saves it; a failed save is undone.
+  Future<void> _change(VoidCallback change) async {
+    final before = Preferences.fromJson(kPreferences.toJson());
+    setState(change);
+    try {
+      await DataManager.savePreferences();
+    } catch (error) {
+      kPreferences = before;
+      if (!mounted) return;
+      setState(() {});
+      showDexToast(context,
+          "Couldn't save your change, so it was undone. (${errorText(error)})",
+          kind: DexToastKind.error);
+    }
   }
 
-  void _removeName(int index) {
-    setState(() {
-      kPreferences.trainerNames.removeAt(index);
-      kPreferences.save();
-    });
-  }
+  void _setReveal(bool value) =>
+      _change(() => kPreferences.revealUncaught = value);
+
+  void _removeName(int index) =>
+      _change(() => kPreferences.trainerNames.removeAt(index));
 
   void _addName() {
     _name.clear();
@@ -42,10 +54,14 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
       builder: (dialogContext) => _NameDialog(
         controller: _name,
         onAdd: () {
-          setState(() {
-            kPreferences.trainerNames.add(_name.text);
-            kPreferences.save();
-          });
+          final name = _name.text.trim();
+          final names = kPreferences.trainerNames;
+          if (name.isEmpty || names.contains(name)) return;
+          if (names.length >= 50) {
+            showDexToast(context, 'You can keep up to 50 trainer names.');
+            return;
+          }
+          _change(() => names.add(name));
         },
       ),
     );
@@ -62,11 +78,11 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
         foregroundColor: kDexCream,
         elevation: 0,
         centerTitle: true,
-        title: Row(
+        title: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (!isUserLogged) const PkmWarningIcon(),
-            const Text(
+            PkmWarningIcon(),
+            Text(
               'Settings',
               style: TextStyle(
                 color: kDexCream,
@@ -319,7 +335,7 @@ class _NameDialog extends StatelessWidget {
                   cursorColor: kDexMint,
                   textInputAction: TextInputAction.done,
                   onSubmitted: (_) => _close(context, save: true),
-                  inputFormatters: [LengthLimitingTextInputFormatter(50)],
+                  inputFormatters: [LengthLimitingTextInputFormatter(40)],
                   style: const TextStyle(color: kDexCream, fontSize: 16),
                   decoration: InputDecoration(
                     hintText: 'Name',

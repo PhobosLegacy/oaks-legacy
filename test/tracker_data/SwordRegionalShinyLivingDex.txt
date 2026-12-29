@@ -1,0 +1,537 @@
+#001 | 0810 | Grookey | grass | shiny
+#002 | 0811 | Thwackey | grass | shiny
+#003 | 0812 | Rillaboom | grass | shiny
+#004 | 0813 | Scorbunny | fire | shiny
+#005 | 0814 | Raboot | fire | shiny
+#006 | 0815 | Cinderace | fire | shiny
+#007 | 0816 | Sobble | water | shiny
+#008 | 0817 | Drizzile | water | shiny
+#009 | 0818 | Inteleon | water | shiny
+#010 | 0824 | Blipbug | bug | shiny
+#011 | 0825 | Dottler | bug/psychic | shiny
+#012 | 0826 | Orbeetle | bug/psychic | shiny
+#013 | 0010 | Caterpie | bug | shiny
+#014 | 0011 | Metapod | bug | shiny
+#015 | 0012 | Butterfree | bug/flying | shiny
+  #015 | 0012 | Butterfree | shows=Butterfree ♂ | bug/flying | male | shiny
+  #015 | 0012 | Butterfree | shows=Butterfree ♀ | bug/flying | female | shiny
+#016 | 0736 | Grubbin | bug | shiny
+#017 | 0737 | Charjabug | bug/electric | shiny
+#018 | 0738 | Vikavolt | bug/electric | shiny
+#019 | 0163 | Hoothoot | normal/flying | shiny
+#020 | 0164 | Noctowl | normal/flying | shiny
+#021 | 0821 | Rookidee | flying | shiny
+#022 | 0822 | Corvisquire | flying | shiny
+#023 | 0823 | Corviknight | flying/steel | shiny
+#024 | 0819 | Skwovet | normal | shiny
+#025 | 0820 | Greedent | normal | shiny
+#026 | 0519 | Pidove | normal/flying | shiny
+#027 | 0520 | Tranquill | normal/flying | shiny
+#028 | 0521 | Unfezant | normal/flying | shiny
+  #028 | 0521 | Unfezant | shows=Unfezant ♂ | normal/flying | male | shiny
+  #028 | 0521 | Unfezant | shows=Unfezant ♀ | normal/flying | female | shiny
+#029 | 0827 | Nickit | dark | shiny
+#030 | 0828 | Thievul | dark | shiny
+#031 | 0263 | Zigzagoon | normal | shiny
+  #031 | 0263 | Zigzagoon | normal | shiny
+  #031 | 0263 | Galarian Zigzagoon | dark/normal | shiny
+#032 | 0264 | Linoone | normal | shiny
+  #032 | 0264 | Linoone | normal | shiny
+  #032 | 0264 | Galarian Linoone | dark/normal | shiny
+#033 | 0862 | Obstagoon | dark/normal | shiny
+#034 | 0831 | Wooloo | normal | shiny
+#035 | 0832 | Dubwool | normal | shiny
+#036 | 0270 | Lotad | water/grass | Shield Exclusive | shiny
+#037 | 0271 | Lombre | water/grass | Shield Exclusive | shiny
+#038 | 0272 | Ludicolo | water/grass | Shield Exclusive | shiny
+  #038 | 0272 | Ludicolo | shows=Ludicolo ♂ | water/grass | male | Shield Exclusive | shiny
+  #038 | 0272 | Ludicolo | shows=Ludicolo ♀ | water/grass | female | Shield Exclusive | shiny
+#039 | 0273 | Seedot | grass | shiny
+#040 | 0274 | Nuzleaf | grass/dark | shiny
+  #040 | 0274 | Nuzleaf | shows=Nuzleaf ♂ | grass/dark | male | shiny
+  #040 | 0274 | Nuzleaf | shows=Nuzleaf ♀ | grass/dark | female | shiny
+#041 | 0275 | Shiftry | grass/dark | shiny
+  #041 | 0275 | Shiftry | shows=Shiftry ♂ | grass/dark | male | shiny
+  #041 | 0275 | Shiftry | shows=Shiftry ♀ | grass/dark | female | shiny
+#042 | 0833 | Chewtle | water | shiny
+#043 | 0834 | Drednaw | water/rock | shiny
+#044 | 0509 | Purrloin | dark | shiny
+#045 | 0510 | Liepard | dark | shiny
+#046 | 0835 | Yamper | electric | shiny
+#047 | 0836 | Boltund | electric | shiny
+#048 | 0659 | Bunnelby | normal | shiny
+#049 | 0660 | Diggersby | normal/ground | shiny
+#050 | 0572 | Minccino | normal | shiny
+#051 | 0573 | Cinccino | normal | shiny
+#052 | 0761 | Bounsweet | grass | femaleOnly | shiny
+#053 | 0762 | Steenee | grass | femaleOnly | shiny
+#054 | 0763 | Tsareena | grass | femaleOnly | shiny
+#055 | 0043 | Oddish | grass/poison | shiny
+#056 | 0044 | Gloom | grass/poison | shiny
+  #056 | 0044 | Gloom | shows=Gloom ♂ | grass/poison | male | shiny
+  #056 | 0044 | Gloom | shows=Gloom ♀ | grass/poison | female | shiny
+#057 | 0045 | Vileplume | grass/poison | shiny
+  #057 | 0045 | Vileplume | shows=Vileplume ♂ | grass/poison | male | shiny
+  #057 | 0045 | Vileplume | shows=Vileplume ♀ | grass/poison | female | shiny
+#058 | 0182 | Bellossom | grass | shiny
+#059 | 0406 | Budew | grass/poison | shiny
+#060 | 0315 | Roselia | grass/poison | shiny
+  #060 | 0315 | Roselia | shows=Roselia ♂ | grass/poison | male | shiny
+  #060 | 0315 | Roselia | shows=Roselia ♀ | grass/poison | female | shiny
+#061 | 0407 | Roserade | grass/poison | shiny
+  #061 | 0407 | Roserade | shows=Roserade ♂ | grass/poison | male | shiny
+  #061 | 0407 | Roserade | shows=Roserade ♀ | grass/poison | female | shiny
+#062 | 0278 | Wingull | water/flying | shiny
+#063 | 0279 | Pelipper | water/flying | shiny
+#064 | 0595 | Joltik | bug/electric | shiny
+#065 | 0596 | Galvantula | bug/electric | shiny
+#066 | 0309 | Electrike | electric | shiny
+#067 | 0310 | Manectric | electric | shiny
+#068 | 0037 | Vulpix | fire | shiny
+  #068 | 0037 | Vulpix | fire | shiny
+  #068 | 0037 | Alolan Vulpix | ice | shiny
+#069 | 0038 | Ninetales | fire | shiny
+  #069 | 0038 | Ninetales | fire | shiny
+  #069 | 0038 | Alolan Ninetales | ice/fairy | shiny
+#070 | 0058 | Growlithe | fire | shiny
+  #070 | 0058 | Growlithe | fire | shiny
+  #070 | 0058 | Hisuian Growlithe | fire/rock | shiny
+#071 | 0059 | Arcanine | fire | shiny
+  #071 | 0059 | Arcanine | fire | shiny
+  #071 | 0059 | Hisuian Arcanine | fire/rock | shiny
+#072 | 0582 | Vanillite | ice | shiny
+#073 | 0583 | Vanillish | ice | shiny
+#074 | 0584 | Vanilluxe | ice | shiny
+#075 | 0220 | Swinub | ice/ground | shiny
+#076 | 0221 | Piloswine | ice/ground | shiny
+  #076 | 0221 | Piloswine | shows=Piloswine ♂ | ice/ground | male | shiny
+  #076 | 0221 | Piloswine | shows=Piloswine ♀ | ice/ground | female | shiny
+#077 | 0473 | Mamoswine | ice/ground | shiny
+  #077 | 0473 | Mamoswine | shows=Mamoswine ♂ | ice/ground | male | shiny
+  #077 | 0473 | Mamoswine | shows=Mamoswine ♀ | ice/ground | female | shiny
+#078 | 0225 | Delibird | ice/flying | shiny
+#079 | 0361 | Snorunt | ice | shiny
+#080 | 0362 | Glalie | ice | shiny
+#081 | 0478 | Froslass | ice/ghost | femaleOnly | shiny
+#082 | 0343 | Baltoy | ground/psychic | genderless | shiny
+#083 | 0344 | Claydol | ground/psychic | genderless | shiny
+#084 | 0749 | Mudbray | ground | shiny
+#085 | 0750 | Mudsdale | ground | shiny
+#086 | 0557 | Dwebble | bug/rock | shiny
+#087 | 0558 | Crustle | bug/rock | shiny
+#088 | 0622 | Golett | ground/ghost | genderless | shiny
+#089 | 0623 | Golurk | ground/ghost | genderless | shiny
+#090 | 0517 | Munna | psychic | shiny
+#091 | 0518 | Musharna | psychic | shiny
+#092 | 0177 | Natu | psychic/flying | shiny
+#093 | 0178 | Xatu | psychic/flying | shiny
+  #093 | 0178 | Xatu | shows=Xatu ♂ | psychic/flying | male | shiny
+  #093 | 0178 | Xatu | shows=Xatu ♀ | psychic/flying | female | shiny
+#094 | 0759 | Stufful | normal/fighting | shiny
+#095 | 0760 | Bewear | normal/fighting | shiny
+#096 | 0459 | Snover | grass/ice | shiny
+  #096 | 0459 | Snover | shows=Snover ♂ | grass/ice | male | shiny
+  #096 | 0459 | Snover | shows=Snover ♀ | grass/ice | female | shiny
+#097 | 0460 | Abomasnow | grass/ice | shiny
+  #097 | 0460 | Abomasnow | shows=Abomasnow ♂ | grass/ice | male | shiny
+  #097 | 0460 | Abomasnow | shows=Abomasnow ♀ | grass/ice | female | shiny
+#098 | 0098 | Krabby | water | shiny
+#099 | 0099 | Kingler | water | shiny
+#100 | 0194 | Wooper | water/ground | shiny
+  #100 | 0194 | Wooper | shows=Wooper ♂ | water/ground | male | shiny
+  #100 | 0194 | Wooper | shows=Wooper ♀ | water/ground | female | shiny
+  #100 | 0194 | Paldean Wooper | poison/ground | shiny
+#101 | 0195 | Quagsire | water/ground | shiny
+  #101 | 0195 | Quagsire | shows=Quagsire ♂ | water/ground | male | shiny
+  #101 | 0195 | Quagsire | shows=Quagsire ♀ | water/ground | female | shiny
+#102 | 0341 | Corphish | water | shiny
+#103 | 0342 | Crawdaunt | water/dark | shiny
+#104 | 0290 | Nincada | bug/ground | shiny
+#105 | 0291 | Ninjask | bug/flying | shiny
+#106 | 0292 | Shedinja | bug/ghost | genderless | shiny
+#107 | 0236 | Tyrogue | fighting | maleOnly | shiny
+#108 | 0106 | Hitmonlee | fighting | maleOnly | shiny
+#109 | 0107 | Hitmonchan | fighting | maleOnly | shiny
+#110 | 0237 | Hitmontop | fighting | maleOnly | shiny
+#111 | 0674 | Pancham | fighting | shiny
+#112 | 0675 | Pangoro | fighting/dark | shiny
+#113 | 0599 | Klink | steel | genderless | shiny
+#114 | 0600 | Klang | steel | genderless | shiny
+#115 | 0601 | Klinklang | steel | genderless | shiny
+#116 | 0415 | Combee | bug/flying | shiny
+  #116 | 0415 | Combee | shows=Combee ♂ | bug/flying | male | shiny
+  #116 | 0415 | Combee | shows=Combee ♀ | bug/flying | female | shiny
+#117 | 0416 | Vespiquen | bug/flying | femaleOnly | shiny
+#118 | 0436 | Bronzor | steel/psychic | genderless | shiny
+#119 | 0437 | Bronzong | steel/psychic | genderless | shiny
+#120 | 0280 | Ralts | psychic/fairy | shiny
+#121 | 0281 | Kirlia | psychic/fairy | shiny
+#122 | 0282 | Gardevoir | psychic/fairy | shiny
+#123 | 0475 | Gallade | psychic/fighting | maleOnly | shiny
+#124 | 0425 | Drifloon | ghost/flying | shiny
+#125 | 0426 | Drifblim | ghost/flying | shiny
+#126 | 0829 | Gossifleur | grass | shiny
+#127 | 0830 | Eldegoss | grass | shiny
+#128 | 0420 | Cherubi | grass | shiny
+#129 | 0421 | Cherrim | form=Overcast Form | grass | shiny
+  #129 | 0421 | Cherrim | form=Overcast Form | shows=Overcast Form | grass | shiny
+  #129 | 0421 | Cherrim | form=Sunshine Form | shows=Sunshine Form | grass | shiny
+#130 | 0434 | Stunky | poison/dark | shiny
+#131 | 0435 | Skuntank | poison/dark | shiny
+#132 | 0535 | Tympole | water | shiny
+#133 | 0536 | Palpitoad | water/ground | shiny
+#134 | 0537 | Seismitoad | water/ground | shiny
+#135 | 0355 | Duskull | ghost | shiny
+#136 | 0356 | Dusclops | ghost | shiny
+#137 | 0477 | Dusknoir | ghost | shiny
+#138 | 0066 | Machop | fighting | shiny
+#139 | 0067 | Machoke | fighting | shiny
+#140 | 0068 | Machamp | fighting | shiny
+#141 | 0092 | Gastly | ghost/poison | shiny
+#142 | 0093 | Haunter | ghost/poison | shiny
+#143 | 0094 | Gengar | ghost/poison | shiny
+#144 | 0129 | Magikarp | water | shiny
+  #144 | 0129 | Magikarp | shows=Magikarp ♂ | water | male | shiny
+  #144 | 0129 | Magikarp | shows=Magikarp ♀ | water | female | shiny
+#145 | 0130 | Gyarados | water/flying | shiny
+  #145 | 0130 | Gyarados | shows=Gyarados ♂ | water/flying | male | shiny
+  #145 | 0130 | Gyarados | shows=Gyarados ♀ | water/flying | female | shiny
+#146 | 0118 | Goldeen | water | shiny
+  #146 | 0118 | Goldeen | shows=Goldeen ♂ | water | male | shiny
+  #146 | 0118 | Goldeen | shows=Goldeen ♀ | water | female | shiny
+#147 | 0119 | Seaking | water | shiny
+  #147 | 0119 | Seaking | shows=Seaking ♂ | water | male | shiny
+  #147 | 0119 | Seaking | shows=Seaking ♀ | water | female | shiny
+#148 | 0223 | Remoraid | water | shiny
+#149 | 0224 | Octillery | water | shiny
+  #149 | 0224 | Octillery | shows=Octillery ♂ | water | male | shiny
+  #149 | 0224 | Octillery | shows=Octillery ♀ | water | female | shiny
+#150 | 0090 | Shellder | water | shiny
+#151 | 0091 | Cloyster | water/ice | shiny
+#152 | 0349 | Feebas | water | shiny
+#153 | 0350 | Milotic | water | shiny
+  #153 | 0350 | Milotic | shows=Milotic ♂ | water | male | shiny
+  #153 | 0350 | Milotic | shows=Milotic ♀ | water | female | shiny
+#154 | 0550 | Basculin | form=Red-Striped Form | water | shiny
+  #154 | 0550 | Basculin | form=Red-Striped Form | shows=Red-Striped Form | water | shiny
+  #154 | 0550 | Basculin | form=Blue-Striped Form | shows=Blue-Striped Form | water | Shield Exclusive | shiny
+#155 | 0746 | Wishiwashi | water | shiny
+#156 | 0771 | Pyukumuku | water | shiny
+#157 | 0568 | Trubbish | poison | shiny
+#158 | 0569 | Garbodor | poison | shiny
+#159 | 0850 | Sizzlipede | fire/bug | shiny
+#160 | 0851 | Centiskorch | fire/bug | shiny
+  #160 | 0851 | Centiskorch | fire/bug | shiny
+  #160 | 0851 | Gigantamax Centiskorch | fire/bug | shiny
+#161 | 0837 | Rolycoly | rock | shiny
+#162 | 0838 | Carkol | rock/fire | shiny
+#163 | 0839 | Coalossal | rock/fire | shiny
+#164 | 0050 | Diglett | ground | shiny
+  #164 | 0050 | Diglett | ground | shiny
+  #164 | 0050 | Alolan Diglett | ground/steel | shiny
+#165 | 0051 | Dugtrio | ground | shiny
+  #165 | 0051 | Dugtrio | ground | shiny
+  #165 | 0051 | Alolan Dugtrio | ground/steel | shiny
+#166 | 0529 | Drilbur | ground | shiny
+#167 | 0530 | Excadrill | ground/steel | shiny
+#168 | 0524 | Roggenrola | rock | shiny
+#169 | 0525 | Boldore | rock | shiny
+#170 | 0526 | Gigalith | rock | shiny
+#171 | 0532 | Timburr | fighting | shiny
+#172 | 0533 | Gurdurr | fighting | shiny
+#173 | 0534 | Conkeldurr | fighting | shiny
+#174 | 0527 | Woobat | psychic/flying | shiny
+#175 | 0528 | Swoobat | psychic/flying | shiny
+#176 | 0714 | Noibat | flying/dragon | shiny
+#177 | 0715 | Noivern | flying/dragon | shiny
+#178 | 0095 | Onix | rock/ground | shiny
+#179 | 0208 | Steelix | steel/ground | shiny
+  #179 | 0208 | Steelix | shows=Steelix ♂ | steel/ground | male | shiny
+  #179 | 0208 | Steelix | shows=Steelix ♀ | steel/ground | female | shiny
+#180 | 0846 | Arrokuda | water | shiny
+#181 | 0847 | Barraskewda | water | shiny
+#182 | 0052 | Meowth | normal | shiny
+#183 | 0863 | Perrserker | steel | shiny
+#184 | 0053 | Persian | normal | shiny
+  #184 | 0053 | Persian | normal | shiny
+  #184 | 0053 | Alolan Persian | dark | shiny
+#185 | 0868 | Milcery | fairy | femaleOnly | shiny
+#186 | 0869 | Alcremie | fairy | femaleOnly | shiny
+  #186 | 0869 | Alcremie | form=Strawberry Sweet: Vanilla Cream | shows=Strawberry Sweet: Vanilla Cream | fairy | femaleOnly | shiny
+  #186 | 0869 | Alcremie | form=Berry Sweet: Vanilla Cream | shows=Berry Sweet: Vanilla Cream | fairy | femaleOnly | shiny
+  #186 | 0869 | Alcremie | form=Love Sweet: Vanilla Cream | shows=Love Sweet: Vanilla Cream | fairy | femaleOnly | shiny
+  #186 | 0869 | Alcremie | form=Star Sweet: Vanilla Cream | shows=Star Sweet: Vanilla Cream | fairy | femaleOnly | shiny
+  #186 | 0869 | Alcremie | form=Clover Sweet: Vanilla Cream | shows=Clover Sweet: Vanilla Cream | fairy | femaleOnly | shiny
+  #186 | 0869 | Alcremie | form=Flower Sweet: Vanilla Cream | shows=Flower Sweet: Vanilla Cream | fairy | femaleOnly | shiny
+  #186 | 0869 | Alcremie | form=Ribbon Sweet: Vanilla Cream | shows=Ribbon Sweet: Vanilla Cream | fairy | femaleOnly | shiny
+#187 | 0742 | Cutiefly | bug/fairy | shiny
+#188 | 0743 | Ribombee | bug/fairy | shiny
+#189 | 0597 | Ferroseed | grass/steel | shiny
+#190 | 0598 | Ferrothorn | grass/steel | shiny
+#191 | 0710 | Pumpkaboo | form=Average Size | ghost/grass | shiny
+  #191 | 0710 | Pumpkaboo | form=Average Size | shows=Average Size | ghost/grass | shiny
+  #191 | 0710 | Pumpkaboo | form=Small Size | shows=Small Size | ghost/grass | shiny
+  #191 | 0710 | Pumpkaboo | form=Large Size | shows=Large Size | ghost/grass | shiny
+  #191 | 0710 | Pumpkaboo | form=Super Size | shows=Super Size | ghost/grass | shiny
+#192 | 0711 | Gourgeist | form=Average Size | ghost/grass | shiny
+  #192 | 0711 | Gourgeist | form=Average Size | shows=Average Size | ghost/grass | shiny
+  #192 | 0711 | Gourgeist | form=Small Size | shows=Small Size | ghost/grass | shiny
+  #192 | 0711 | Gourgeist | form=Large Size | shows=Large Size | ghost/grass | shiny
+  #192 | 0711 | Gourgeist | form=Super Size | shows=Super Size | ghost/grass | shiny
+#193 | 0172 | Pichu | electric | shiny
+#194 | 0025 | Pikachu | electric | shiny
+  #194 | 0025 | Pikachu | shows=Pikachu ♂ | electric | male | shiny
+  #194 | 0025 | Pikachu | shows=Pikachu ♀ | electric | female | shiny
+#195 | 0026 | Raichu | electric | shiny
+  #195 | 0026 | Raichu | shows=Raichu ♂ | electric | male | shiny
+  #195 | 0026 | Raichu | shows=Raichu ♀ | electric | female | shiny
+#196 | 0133 | Eevee | normal | shiny
+  #196 | 0133 | Eevee | shows=Eevee ♂ | normal | male | shiny
+  #196 | 0133 | Eevee | shows=Eevee ♀ | normal | female | shiny
+#197 | 0134 | Vaporeon | water | shiny
+#198 | 0135 | Jolteon | electric | shiny
+#199 | 0136 | Flareon | fire | shiny
+#200 | 0196 | Espeon | psychic | shiny
+#201 | 0197 | Umbreon | dark | shiny
+#202 | 0470 | Leafeon | grass | shiny
+#203 | 0471 | Glaceon | ice | shiny
+#204 | 0700 | Sylveon | fairy | shiny
+#205 | 0840 | Applin | grass/dragon | shiny
+#206 | 0841 | Flapple | grass/dragon | shiny
+#207 | 0842 | Appletun | grass/dragon | Shield Exclusive | shiny
+#208 | 0677 | Espurr | psychic | shiny
+#209 | 0678 | Meowstic | form=Meowstic ♂ | psychic | shiny
+  #209 | 0678 | Meowstic | form=Meowstic ♂ | shows=Meowstic ♂ | psychic | shiny
+  #209 | 0678 | Meowstic | form=Meowstic ♀ | shows=Meowstic ♀ | psychic | shiny
+#210 | 0684 | Swirlix | fairy | shiny
+#211 | 0685 | Slurpuff | fairy | shiny
+#212 | 0682 | Spritzee | fairy | Shield Exclusive | shiny
+#213 | 0683 | Aromatisse | fairy | Shield Exclusive | shiny
+#214 | 0751 | Dewpider | water/bug | shiny
+#215 | 0752 | Araquanid | water/bug | shiny
+#216 | 0360 | Wynaut | psychic | shiny
+#217 | 0202 | Wobbuffet | psychic | shiny
+  #217 | 0202 | Wobbuffet | shows=Wobbuffet ♂ | psychic | male | shiny
+  #217 | 0202 | Wobbuffet | shows=Wobbuffet ♀ | psychic | female | shiny
+#218 | 0083 | Galarian Farfetch'd | fighting | shiny
+#219 | 0865 | Sirfetch'd | fighting | shiny
+#220 | 0170 | Chinchou | water/electric | shiny
+#221 | 0171 | Lanturn | water/electric | shiny
+#222 | 0453 | Croagunk | poison/fighting | Shield Exclusive | shiny
+  #222 | 0453 | Croagunk | shows=Croagunk ♂ | poison/fighting | male | Shield Exclusive | shiny
+  #222 | 0453 | Croagunk | shows=Croagunk ♀ | poison/fighting | female | Shield Exclusive | shiny
+#223 | 0454 | Toxicroak | poison/fighting | Shield Exclusive | shiny
+  #223 | 0454 | Toxicroak | shows=Toxicroak ♂ | poison/fighting | male | Shield Exclusive | shiny
+  #223 | 0454 | Toxicroak | shows=Toxicroak ♀ | poison/fighting | female | Shield Exclusive | shiny
+#224 | 0559 | Scraggy | dark/fighting | shiny
+#225 | 0560 | Scrafty | dark/fighting | shiny
+#226 | 0618 | Galarian Stunfisk | ground/steel | shiny
+#227 | 0213 | Shuckle | bug/rock | shiny
+#228 | 0339 | Barboach | water/ground | shiny
+#229 | 0340 | Whiscash | water/ground | shiny
+#230 | 0422 | Shellos | form=West Sea | water | shiny
+  #230 | 0422 | Shellos | form=West Sea | shows=West Sea | water | shiny
+  #230 | 0422 | Shellos | form=East Sea | shows=East Sea | water | shiny
+#231 | 0423 | Gastrodon | form=West Sea | water/ground | shiny
+  #231 | 0423 | Gastrodon | form=West Sea | shows=West Sea | water/ground | shiny
+  #231 | 0423 | Gastrodon | form=East Sea | shows=East Sea | water/ground | shiny
+#232 | 0767 | Wimpod | bug/water | shiny
+#233 | 0768 | Golisopod | bug/water | shiny
+#234 | 0688 | Binacle | rock/water | shiny
+#235 | 0689 | Barbaracle | rock/water | shiny
+#236 | 0222 | Galarian Corsola | ghost | Shield Exclusive | shiny
+#237 | 0864 | Cursola | ghost | Shield Exclusive | shiny
+#238 | 0859 | Impidimp | dark/fairy | maleOnly | shiny
+#239 | 0860 | Morgrem | dark/fairy | maleOnly | shiny
+#240 | 0861 | Grimmsnarl | dark/fairy | maleOnly | shiny
+#241 | 0856 | Hatenna | psychic | femaleOnly | shiny
+#242 | 0857 | Hattrem | psychic | femaleOnly | shiny
+#243 | 0858 | Hatterene | psychic/fairy | femaleOnly | shiny
+#244 | 0757 | Salandit | poison/fire | shiny
+#245 | 0758 | Salazzle | poison/fire | femaleOnly | shiny
+#246 | 0624 | Pawniard | dark/steel | shiny
+#247 | 0625 | Bisharp | dark/steel | shiny
+#248 | 0538 | Throh | fighting | maleOnly | Shield Exclusive | shiny
+#249 | 0539 | Sawk | fighting | maleOnly | shiny
+#250 | 0109 | Koffing | poison | shiny
+#251 | 0110 | Galarian Weezing | poison/fairy | shiny
+#252 | 0438 | Bonsly | rock | shiny
+#253 | 0185 | Sudowoodo | rock | shiny
+  #253 | 0185 | Sudowoodo | shows=Sudowoodo ♂ | rock | male | shiny
+  #253 | 0185 | Sudowoodo | shows=Sudowoodo ♀ | rock | female | shiny
+#254 | 0173 | Cleffa | fairy | shiny
+#255 | 0035 | Clefairy | fairy | shiny
+#256 | 0036 | Clefable | fairy | shiny
+#257 | 0175 | Togepi | fairy | shiny
+#258 | 0176 | Togetic | fairy/flying | shiny
+#259 | 0468 | Togekiss | fairy/flying | shiny
+#260 | 0446 | Munchlax | normal | shiny
+#261 | 0143 | Snorlax | normal | shiny
+#262 | 0546 | Cottonee | grass/fairy | shiny
+#263 | 0547 | Whimsicott | grass/fairy | shiny
+#264 | 0111 | Rhyhorn | ground/rock | shiny
+  #264 | 0111 | Rhyhorn | shows=Rhyhorn ♂ | ground/rock | male | shiny
+  #264 | 0111 | Rhyhorn | shows=Rhyhorn ♀ | ground/rock | female | shiny
+#265 | 0112 | Rhydon | ground/rock | shiny
+  #265 | 0112 | Rhydon | shows=Rhydon ♂ | ground/rock | male | shiny
+  #265 | 0112 | Rhydon | shows=Rhydon ♀ | ground/rock | female | shiny
+#266 | 0464 | Rhyperior | ground/rock | shiny
+  #266 | 0464 | Rhyperior | shows=Rhyperior ♂ | ground/rock | male | shiny
+  #266 | 0464 | Rhyperior | shows=Rhyperior ♀ | ground/rock | female | shiny
+#267 | 0574 | Gothita | psychic | shiny
+#268 | 0575 | Gothorita | psychic | shiny
+#269 | 0576 | Gothitelle | psychic | shiny
+#270 | 0577 | Solosis | psychic | Shield Exclusive | shiny
+#271 | 0578 | Duosion | psychic | Shield Exclusive | shiny
+#272 | 0579 | Reuniclus | psychic | Shield Exclusive | shiny
+#273 | 0588 | Karrablast | bug | shiny
+#274 | 0589 | Escavalier | bug/steel | shiny
+#275 | 0616 | Shelmet | bug | shiny
+#276 | 0617 | Accelgor | bug | shiny
+#277 | 0605 | Elgyem | psychic | shiny
+#278 | 0606 | Beheeyem | psychic | shiny
+#279 | 0613 | Cubchoo | ice | shiny
+#280 | 0614 | Beartic | ice | shiny
+#281 | 0627 | Rufflet | normal/flying | maleOnly | shiny
+#282 | 0628 | Braviary | normal/flying | maleOnly | shiny
+#283 | 0629 | Vullaby | dark/flying | femaleOnly | Shield Exclusive | shiny
+#284 | 0630 | Mandibuzz | dark/flying | femaleOnly | Shield Exclusive | shiny
+#285 | 0451 | Skorupi | poison/bug | shiny
+#286 | 0452 | Drapion | poison/dark | shiny
+#287 | 0607 | Litwick | ghost/fire | shiny
+#288 | 0608 | Lampent | ghost/fire | shiny
+#289 | 0609 | Chandelure | ghost/fire | shiny
+#290 | 0686 | Inkay | dark/psychic | shiny
+#291 | 0687 | Malamar | dark/psychic | shiny
+#292 | 0215 | Sneasel | dark/ice | shiny
+  #292 | 0215 | Sneasel | shows=Sneasel ♂ | dark/ice | male | shiny
+  #292 | 0215 | Sneasel | shows=Sneasel ♀ | dark/ice | female | shiny
+#293 | 0461 | Weavile | dark/ice | shiny
+  #293 | 0461 | Weavile | shows=Weavile ♂ | dark/ice | male | shiny
+  #293 | 0461 | Weavile | shows=Weavile ♀ | dark/ice | female | shiny
+#294 | 0302 | Sableye | dark/ghost | Shield Exclusive | shiny
+#295 | 0303 | Mawile | steel/fairy | shiny
+#296 | 0556 | Maractus | grass | shiny
+#297 | 0561 | Sigilyph | psychic/flying | shiny
+#298 | 0447 | Riolu | fighting | shiny
+#299 | 0448 | Lucario | fighting/steel | shiny
+#300 | 0324 | Torkoal | fire | shiny
+#301 | 0778 | Mimikyu | ghost/fairy | shiny
+#302 | 0878 | Cufant | steel | shiny
+#303 | 0879 | Copperajah | steel | shiny
+#304 | 0211 | Qwilfish | water/poison | shiny
+  #304 | 0211 | Qwilfish | water/poison | shiny
+  #304 | 0211 | Hisuian Qwilfish | dark/poison | shiny
+#305 | 0592 | Frillish | water/ghost | shiny
+  #305 | 0592 | Frillish | shows=Frillish ♂ | water/ghost | male | shiny
+  #305 | 0592 | Frillish | shows=Frillish ♀ | water/ghost | female | shiny
+#306 | 0593 | Jellicent | water/ghost | shiny
+  #306 | 0593 | Jellicent | shows=Jellicent ♂ | water/ghost | male | shiny
+  #306 | 0593 | Jellicent | shows=Jellicent ♀ | water/ghost | female | shiny
+#307 | 0747 | Mareanie | poison/water | shiny
+#308 | 0748 | Toxapex | poison/water | shiny
+#309 | 0845 | Cramorant | flying/water | shiny
+#310 | 0848 | Toxel | electric/poison | shiny
+#311 | 0849 | Toxtricity | form=Amped Form | electric/poison | shiny
+  #311 | 0849 | Toxtricity | form=Amped Form | shows=Amped Form | electric/poison | shiny
+  #311 | 0849 | Toxtricity | form=Low Key Form | shows=Low Key Form | electric/poison | shiny
+#312 | 0843 | Silicobra | ground | shiny
+#313 | 0844 | Sandaconda | ground | shiny
+#314 | 0449 | Hippopotas | ground | shiny
+  #314 | 0449 | Hippopotas | shows=Hippopotas ♂ | ground | male | shiny
+  #314 | 0449 | Hippopotas | shows=Hippopotas ♀ | ground | female | shiny
+#315 | 0450 | Hippowdon | ground | shiny
+  #315 | 0450 | Hippowdon | shows=Hippowdon ♂ | ground | male | shiny
+  #315 | 0450 | Hippowdon | shows=Hippowdon ♀ | ground | female | shiny
+#316 | 0632 | Durant | bug/steel | shiny
+#317 | 0631 | Heatmor | fire | shiny
+#318 | 0694 | Helioptile | electric/normal | shiny
+#319 | 0695 | Heliolisk | electric/normal | shiny
+#320 | 0701 | Hawlucha | fighting/flying | shiny
+#321 | 0328 | Trapinch | ground | shiny
+#322 | 0329 | Vibrava | ground/dragon | shiny
+#323 | 0330 | Flygon | ground/dragon | shiny
+#324 | 0610 | Axew | dragon | shiny
+#325 | 0611 | Fraxure | dragon | shiny
+#326 | 0612 | Haxorus | dragon | shiny
+#327 | 0562 | Galarian Yamask | ground/ghost | shiny
+#328 | 0867 | Runerigus | ground/ghost | shiny
+#329 | 0563 | Cofagrigus | ghost | shiny
+#330 | 0679 | Honedge | steel/ghost | shiny
+#331 | 0680 | Doublade | steel/ghost | shiny
+#332 | 0681 | Aegislash | form=Shield Forme | steel/ghost | shiny
+#333 | 0077 | Galarian Ponyta | psychic | Shield Exclusive | shiny
+#334 | 0078 | Galarian Rapidash | psychic/fairy | Shield Exclusive | shiny
+#335 | 0854 | Sinistea | form=Authentic | ghost | genderless | shiny
+  #335 | 0854 | Sinistea | form=Authentic | shows=Authentic | ghost | genderless | shiny
+  #335 | 0854 | Sinistea | form=Phony | shows=Phony | ghost | genderless | shiny
+#336 | 0855 | Polteageist | form=Authentic | ghost | genderless | shiny
+  #336 | 0855 | Polteageist | form=Authentic | shows=Authentic | ghost | genderless | shiny
+  #336 | 0855 | Polteageist | form=Phony | shows=Phony | ghost | genderless | shiny
+#337 | 0876 | Indeedee | form=Indeedee ♂ | psychic/normal | shiny
+  #337 | 0876 | Indeedee | form=Indeedee ♂ | shows=Indeedee ♂ | psychic/normal | shiny
+  #337 | 0876 | Indeedee | form=Indeedee ♀ | shows=Indeedee ♀ | psychic/normal | Shield Exclusive | shiny
+#338 | 0708 | Phantump | ghost/grass | shiny
+#339 | 0709 | Trevenant | ghost/grass | shiny
+#340 | 0755 | Morelull | grass/fairy | shiny
+#341 | 0756 | Shiinotic | grass/fairy | shiny
+#342 | 0765 | Oranguru | normal/psychic | Shield Exclusive | shiny
+#343 | 0766 | Passimian | fighting | shiny
+#344 | 0877 | Morpeko | form=Full Belly Mode | electric/dark | shiny
+#345 | 0870 | Falinks | fighting | genderless | shiny
+#346 | 0780 | Drampa | normal/dragon | Shield Exclusive | shiny
+#347 | 0776 | Turtonator | fire/dragon | shiny
+#348 | 0777 | Togedemaru | electric/steel | shiny
+#349 | 0872 | Snom | ice/bug | shiny
+#350 | 0873 | Frosmoth | ice/bug | shiny
+#351 | 0852 | Clobbopus | fighting | shiny
+#352 | 0853 | Grapploct | fighting | shiny
+#353 | 0871 | Pincurchin | electric | shiny
+#354 | 0458 | Mantyke | water/flying | shiny
+#355 | 0226 | Mantine | water/flying | shiny
+#356 | 0320 | Wailmer | water | shiny
+#357 | 0321 | Wailord | water | shiny
+#358 | 0712 | Bergmite | ice | shiny
+#359 | 0713 | Avalugg | ice | shiny
+#360 | 0781 | Dhelmise | ghost/grass | genderless | shiny
+#361 | 0131 | Lapras | water/ice | shiny
+#362 | 0337 | Lunatone | rock/psychic | genderless | Shield Exclusive | shiny
+#363 | 0338 | Solrock | rock/psychic | genderless | shiny
+#364 | 0439 | Mime Jr. | psychic/fairy | shiny
+#365 | 0122 | Galarian Mr. Mime | ice/psychic | shiny
+#366 | 0866 | Mr. Rime | ice/psychic | shiny
+#367 | 0554 | Galarian Darumaka | ice | shiny
+#368 | 0555 | Galarian Darmanitan | form=Standard Mode | ice | shiny
+#369 | 0874 | Stonjourner | rock | shiny
+#370 | 0875 | Eiscue | form=Ice Face | ice | Shield Exclusive | shiny
+#371 | 0884 | Duraludon | steel/dragon | shiny
+#372 | 0479 | Rotom | form=Base Form | electric/ghost | genderless | shiny
+  #372 | 0479 | Rotom | form=Base Form | shows=Base Form | electric/ghost | genderless | shiny
+  #372 | 0479 | Heat Rotom | form=Heat Form | shows=Heat Form | electric/fire | genderless | shiny
+  #372 | 0479 | Wash Rotom | form=Wash Form | shows=Wash Form | electric/water | genderless | shiny
+  #372 | 0479 | Frost Rotom | form=Frost Form | shows=Frost Form | electric/ice | genderless | shiny
+  #372 | 0479 | Fan Rotom | form=Fan Form | shows=Fan Form | electric/flying | genderless | shiny
+  #372 | 0479 | Mow Rotom | form=Mow Form | shows=Mow Form | electric/grass | genderless | shiny
+#373 | 0132 | Ditto | normal | genderless | shiny
+#374 | 0880 | Dracozolt | electric/dragon | genderless | shiny
+#375 | 0881 | Arctozolt | electric/ice | genderless | shiny
+#376 | 0882 | Dracovish | water/dragon | genderless | shiny
+#377 | 0883 | Arctovish | water/ice | genderless | shiny
+#378 | 0004 | Charmander | fire | shiny
+#379 | 0005 | Charmeleon | fire | shiny
+#380 | 0006 | Charizard | fire/flying | shiny
+#383 | 0246 | Larvitar | rock/ground | Shield Exclusive | shiny
+#384 | 0247 | Pupitar | rock/ground | Shield Exclusive | shiny
+#385 | 0248 | Tyranitar | rock/dark | Shield Exclusive | shiny
+#386 | 0633 | Deino | dark/dragon | shiny
+#387 | 0634 | Zweilous | dark/dragon | shiny
+#388 | 0635 | Hydreigon | dark/dragon | shiny
+#389 | 0704 | Goomy | dragon | Shield Exclusive | shiny
+#390 | 0705 | Sliggoo | dragon | Shield Exclusive | shiny
+#391 | 0706 | Goodra | dragon | Shield Exclusive | shiny
+#392 | 0782 | Jangmo-o | dragon | shiny
+#393 | 0783 | Hakamo-o | dragon/fighting | shiny
+#394 | 0784 | Kommo-o | dragon/fighting | shiny
+#395 | 0885 | Dreepy | dragon/ghost | shiny
+#396 | 0886 | Drakloak | dragon/ghost | shiny
+#397 | 0887 | Dragapult | dragon/ghost | shiny

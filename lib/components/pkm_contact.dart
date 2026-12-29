@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:oaks_legacy/components/dex_icon_button.dart';
 import 'package:oaks_legacy/components/pkm_drop_down.dart';
-import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/data/data_manager.dart';
-import 'package:oaks_legacy/data/database_manager.dart';
-import 'package:oaks_legacy/models/message.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
-import 'package:oaks_legacy/utils/extensions.dart';
 import 'package:oaks_legacy/utils/functions.dart';
 
 class PkmContactIcon extends StatefulWidget {
@@ -21,55 +17,25 @@ class PkmContactIcon extends StatefulWidget {
   State<PkmContactIcon> createState() => _PkmContactIconState();
 }
 
-bool isUserLogged = false;
-bool displayNews = false;
-void logUser(id) {
-  if (id != null) {
-    isUserLogged = true;
-    loggedUserId = id;
-  } else {
-    isUserLogged = false;
-    loggedUserId = '';
-  }
-  DataManager.setUserPreferences();
-}
-
 class _PkmContactIconState extends State<PkmContactIcon> {
   String selectedValue = '';
   String message = '';
 
-  Future<bool> sendEmail(String title, String message) async {
-    List<Message> messages = await DatabaseManager.getMessages();
-
-    final String today = DateTime.now().toString().formatDateTime();
-
-    var count = messages.where((element) => element.date == today).toList();
-
-    if (count.length < kMaxNumberOfMessagesDaily) {
-      Message msg = Message(
-        type: title,
-        content: message,
-        date: DateTime.now().toString(),
-      );
-      await DatabaseManager.saveMessage(msg);
-      return true;
-    }
-    return false;
-  }
-
   Future<void> _send(BuildContext context) async {
-    if (selectedValue.isEmpty || message.isEmpty) {
+    if (selectedValue.isEmpty || message.trim().isEmpty) {
       showSnackbar(context, 'Both fields need to be filled.', error: true);
       return;
     }
-    final sent = await sendEmail(selectedValue, message);
+    try {
+      await DataManager.account!.sendMessage(selectedValue, message.trim());
+    } catch (error) {
+      if (context.mounted) {
+        showSnackbar(context, errorText(error), error: true);
+      }
+      return;
+    }
     if (!context.mounted) return;
-    showSnackbar(
-      context,
-      sent ? 'Message sent successfully!' : 'Daily limit reached',
-      success: sent,
-      error: !sent,
-    );
+    showSnackbar(context, 'Message sent successfully!', success: true);
     Navigator.pop(context);
   }
 
@@ -155,6 +121,7 @@ class _PkmContactIconState extends State<PkmContactIcon> {
                               child: TextField(
                                 minLines: 5,
                                 maxLines: 5,
+                                maxLength: 2000,
                                 cursorColor: kDexMint,
                                 onChanged: (value) => message = value,
                                 decoration: InputDecoration(

@@ -1,10 +1,10 @@
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:oaks_legacy/components/catch_card.dart';
 import 'package:oaks_legacy/components/dex_picker.dart';
 import 'package:oaks_legacy/components/dex_ui.dart';
 import 'package:oaks_legacy/constants.dart';
+import 'package:oaks_legacy/data/catalog.dart';
 import 'package:oaks_legacy/models/enums.dart';
 import 'package:oaks_legacy/models/game.dart';
 import 'package:oaks_legacy/models/item.dart';
@@ -61,11 +61,10 @@ class _TrackerDetailsPageState extends State<TrackerDetailsPage> {
   // ---------------------------------------------------------------- data
 
   DexForm? get _form {
-    final entry = DexData.byNumber[int.tryParse(_item.natDexNumber) ?? -1];
-    if (entry == null) return null;
-    return entry.forms
-            .firstWhereOrNull((f) => _item.ref.startsWith('${f.pokemon.ref}_')) ??
-        entry.base;
+    final form = _item.dexForm;
+    return form != null
+        ? DexData.formFor(form)
+        : DexData.byNumber[int.tryParse(_item.natDexNumber) ?? -1]?.base;
   }
 
   List<DetailsLock> get _locks {
@@ -87,13 +86,6 @@ class _TrackerDetailsPageState extends State<TrackerDetailsPage> {
   void _update(VoidCallback change) {
     setState(change);
     widget.onStateChange?.call();
-  }
-
-  /// Keeps the sprite in step with shiny/gender, when the art exists.
-  void _refreshSprite() {
-    try {
-      _item.displayImage = _item.updateDisplayImage();
-    } catch (_) {}
   }
 
   DateTime? get _catchDate => DateTime.tryParse(_item.catchDate);
@@ -247,9 +239,8 @@ class _TrackerDetailsPageState extends State<TrackerDetailsPage> {
                 type1: item.type1, type2: item.type2, size: 302),
           ),
           Hero(
-            tag: item.ref,
-            child: dexSprite(
-                '${kImageLocalPrefix}mons/${item.displayImage}', 240),
+            tag: item.id,
+            child: dexNetworkImage(item.imageUrl, 240),
           ),
         ],
       ),
@@ -540,7 +531,7 @@ class _TrackerDetailsPageState extends State<TrackerDetailsPage> {
     if (game.isEmpty || game == 'Unknown') {
       return _text('Not set', empty: true);
     }
-    return _iconFace('$kImageLocalPrefix${Game.gameIcon(game)}',
+    return _iconFace(Catalog.current.gameImage(game),
         game.replaceFirst(RegExp(r'^Pokemon '), ''));
   }
 
@@ -629,7 +620,6 @@ class _TrackerDetailsPageState extends State<TrackerDetailsPage> {
     if (value != null) {
       _update(() {
         _item.gender = value.value;
-        _refreshSprite();
       });
     }
   }
@@ -640,9 +630,9 @@ class _TrackerDetailsPageState extends State<TrackerDetailsPage> {
     if (form != null) {
       abilities.addAll([
         for (final a in form.pokemon.abilities)
-          if ('$a'.isNotEmpty) '$a',
+          if (a.isNotEmpty) a,
       ]);
-      hidden = form.pokemon.hiddenAbility ?? '';
+      hidden = form.pokemon.hiddenAbility;
     } else {
       abilities.addAll([
         for (final a in _item.allAbilities())
@@ -697,13 +687,7 @@ class _TrackerDetailsPageState extends State<TrackerDetailsPage> {
         child: child!,
       ),
     );
-    if (picked != null) {
-      // Keep the original time of day so ordering by catch time still works.
-      final keep = _catchDate ?? now;
-      _update(() => _item.catchDate = DateTime(picked.year, picked.month,
-              picked.day, keep.hour, keep.minute, keep.second)
-          .toString());
-    }
+    if (picked != null) _update(() => _item.catchDate = '$picked');
   }
 
   Future<void> _pickTrainer() async {
@@ -729,7 +713,7 @@ class _TrackerDetailsPageState extends State<TrackerDetailsPage> {
       choices: [
         for (final game in Dex.allGames())
           DexChoice(game, Text(game.replaceFirst(RegExp(r'^Pokemon '), '')),
-              image: '$kImageLocalPrefix${Game.gameIcon(game)}'),
+              image: Catalog.current.gameImage(game)),
       ],
     );
     if (value == null) return;
@@ -776,11 +760,9 @@ class _TrackerDetailsPageState extends State<TrackerDetailsPage> {
         onTap: locked
             ? null
             : () => _update(() {
-                  // A new list: Item.copy shares it between ♂/♀ entries.
                   _item.attributes = on
                       ? _item.attributes.where((a) => a != attribute).toList()
                       : [..._item.attributes, attribute];
-                  if (attribute == PokemonAttributes.isShiny) _refreshSprite();
                 }),
         splashColor: _accent.withValues(alpha: 0.24),
         highlightColor: _accent.withValues(alpha: 0.12),
@@ -876,7 +858,7 @@ class _TrackerDetailsPageState extends State<TrackerDetailsPage> {
         ),
       );
       final sprite =
-          dexSprite('${kImageLocalPrefix}mons/${item.displayImage}', 44);
+          dexNetworkImage(item.imageUrl, 44);
       return InkWell(
         borderRadius: BorderRadius.circular(14),
         onTap: () => _goTo(path),

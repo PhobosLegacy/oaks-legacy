@@ -1,143 +1,115 @@
-import 'dart:convert';
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:oaks_legacy/constants.dart';
+import 'package:oaks_legacy/data/catalog.dart';
 import 'breeding.dart';
-import 'evolution.dart';
 import 'gender_ratio.dart';
+import 'sprite.dart';
 import 'weakness.dart';
 import 'game.dart';
 import 'enums.dart';
 
 class Pokemon {
+  Pokemon({
+    required this.ref,
+    required this.slug,
+    required this.number,
+    required this.generation,
+    required this.name,
+    required this.formName,
+    required this.species,
+    required this.height,
+    required this.weight,
+    required this.type1,
+    this.type2,
+    required this.sprites,
+    required this.games,
+    required this.weakness,
+    required this.abilities,
+    required this.hiddenAbility,
+    required this.breeding,
+    required this.genderRatio,
+    this.isGroup = false,
+    this.forms = const [],
+  });
+
+  /// Identifies this entry: [slug], or the species' slug for a group.
+  final String ref;
+
+  /// The form's slug in the catalog, such as "mega-venusaur". A group stands
+  /// for its default form.
+  final String slug;
+
+  /// National dex number, e.g. "0003".
+  final String number;
+  final String generation;
   final String name;
   final String formName;
   final String species;
   final String height;
   final String weight;
-  final List<dynamic> image;
-  final String number;
-  final String ref;
   final PokemonType type1;
   final PokemonType? type2;
-  final List<Pokemon> forms;
+  final List<Sprite> sprites;
   final List<Game> games;
   final Weakness weakness;
-  final List<dynamic> abilities;
-  final String? hiddenAbility;
+  final List<String> abilities;
+  final String hiddenAbility;
   final Breeding breeding;
   final GenderRatio genderRatio;
-  final List<Evolution> evolutions;
-  final String generation;
 
-  int currentImageIndex = 0;
+  /// True for a species entry that only groups its forms (Alcremie, Urshifu).
+  final bool isGroup;
 
-  Pokemon.fromJson(Map<String, dynamic> json)
-      : name = json['name'],
-        formName = json['formName'],
-        species = json['species'],
-        height = json['height'],
-        weight = json['weight'],
-        image = json['image'],
-        number = json['number'],
-        ref = json['ref'],
-        type1 = PokemonType.values.byName(json['type1']),
-        type2 = json['type2'] == null
-            ? null
-            : PokemonType.values.byName(json['type2']),
-        forms = json['forms'] != null
-            ? List<Pokemon>.from(
-                json['forms'].map((model) => Pokemon.fromJson(model)))
-            : [],
-        games = json['games'] != null
-            ? List<Game>.from(
-                json['games'].map((model) => Game.fromJson(model)))
-            : [],
-        weakness = Weakness(
-          quarter: json['weaknessquarter'] ?? [],
-          half: json['weaknesshalf'] ?? [],
-          none: json['weaknessnone'] ?? [],
-          double: json['weaknessdouble'] ?? [],
-          quadruple: json['weaknessquadruple'] ?? [],
-        ),
-        abilities = json['abilities'],
-        hiddenAbility = json['hiddenAbility'],
-        breeding = Breeding.fromJson(json['breeding']),
-        genderRatio = GenderRatio.fromJson(json['genderRatio']),
-        evolutions = json['evolutions'] != null
-            ? List<Evolution>.from(
-                json['evolutions'].map((model) => Evolution.fromJson(model)))
-            : [],
-        generation = json['generation'];
+  /// Empty, or the variants in order. Unless [isGroup], the first is this
+  /// Pokémon itself.
+  final List<Pokemon> forms;
 
-  Map<String, dynamic> toJson() {
-    return {
-      'name': name,
-      'formName': formName,
-      'species': species,
-      'height': height,
-      'weight': weight,
-      'image': image,
-      'number': number,
-      'ref': ref,
-      'type1': type1.name,
-      'type2': type2?.name,
-      'forms': forms.map((i) => i.toJson()).toList(),
-      'games': games.map((i) => i.toJson()).toList(),
-      'weaknessquarter': weakness.quarter,
-      'weaknesshalf': weakness.half,
-      'weaknessnone': weakness.none,
-      'weaknessdouble': weakness.double,
-      'weaknessquadruple': weakness.quadruple,
-      'abilities': abilities,
-      'hiddenAbility': hiddenAbility,
-      'breeding': breeding.toJson(),
-      'genderRatio': genderRatio.toJson(),
-      'evolutions': evolutions.map((i) => i.toJson()).toList(),
-      'generation': generation
-    };
+  Pokemon withForms(List<Pokemon> forms) => Pokemon(
+        ref: ref,
+        slug: slug,
+        number: number,
+        generation: generation,
+        name: name,
+        formName: formName,
+        species: species,
+        height: height,
+        weight: weight,
+        type1: type1,
+        type2: type2,
+        sprites: sprites,
+        games: games,
+        weakness: weakness,
+        abilities: abilities,
+        hiddenAbility: hiddenAbility,
+        breeding: breeding,
+        genderRatio: genderRatio,
+        isGroup: isGroup,
+        forms: forms,
+      );
+
+  /// Male and female look different.
+  bool get hasGenderSprites =>
+      sprites.any((s) => s.gender == SpriteGender.male) &&
+      sprites.any((s) => s.gender == SpriteGender.female);
+
+  /// The picture for these options. Null when there is none, for example a
+  /// shiny that was never released.
+  Sprite? sprite(
+      {bool shiny = false, SpriteGender gender = SpriteGender.both}) {
+    final options = sprites.where((s) => s.shiny == shiny);
+    return options.firstWhereOrNull((s) => s.gender == gender) ??
+        options.firstWhereOrNull((s) => s.gender == SpriteGender.both) ??
+        options.firstWhereOrNull((s) => s.gender == SpriteGender.male) ??
+        options.firstOrNull;
   }
 
-  Pokemon.copy(Pokemon pokemon, bool keepForms)
-      : name = pokemon.name,
-        formName = pokemon.formName,
-        species = pokemon.species,
-        height = pokemon.height,
-        weight = pokemon.weight,
-        image = pokemon.image,
-        number = pokemon.number,
-        ref = pokemon.ref,
-        type1 = pokemon.type1,
-        type2 = pokemon.type2,
-        forms = (keepForms) ? pokemon.forms : [],
-        games = pokemon.games,
-        weakness = pokemon.weakness,
-        abilities = pokemon.abilities,
-        hiddenAbility = pokemon.hiddenAbility,
-        breeding = pokemon.breeding,
-        genderRatio = pokemon.genderRatio,
-        evolutions = pokemon.evolutions,
-        generation = pokemon.generation;
-
-  static createPokedex(String file) async {
-    Iterable l = jsonDecode(file);
-    List<Pokemon> pokemons =
-        List<Pokemon>.from(l.map((model) => Pokemon.fromJson(model)));
-    for (var pokemon in pokemons) {
-      {
-        if (pokemon.forms.isNotEmpty) {
-          for (var form in pokemon.forms) {
-            if (form.forms.isNotEmpty) {
-              form.forms.insert(0, Pokemon.copy(form, false));
-            }
-          }
-          //Pokemon with forms on their form don't need to be added
-          if (pokemon.name != "Alcremie" && pokemon.name != "Urshifu") {
-            pokemon.forms.insert(0, Pokemon.copy(pokemon, false));
-          }
-        }
-      }
-    }
-    return pokemons;
+  String spriteUrl(
+      {bool shiny = false, SpriteGender gender = SpriteGender.both}) {
+    final match = sprite(shiny: shiny, gender: gender);
+    return match == null
+        ? Catalog.current.notAvailable
+        : Catalog.current.url(match.path);
   }
 
   formattedTypes() {
@@ -149,157 +121,8 @@ class Pokemon {
     return union;
   }
 
-  resetImage() {
-    currentImageIndex = 0;
-  }
-
-  findImageIndexByVariant(PokemonVariant desiredVariant) {
-    String genderCode = "-mf.";
-    switch (imageGender()) {
-      case PokemonGender.male:
-        genderCode = "-m.";
-        break;
-      case PokemonGender.female:
-        genderCode = "-f.";
-        break;
-      case PokemonGender.genderless:
-        genderCode = "-g.";
-        break;
-      // undefined, maleOnly and femaleOnly share the combined sprite.
-      default:
-        genderCode = "-mf.";
-        break;
-    }
-
-    String variant =
-        (desiredVariant == PokemonVariant.shiny) ? "-shiny-" : "-normal-";
-
-    currentImageIndex = image.indexWhere(
-        (element) => element.contains(genderCode) && element.contains(variant));
-
-    return currentImageIndex;
-  }
-
-  findImageIndexByGender(PokemonGender desiredGender) {
-    String variant = (image[currentImageIndex].contains('-normal-'))
-        ? "-normal-"
-        : "-shiny-";
-
-    String genderCode;
-    switch (desiredGender) {
-      case PokemonGender.female:
-        genderCode = "-f.";
-        break;
-      case PokemonGender.male:
-        genderCode = "-m.";
-        break;
-      case PokemonGender.genderless:
-        genderCode = "-g.";
-        break;
-      default:
-        genderCode = "-mf.";
-        break;
-    }
-
-    currentImageIndex = image.indexWhere(
-        (element) => element.contains(genderCode) && element.contains(variant));
-
-    return currentImageIndex;
-  }
-
-  imageGender() {
-    if (image[currentImageIndex].contains('-m.')) return PokemonGender.male;
-
-    if (image[currentImageIndex].contains('-f.')) return PokemonGender.female;
-
-    if (image[currentImageIndex].contains('-g.')) {
-      return PokemonGender.genderless;
-    }
-
-    return PokemonGender.undefinied;
-  }
-
-  imageVariant() {
-    if (image[currentImageIndex].contains('-normal-')) {
-      return PokemonVariant.normal;
-    }
-
-    return PokemonVariant.shiny;
-  }
-
-  imageHasGenderAlter() {
-    return !(image.any((element) => element.contains('-mf')) ||
-        image.any((element) => element.contains('-g')));
-  }
-
-  static Image typeImage(PokemonType? type, {double? size}) {
-    // String path = "images/types";
-    String typeUrl = kImageLocalPrefix;
-
-    switch (type) {
-      case PokemonType.bug:
-        typeUrl += 'types/bug.png';
-        break;
-      case PokemonType.dark:
-        typeUrl += 'types/dark.png';
-        break;
-      case PokemonType.dragon:
-        typeUrl += 'types/dragon.png';
-        break;
-      case PokemonType.electric:
-        typeUrl += 'types/electric.png';
-        break;
-      case PokemonType.fire:
-        typeUrl += 'types/fire.png';
-        break;
-      case PokemonType.grass:
-        typeUrl += 'types/grass.png';
-        break;
-      case PokemonType.fairy:
-        typeUrl += 'types/fairy.png';
-        break;
-      case PokemonType.fighting:
-        typeUrl += 'types/fighting.png';
-        break;
-      case PokemonType.flying:
-        typeUrl += 'types/flying.png';
-        break;
-      case PokemonType.ghost:
-        typeUrl += 'types/ghost.png';
-        break;
-      case PokemonType.ground:
-        typeUrl += 'types/ground.png';
-        break;
-      case PokemonType.ice:
-        typeUrl += 'types/ice.png';
-        break;
-      case PokemonType.normal:
-        typeUrl += 'types/normal.png';
-        break;
-      case PokemonType.poison:
-        typeUrl += 'types/poison.png';
-        break;
-      case PokemonType.psychic:
-        typeUrl += 'types/psychic.png';
-        break;
-      case PokemonType.rock:
-        typeUrl += 'types/rock.png';
-        break;
-      case PokemonType.steel:
-        typeUrl += 'types/steel.png';
-        break;
-      case PokemonType.water:
-        typeUrl += 'types/water.png';
-        break;
-      default:
-        throw ("Pokemon Type do not have a primary color defined");
-    }
-
-    return Image.network(
-      typeUrl,
-      width: (size == null) ? 23 : size,
-    );
-  }
+  static Image typeImage(PokemonType type, {double? size}) =>
+      Image.network(Catalog.current.typeImage(type), width: size ?? 23);
 
   static Color typeColor(PokemonType type, bool isSecondaryColor) {
     switch (type) {

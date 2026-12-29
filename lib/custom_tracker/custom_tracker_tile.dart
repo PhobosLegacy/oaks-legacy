@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/models/enums.dart';
 import 'package:oaks_legacy/models/item.dart';
 import 'package:oaks_legacy/pokedex/dex_data.dart';
@@ -52,9 +51,6 @@ class _CustomTrackerTileState extends State<CustomTrackerTile> {
           ? item.attributes.where((a) => a != attribute).toList()
           : [...item.attributes, attribute];
       if (attribute == PokemonAttributes.isShiny) {
-        try {
-          item.displayImage = item.updateDisplayImage();
-        } catch (_) {}
       }
     });
     widget.onChanged();
@@ -77,7 +73,7 @@ class _CustomTrackerTileState extends State<CustomTrackerTile> {
           padding: const EdgeInsets.fromLTRB(4, 6, 4, 8),
           child: Row(
             children: [
-              dexSprite('${kImageLocalPrefix}mons/${item.displayImage}',
+              dexNetworkImage(item.imageUrl,
                   spriteSize),
               const SizedBox(width: 6),
               Expanded(

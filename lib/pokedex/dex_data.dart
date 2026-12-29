@@ -1,8 +1,6 @@
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
-import 'package:oaks_legacy/constants.dart';
+import 'package:oaks_legacy/data/catalog.dart';
 import 'package:oaks_legacy/models/enums.dart';
-import 'package:oaks_legacy/models/evolution.dart';
 import 'package:oaks_legacy/models/pokemon.dart';
 
 const kDexNavy = Color(0xFF1D1E33);
@@ -44,26 +42,6 @@ const List<String> kRegionTags = ["Alolan", "Galarian", "Hisuian", "Paldean"];
 final RegExp _gimmickPattern =
     RegExp(r'\b(Mega|Gigantamax|Primal|Eternamax)\b');
 
-enum SpriteGender { male, female, both, genderless }
-
-class DexSprite {
-  final String file;
-  final bool shiny;
-  final SpriteGender gender;
-
-  DexSprite(this.file)
-      : shiny = file.contains('-shiny-'),
-        gender = file.contains('-g.')
-            ? SpriteGender.genderless
-            : file.contains('-mf.')
-                ? SpriteGender.both
-                : file.contains('-f.')
-                    ? SpriteGender.female
-                    : file.contains('-m.')
-                        ? SpriteGender.male
-                        : SpriteGender.both;
-}
-
 class DexForm {
   final String id;
   final Pokemon pokemon;
@@ -73,7 +51,6 @@ class DexForm {
   final String label;
   final String short;
   final String? tag;
-  final List<DexSprite> sprites;
   final List<DexForm> children = [];
 
   DexForm._({
@@ -85,7 +62,6 @@ class DexForm {
     required this.label,
     required this.short,
     required this.tag,
-    required this.sprites,
   });
 
   int get speciesNumber => species.number;
@@ -93,12 +69,8 @@ class DexForm {
   PokemonType get type1 => pokemon.type1;
   PokemonType? get type2 => pokemon.type2;
   bool get isGimmick => _gimmickPattern.hasMatch(label);
-  bool get hasShiny => sprites.any((s) => s.shiny);
-  bool get hasGenderSplit {
-    final genders = sprites.map((s) => s.gender).toSet();
-    return genders.contains(SpriteGender.male) &&
-        genders.contains(SpriteGender.female);
-  }
+  bool get hasShiny => pokemon.sprites.any((s) => s.shiny);
+  bool get hasGenderSplit => pokemon.hasGenderSprites;
 
   int get gimmickRank {
     if (RegExp(r'\bMega\b').hasMatch(label)) return 0;
@@ -107,20 +79,9 @@ class DexForm {
     return 3;
   }
 
-  String? sprite(
-      {bool shiny = false, SpriteGender gender = SpriteGender.both}) {
-    if (sprites.isEmpty) return null;
-    final variant = sprites.where((s) => s.shiny == shiny).toList();
-    final pool =
-        variant.isNotEmpty ? variant : sprites.where((s) => !s.shiny).toList();
-    final list = pool.isNotEmpty ? pool : sprites;
-    final match = list.firstWhereOrNull((s) => s.gender == gender) ??
-        list.firstWhereOrNull((s) =>
-            s.gender == SpriteGender.both ||
-            s.gender == SpriteGender.genderless) ??
-        list.first;
-    return '${kImageLocalPrefix}mons/${match.file}';
-  }
+  String sprite(
+          {bool shiny = false, SpriteGender gender = SpriteGender.both}) =>
+      pokemon.spriteUrl(shiny: shiny, gender: gender);
 }
 
 class DexSpecies {
@@ -139,20 +100,13 @@ class DexSpecies {
         generation = pokemon.generation;
 }
 
+/// One form evolving into another, with every way to do it.
 class EvoEdge {
-  final int from;
-  final int to;
-  final String method;
-  final String? fromTag;
-  final String? toTag;
-  final Map<String, String> forms;
+  final DexForm from;
+  final DexForm to;
+  final List<String> methods;
 
-  EvoEdge(this.from, Evolution evolution)
-      : to = int.parse(evolution.to),
-        method = evolution.method,
-        fromTag = evolution.fromTag,
-        toTag = evolution.toTag,
-        forms = evolution.forms;
+  EvoEdge(this.from, this.to, this.methods);
 }
 
 String? regionTag(String value) {
@@ -183,10 +137,9 @@ String _shortLabel(String speciesName, String label, bool isDefault) {
   return short.isEmpty ? label : short;
 }
 
-/// `Pokemon.createPokedex` prepends a copy of the parent to every list of
-/// forms; the copy shares the parent's `image` list instance.
+/// Forms of [pokemon] without the entry that repeats itself.
 List<Pokemon> realForms(Pokemon pokemon) =>
-    pokemon.forms.where((f) => !identical(f.image, pokemon.image)).toList();
+    pokemon.forms.where((f) => f.ref != pokemon.ref).toList();
 
 String typeName(PokemonType type) =>
     type.name[0].toUpperCase() + type.name.substring(1);
@@ -195,6 +148,7 @@ class DexData {
   static List<DexSpecies> species = [];
   static final Map<int, DexSpecies> byNumber = {};
   static List<EvoEdge> edges = [];
+  static Map<String, DexForm> _bySlug = {};
   static List<Pokemon>? _source;
 
   static Future<void> ensure(List<Pokemon> pokedex) async {
@@ -206,11 +160,6 @@ class DexData {
   static void _ingest(List<Pokemon> pokedex) {
     species = [];
     byNumber.clear();
-    edges = [
-      for (final pokemon in pokedex)
-        for (final evolution in pokemon.evolutions)
-          EvoEdge(int.parse(pokemon.number), evolution),
-    ];
     for (final pokemon in pokedex) {
       final entry = DexSpecies(pokemon);
       final base = DexForm._(
@@ -224,7 +173,6 @@ class DexData {
             ? pokemon.formName.trim()
             : 'Base',
         tag: regionTag(pokemon.name) ?? regionTag(pokemon.formName),
-        sprites: pokemon.image.map((f) => DexSprite('$f')).toList(),
       );
       entry.base = base;
       entry.forms.add(base);
@@ -235,6 +183,22 @@ class DexData {
       species.add(entry);
       byNumber[entry.number] = entry;
     }
+    _bySlug = {
+      for (final entry in species)
+        for (final form in entry.forms) form.pokemon.ref: form,
+    };
+    final byPair = <(String, String), EvoEdge>{};
+    for (final evolution in Catalog.current.evolutions) {
+      final from = _bySlug[evolution.from];
+      final to = _bySlug[evolution.to];
+      if (from == null || to == null) continue;
+      byPair
+          .putIfAbsent(
+              (evolution.from, evolution.to), () => EvoEdge(from, to, []))
+          .methods
+          .add(evolution.method);
+    }
+    edges = byPair.values.toList();
   }
 
   static void _walk(Pokemon raw, DexSpecies entry, String id, DexForm parent) {
@@ -248,7 +212,6 @@ class DexData {
       label: label,
       short: _shortLabel(entry.name, label, false),
       tag: regionTag(raw.name) ?? regionTag(raw.formName),
-      sprites: raw.image.map((f) => DexSprite('$f')).toList(),
     );
     entry.forms.add(form);
     parent.children.add(form);
@@ -258,17 +221,7 @@ class DexData {
     }
   }
 
-  static DexForm? formFor(Pokemon pokemon) {
-    final entry = byNumber[int.tryParse(pokemon.number) ?? -1];
-    if (entry == null) return null;
-    for (final form in entry.forms) {
-      if (identical(form.pokemon, pokemon)) return form;
-    }
-    for (final form in entry.forms) {
-      if (identical(form.pokemon.image, pokemon.image)) return form;
-    }
-    return entry.base;
-  }
+  static DexForm? formFor(Pokemon pokemon) => _bySlug[pokemon.ref];
 }
 
 class TypeBall extends StatelessWidget {
@@ -331,17 +284,6 @@ class TypeBall extends StatelessWidget {
       ),
     );
   }
-}
-
-Widget dexSprite(String? url, double size, {BoxFit fit = BoxFit.contain}) {
-  if (url == null) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: const Center(child: Text('—', style: TextStyle(color: kDexMuted))),
-    );
-  }
-  return dexNetworkImage(url, size, fit: fit);
 }
 
 /// A network image that shows a spinning Poké Ball until its first frame.

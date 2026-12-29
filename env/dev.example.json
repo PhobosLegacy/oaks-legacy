@@ -1,0 +1,6 @@
+{
+  "API_URL": "http://localhost:3000",
+  "API_KEY": "the BFF_API_KEY value from blowar/env/bff.env",
+  "FIREBASE_API_KEY": "apiKey of the web app in the daedalus-apps Firebase project",
+  "FIREBASE_APP_ID": "appId of the same web app"
+}
