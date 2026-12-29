@@ -215,6 +215,7 @@ class Catalog {
                   : _availability[entry['availability']] ?? '',
               shinyLocked:
                   entry['shiny_locked'] == true ? 'LOCKED' : 'UNLOCKED',
+              isMain: entry['main'] == true,
               since: entry['since'] ?? 1,
             ));
       }

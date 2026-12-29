@@ -1,4 +1,5 @@
 #001 | 0079 | Galarian Slowpoke | psychic
+#002 | 0080 | Galarian Slowbro | poison/psychic
 #003 | 0199 | Galarian Slowking | poison/psychic
 #004 | 0427 | Buneary | normal
 #005 | 0428 | Lopunny | normal
@@ -56,9 +57,9 @@
 #057 | 0834 | Drednaw | water/rock
 #058 | 0194 | Wooper | water/ground
 #059 | 0195 | Quagsire | water/ground
-#060 | 0704 | Goomy | dragon
-#061 | 0705 | Sliggoo | dragon
-#062 | 0706 | Goodra | dragon
+#060 | 0704 | Goomy | dragon | Shield Exclusive
+#061 | 0705 | Sliggoo | dragon | Shield Exclusive
+#062 | 0706 | Goodra | dragon | Shield Exclusive
 #063 | 0621 | Druddigon | dragon
 #064 | 0616 | Shelmet | bug
 #065 | 0617 | Accelgor | bug
@@ -78,14 +79,14 @@
 #079 | 0764 | Comfey | fairy
 #080 | 0114 | Tangela | grass
 #081 | 0465 | Tangrowth | grass
-#082 | 0453 | Croagunk | poison/fighting
-#083 | 0454 | Toxicroak | poison/fighting
+#082 | 0453 | Croagunk | poison/fighting | Shield Exclusive
+#083 | 0454 | Toxicroak | poison/fighting | Shield Exclusive
 #084 | 0172 | Pichu | electric
 #085 | 0025 | Pikachu | electric
 #086 | 0026 | Raichu | electric
 #087 | 0570 | Zorua | dark
 #088 | 0571 | Zoroark | dark
-#089 | 0765 | Oranguru | normal/psychic
+#089 | 0765 | Oranguru | normal/psychic | Shield Exclusive
 #090 | 0766 | Passimian | fighting
 #091 | 0341 | Corphish | water
 #092 | 0342 | Crawdaunt | water/dark
@@ -177,8 +178,8 @@
 #178 | 0553 | Krookodile | ground/dark
 #179 | 0627 | Rufflet | normal/flying | maleOnly
 #180 | 0628 | Braviary | normal/flying | maleOnly
-#181 | 0629 | Vullaby | dark/flying | femaleOnly
-#182 | 0630 | Mandibuzz | dark/flying | femaleOnly
+#181 | 0629 | Vullaby | dark/flying | femaleOnly | Shield Exclusive
+#182 | 0630 | Mandibuzz | dark/flying | femaleOnly | Shield Exclusive
 #183 | 0111 | Rhyhorn | ground/rock
 #184 | 0112 | Rhydon | ground/rock
 #185 | 0464 | Rhyperior | ground/rock
@@ -207,4 +208,4 @@
 #208 | 0137 | Porygon | normal | genderless
 #209 | 0233 | Porygon2 | normal | genderless
 #210 | 0474 | Porygon-Z | normal | genderless
-#211 | 0893 | Zarude | dark/grass | genderless | shiny locked
+#211 | 0893 | Zarude | dark/grass | genderless | Event | shiny locked

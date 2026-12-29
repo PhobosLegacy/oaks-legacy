@@ -1,5 +1,12 @@
 #001 | 0079 | Galarian Slowpoke | psychic
+  #001 | 0079 | Galarian Slowpoke | psychic
+  #001 | 0079 | Slowpoke | water/psychic
+#002 | 0080 | Galarian Slowbro | poison/psychic
+  #002 | 0080 | Galarian Slowbro | poison/psychic
+  #002 | 0080 | Slowbro | water/psychic
 #003 | 0199 | Galarian Slowking | poison/psychic
+  #003 | 0199 | Galarian Slowking | poison/psychic
+  #003 | 0199 | Slowking | water/psychic
 #004 | 0427 | Buneary | normal
 #005 | 0428 | Lopunny | normal
 #006 | 0440 | Happiny | normal | femaleOnly
@@ -76,9 +83,9 @@
 #059 | 0195 | Quagsire | water/ground
   #059 | 0195 | Quagsire | shows=Quagsire ♂ | water/ground | male
   #059 | 0195 | Quagsire | shows=Quagsire ♀ | water/ground | female
-#060 | 0704 | Goomy | dragon
-#061 | 0705 | Sliggoo | dragon
-#062 | 0706 | Goodra | dragon
+#060 | 0704 | Goomy | dragon | Shield Exclusive
+#061 | 0705 | Sliggoo | dragon | Shield Exclusive
+#062 | 0706 | Goodra | dragon | Shield Exclusive
 #063 | 0621 | Druddigon | dragon
 #064 | 0616 | Shelmet | bug
 #065 | 0617 | Accelgor | bug
@@ -102,12 +109,12 @@
 #081 | 0465 | Tangrowth | grass
   #081 | 0465 | Tangrowth | shows=Tangrowth ♂ | grass | male
   #081 | 0465 | Tangrowth | shows=Tangrowth ♀ | grass | female
-#082 | 0453 | Croagunk | poison/fighting
-  #082 | 0453 | Croagunk | shows=Croagunk ♂ | poison/fighting | male
-  #082 | 0453 | Croagunk | shows=Croagunk ♀ | poison/fighting | female
-#083 | 0454 | Toxicroak | poison/fighting
-  #083 | 0454 | Toxicroak | shows=Toxicroak ♂ | poison/fighting | male
-  #083 | 0454 | Toxicroak | shows=Toxicroak ♀ | poison/fighting | female
+#082 | 0453 | Croagunk | poison/fighting | Shield Exclusive
+  #082 | 0453 | Croagunk | shows=Croagunk ♂ | poison/fighting | male | Shield Exclusive
+  #082 | 0453 | Croagunk | shows=Croagunk ♀ | poison/fighting | female | Shield Exclusive
+#083 | 0454 | Toxicroak | poison/fighting | Shield Exclusive
+  #083 | 0454 | Toxicroak | shows=Toxicroak ♂ | poison/fighting | male | Shield Exclusive
+  #083 | 0454 | Toxicroak | shows=Toxicroak ♀ | poison/fighting | female | Shield Exclusive
 #084 | 0172 | Pichu | electric
 #085 | 0025 | Pikachu | electric
   #085 | 0025 | Pikachu | shows=Pikachu ♂ | electric | male
@@ -115,9 +122,10 @@
 #086 | 0026 | Raichu | electric
   #086 | 0026 | Raichu | shows=Raichu ♂ | electric | male
   #086 | 0026 | Raichu | shows=Raichu ♀ | electric | female
+  #086 | 0026 | Alolan Raichu | electric/psychic
 #087 | 0570 | Zorua | dark
 #088 | 0571 | Zoroark | dark
-#089 | 0765 | Oranguru | normal/psychic
+#089 | 0765 | Oranguru | normal/psychic | Shield Exclusive
 #090 | 0766 | Passimian | fighting
 #091 | 0341 | Corphish | water
 #092 | 0342 | Crawdaunt | water/dark
@@ -214,9 +222,15 @@
 #166 | 0783 | Hakamo-o | dragon/fighting
 #167 | 0784 | Kommo-o | dragon/fighting
 #168 | 0027 | Sandshrew | ground
+  #168 | 0027 | Sandshrew | ground
+  #168 | 0027 | Alolan Sandshrew | ice/steel
 #169 | 0028 | Sandslash | ground
+  #169 | 0028 | Sandslash | ground
+  #169 | 0028 | Alolan Sandslash | ice/steel
 #170 | 0104 | Cubone | ground
 #171 | 0105 | Marowak | ground
+  #171 | 0105 | Marowak | ground
+  #171 | 0105 | Alolan Marowak | fire/ghost
 #172 | 0115 | Kangaskhan | normal | femaleOnly
 #173 | 0324 | Torkoal | fire
 #174 | 0843 | Silicobra | ground
@@ -226,8 +240,8 @@
 #178 | 0553 | Krookodile | ground/dark
 #179 | 0627 | Rufflet | normal/flying | maleOnly
 #180 | 0628 | Braviary | normal/flying | maleOnly
-#181 | 0629 | Vullaby | dark/flying | femaleOnly
-#182 | 0630 | Mandibuzz | dark/flying | femaleOnly
+#181 | 0629 | Vullaby | dark/flying | femaleOnly | Shield Exclusive
+#182 | 0630 | Mandibuzz | dark/flying | femaleOnly | Shield Exclusive
 #183 | 0111 | Rhyhorn | ground/rock
   #183 | 0111 | Rhyhorn | shows=Rhyhorn ♂ | ground/rock | male
   #183 | 0111 | Rhyhorn | shows=Rhyhorn ♀ | ground/rock | female
@@ -264,8 +278,10 @@
 #204 | 0416 | Vespiquen | bug/flying | femaleOnly
 #205 | 0102 | Exeggcute | grass/psychic
 #206 | 0103 | Exeggutor | grass/psychic
+  #206 | 0103 | Exeggutor | grass/psychic
+  #206 | 0103 | Alolan Exeggutor | grass/dragon
 #207 | 0132 | Ditto | normal | genderless
 #208 | 0137 | Porygon | normal | genderless
 #209 | 0233 | Porygon2 | normal | genderless
 #210 | 0474 | Porygon-Z | normal | genderless
-#211 | 0893 | Zarude | dark/grass | genderless | shiny locked
+#211 | 0893 | Zarude | dark/grass | genderless | Event | shiny locked

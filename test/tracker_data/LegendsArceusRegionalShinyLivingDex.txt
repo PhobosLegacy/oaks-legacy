@@ -151,7 +151,7 @@
 #083 | 0423 | Gastrodon | form=West Sea | water/ground | shiny
   #083 | 0423 | Gastrodon | form=West Sea | shows=West Sea | water/ground | shiny
   #083 | 0423 | Gastrodon | form=East Sea | shows=East Sea | water/ground | shiny
-#084 | 0211 | Qwilfish | water/poison | shiny
+#084 | 0211 | Hisuian Qwilfish | dark/poison | shiny
 #085 | 0904 | Overqwil | dark/poison | shiny
 #086 | 0440 | Happiny | normal | femaleOnly | shiny
 #087 | 0113 | Chansey | normal | femaleOnly | shiny
@@ -165,7 +165,7 @@
   #091 | 0407 | Roserade | shows=Roserade ♀ | grass/poison | female | shiny
 #092 | 0455 | Carnivine | grass | shiny
 #093 | 0548 | Petilil | grass | femaleOnly | shiny
-#094 | 0549 | Lilligant | grass | femaleOnly | shiny
+#094 | 0549 | Hisuian Lilligant | grass/fighting | femaleOnly | shiny
 #095 | 0114 | Tangela | grass | shiny
 #096 | 0465 | Tangrowth | grass | shiny
   #096 | 0465 | Tangrowth | shows=Tangrowth ♂ | grass | male | shiny
@@ -298,7 +298,11 @@
   #167 | 0902 | Basculegion | shows=Basculegion ♂ | water/ghost | male | shiny
   #167 | 0902 | Basculegion | shows=Basculegion ♀ | water/ghost | female | shiny
 #168 | 0037 | Vulpix | fire | shiny
+  #168 | 0037 | Vulpix | fire | shiny
+  #168 | 0037 | Alolan Vulpix | ice | shiny
 #169 | 0038 | Ninetales | fire | shiny
+  #169 | 0038 | Ninetales | fire | shiny
+  #169 | 0038 | Alolan Ninetales | ice/fairy | shiny
 #170 | 0072 | Tentacool | water/poison | shiny
 #171 | 0073 | Tentacruel | water/poison | shiny
 #172 | 0456 | Finneon | water | shiny
@@ -352,6 +356,7 @@
 #202 | 0215 | Hisuian Sneasel | fighting/poison | shiny
   #202 | 0215 | Hisuian Sneasel | shows=Hisuian Sneasel ♂ | fighting/poison | male | shiny
   #202 | 0215 | Hisuian Sneasel | shows=Hisuian Sneasel ♀ | fighting/poison | female | shiny
+  #202 | 0215 | Sneasel | dark/ice | shiny
 #203 | 0903 | Sneasler | poison/fighting | shiny
 #204 | 0461 | Weavile | dark/ice | shiny
   #204 | 0461 | Weavile | shows=Weavile ♂ | dark/ice | male | shiny

@@ -47,7 +47,7 @@ void main() {
         }
       }
     }
-    expect(checked, 345);
+    expect(checked, 352);
   });
 
   test('every offered tracker has Pokémon with pictures', () async {
@@ -80,6 +80,64 @@ void main() {
         tracker.pokemons.singleWhere((item) => item.name == 'Urshifu');
     expect(urshifu.forms.map((form) => form.dexForm?.ref),
         ['urshifu-single-strike-style', 'urshifu-rapid-strike-style']);
+  });
+
+  test('Pokémon GO has a dex with only its Megas', () async {
+    final tracker = await createTracker('', 'Pokemon Go', 'Megas', 'Basic',
+        save: false);
+    final names = tracker.pokemons.map((item) => item.name);
+    expect(names, hasLength(64));
+    expect(names, everyElement(anyOf(startsWith('Mega '), startsWith('Primal '))));
+    expect(names, containsAll(['Mega Clefable', 'Mega Mewtwo X', 'Mega Mewtwo Y']));
+  });
+
+  test('a Megas tracker has every Mega in its dex', () async {
+    for (final (game, count) in [
+      ('Pokemon X', 28),
+      ('Pokemon Y', 28),
+      ('Pokemon Omega Ruby', 50),
+      ('Pokemon Alpha Sapphire', 50),
+      ('Pokemon Sun', 50),
+      ('Pokemon Moon', 50),
+      ('Pokemon Ultra Sun', 50),
+      ('Pokemon Ultra Moon', 50),
+      ("Let's Go Pikachu", 15),
+      ("Let's Go Eevee", 15),
+      ('Pokemon Legends: Z-A', 96),
+      ('Pokemon Go', 64),
+    ]) {
+      final tracker =
+          await createTracker('', game, 'Megas', 'Basic', save: false);
+      final slugs = tracker.pokemons.map((item) => item.slug).toSet();
+      expect(slugs, hasLength(count), reason: game);
+      expect(tracker.pokemons, hasLength(count), reason: game);
+    }
+  });
+
+  test('a dex shows its own regional form first', () async {
+    for (final (game, dex, species, main, others) in [
+      ('Pokemon Sword', 'Isle of Armor', '0079', 'Galarian Slowpoke', ['Slowpoke']),
+      ('Pokemon Sword', 'Regional', '0077', 'Galarian Ponyta', ['Ponyta']),
+      ('Pokemon Shield', 'Regional', '0077', 'Galarian Ponyta', ['Ponyta']),
+      ('Pokemon Shield', 'Regional', '0083', "Galarian Farfetch'd", ["Farfetch'd"]),
+      ('Pokemon Legends: Arceus', 'Regional', '0215', 'Hisuian Sneasel', ['Sneasel']),
+    ]) {
+      final reason = '$game $dex $main';
+      final basic = await createTracker('', game, dex, 'Basic', save: false);
+      final item =
+          basic.pokemons.singleWhere((item) => item.natDexNumber == species);
+      expect(item.name, main, reason: reason);
+      expect(item.forms, isEmpty, reason: reason);
+
+      final living =
+          await createTracker('', game, dex, 'Living Dex', save: false);
+      final group =
+          living.pokemons.singleWhere((item) => item.natDexNumber == species);
+      expect(group.name, main, reason: reason);
+      expect(group.forms.map((form) => form.name).toSet(), {main, ...others},
+          reason: reason);
+      expect(group.forms.first.name, main, reason: reason);
+    }
   });
 
   test('a living dex shows male and female separately', () async {

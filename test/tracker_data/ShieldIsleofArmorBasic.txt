@@ -1,4 +1,5 @@
 #001 | 0079 | Galarian Slowpoke | psychic
+#002 | 0080 | Galarian Slowbro | poison/psychic
 #003 | 0199 | Galarian Slowking | poison/psychic
 #004 | 0427 | Buneary | normal
 #005 | 0428 | Lopunny | normal
@@ -86,7 +87,7 @@
 #087 | 0570 | Zorua | dark
 #088 | 0571 | Zoroark | dark
 #089 | 0765 | Oranguru | normal/psychic
-#090 | 0766 | Passimian | fighting
+#090 | 0766 | Passimian | fighting | Sword Exclusive
 #091 | 0341 | Corphish | water
 #092 | 0342 | Crawdaunt | water/dark
 #093 | 0845 | Cramorant | flying/water
@@ -157,13 +158,13 @@
 #158 | 0745 | Lycanroc | form=Midday Form | rock
 #159 | 0757 | Salandit | poison/fire
 #160 | 0758 | Salazzle | poison/fire | femaleOnly
-#161 | 0559 | Scraggy | dark/fighting
-#162 | 0560 | Scrafty | dark/fighting
+#161 | 0559 | Scraggy | dark/fighting | Sword Exclusive
+#162 | 0560 | Scrafty | dark/fighting | Sword Exclusive
 #163 | 0619 | Mienfoo | fighting
 #164 | 0620 | Mienshao | fighting
-#165 | 0782 | Jangmo-o | dragon
-#166 | 0783 | Hakamo-o | dragon/fighting
-#167 | 0784 | Kommo-o | dragon/fighting
+#165 | 0782 | Jangmo-o | dragon | Sword Exclusive
+#166 | 0783 | Hakamo-o | dragon/fighting | Sword Exclusive
+#167 | 0784 | Kommo-o | dragon/fighting | Sword Exclusive
 #168 | 0027 | Sandshrew | ground
 #169 | 0028 | Sandslash | ground
 #170 | 0104 | Cubone | ground
@@ -175,8 +176,8 @@
 #176 | 0551 | Sandile | ground/dark
 #177 | 0552 | Krokorok | ground/dark
 #178 | 0553 | Krookodile | ground/dark
-#179 | 0627 | Rufflet | normal/flying | maleOnly
-#180 | 0628 | Braviary | normal/flying | maleOnly
+#179 | 0627 | Rufflet | normal/flying | maleOnly | Sword Exclusive
+#180 | 0628 | Braviary | normal/flying | maleOnly | Sword Exclusive
 #181 | 0629 | Vullaby | dark/flying | femaleOnly
 #182 | 0630 | Mandibuzz | dark/flying | femaleOnly
 #183 | 0111 | Rhyhorn | ground/rock
@@ -207,4 +208,4 @@
 #208 | 0137 | Porygon | normal | genderless
 #209 | 0233 | Porygon2 | normal | genderless
 #210 | 0474 | Porygon-Z | normal | genderless
-#211 | 0893 | Zarude | dark/grass | genderless | shiny locked
+#211 | 0893 | Zarude | dark/grass | genderless | Event | shiny locked

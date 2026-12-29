@@ -204,7 +204,12 @@
   #140 | 0317 | Swalot | shows=Swalot ♂ | poison | male
   #140 | 0317 | Swalot | shows=Swalot ♀ | poison | female
 #141 | 0052 | Meowth | normal
+  #141 | 0052 | Meowth | normal
+  #141 | 0052 | Alolan Meowth | dark
+  #141 | 0052 | Galarian Meowth | steel
 #142 | 0053 | Persian | normal
+  #142 | 0053 | Persian | normal
+  #142 | 0053 | Alolan Persian | dark
 #143 | 0425 | Drifloon | ghost/flying | Scarlet Exclusive
 #144 | 0426 | Drifblim | ghost/flying | Scarlet Exclusive
 #145 | 0669 | Flabébé | form=Red Flower | fairy | femaleOnly
@@ -321,7 +326,11 @@
 #211 | 0462 | Magnezone | electric/steel | genderless
 #212 | 0132 | Ditto | normal | genderless
 #213 | 0058 | Growlithe | fire
+  #213 | 0058 | Growlithe | fire
+  #213 | 0058 | Hisuian Growlithe | fire/rock
 #214 | 0059 | Arcanine | fire
+  #214 | 0059 | Arcanine | fire
+  #214 | 0059 | Hisuian Arcanine | fire/rock
 #215 | 0216 | Teddiursa | normal
 #216 | 0217 | Ursaring | normal
   #216 | 0217 | Ursaring | shows=Ursaring ♂ | normal | male
@@ -480,6 +489,8 @@
 #329 | 0090 | Shellder | water
 #330 | 0091 | Cloyster | water/ice
 #331 | 0211 | Qwilfish | water/poison
+  #331 | 0211 | Qwilfish | water/poison
+  #331 | 0211 | Hisuian Qwilfish | dark/poison
 #332 | 0370 | Luvdisc | water
 #333 | 0456 | Finneon | water
   #333 | 0456 | Finneon | shows=Finneon ♂ | water | male

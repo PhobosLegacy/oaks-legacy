@@ -81,7 +81,7 @@
 #081 | 0130 | Gyarados | water/flying | shiny
 #082 | 0422 | Shellos | form=West Sea | water | shiny
 #083 | 0423 | Gastrodon | form=West Sea | water/ground | shiny
-#084 | 0211 | Qwilfish | water/poison | shiny
+#084 | 0211 | Hisuian Qwilfish | dark/poison | shiny
 #085 | 0904 | Overqwil | dark/poison | shiny
 #086 | 0440 | Happiny | normal | femaleOnly | shiny
 #087 | 0113 | Chansey | normal | femaleOnly | shiny
@@ -91,7 +91,7 @@
 #091 | 0407 | Roserade | grass/poison | shiny
 #092 | 0455 | Carnivine | grass | shiny
 #093 | 0548 | Petilil | grass | femaleOnly | shiny
-#094 | 0549 | Lilligant | grass | femaleOnly | shiny
+#094 | 0549 | Hisuian Lilligant | grass/fighting | femaleOnly | shiny
 #095 | 0114 | Tangela | grass | shiny
 #096 | 0465 | Tangrowth | grass | shiny
 #097 | 0339 | Barboach | water/ground | shiny

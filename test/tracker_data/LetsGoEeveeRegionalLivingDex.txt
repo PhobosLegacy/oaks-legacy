@@ -76,7 +76,7 @@
 #056 | 0056 | Mankey | fighting | Pikachu Exclusive
 #057 | 0057 | Primeape | fighting | Pikachu Exclusive
 #058 | 0058 | Growlithe | fire | Pikachu Exclusive
-#059 | 0059 | Arcanine | fire | Pikachu Exclusive
+#059 | 0059 | Arcanine | fire
 #060 | 0060 | Poliwag | water
 #061 | 0061 | Poliwhirl | water
 #062 | 0062 | Poliwrath | water/fighting

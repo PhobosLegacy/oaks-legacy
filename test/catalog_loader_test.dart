@@ -15,7 +15,7 @@ import 'test_utils.dart';
 void main() {
   final file = jsonEncode(catalogJson());
   const where = {
-    'version': 6,
+    'version': 10,
     'url': 'https://files.test/6.json',
     'images_url': imagesUrl
   };
@@ -48,7 +48,7 @@ void main() {
         'content': {'available': true, 'catalog': where}
       });
     }));
-    expect(catalog.version, 6);
+    expect(catalog.version, 10);
     expect(catalog.notAvailable, startsWith(imagesUrl));
     expect(jsonDecode(FileManager.get(kBootstrapKey))['catalog'], where);
   });
@@ -56,7 +56,7 @@ void main() {
   test('opens the last catalog when the backend is down', () async {
     FileManager.save(kBootstrapKey, jsonEncode({'catalog': where}));
     final catalog = await open(web((_) => http.Response('', 503)));
-    expect(catalog.version, 6);
+    expect(catalog.version, 10);
   });
 
   test('news and switches come with it', () async {

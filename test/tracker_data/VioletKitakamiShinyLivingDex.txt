@@ -123,7 +123,11 @@
   #077 | 1013 | Sinistcha | form=Masterpiece Form | shows=Masterpiece Form | grass/ghost | genderless | shiny
   #077 | 1013 | Sinistcha | form=Unremarkable Form | shows=Unremarkable Form | grass/ghost | genderless | shiny
 #078 | 0058 | Growlithe | fire | shiny
+  #078 | 0058 | Growlithe | fire | shiny
+  #078 | 0058 | Hisuian Growlithe | fire/rock | shiny
 #079 | 0059 | Arcanine | fire | shiny
+  #079 | 0059 | Arcanine | fire | shiny
+  #079 | 0059 | Hisuian Arcanine | fire/rock | shiny
 #080 | 0074 | Geodude | rock/ground | shiny
 #081 | 0075 | Graveler | rock/ground | shiny
 #082 | 0076 | Golem | rock/ground | shiny

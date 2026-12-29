@@ -81,7 +81,7 @@
 #081 | 0130 | Gyarados | water/flying
 #082 | 0422 | Shellos | form=West Sea | water
 #083 | 0423 | Gastrodon | form=West Sea | water/ground
-#084 | 0211 | Qwilfish | water/poison
+#084 | 0211 | Hisuian Qwilfish | dark/poison
 #085 | 0904 | Overqwil | dark/poison
 #086 | 0440 | Happiny | normal | femaleOnly
 #087 | 0113 | Chansey | normal | femaleOnly
@@ -91,7 +91,7 @@
 #091 | 0407 | Roserade | grass/poison
 #092 | 0455 | Carnivine | grass
 #093 | 0548 | Petilil | grass | femaleOnly
-#094 | 0549 | Lilligant | grass | femaleOnly
+#094 | 0549 | Hisuian Lilligant | grass/fighting | femaleOnly
 #095 | 0114 | Tangela | grass
 #096 | 0465 | Tangrowth | grass
 #097 | 0339 | Barboach | water/ground

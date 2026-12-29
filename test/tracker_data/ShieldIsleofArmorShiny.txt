@@ -1,4 +1,5 @@
 #001 | 0079 | Galarian Slowpoke | psychic | shiny
+#002 | 0080 | Galarian Slowbro | poison/psychic | shiny
 #003 | 0199 | Galarian Slowking | poison/psychic | shiny
 #004 | 0427 | Buneary | normal | shiny
 #005 | 0428 | Lopunny | normal | shiny
@@ -86,7 +87,7 @@
 #087 | 0570 | Zorua | dark | shiny
 #088 | 0571 | Zoroark | dark | shiny
 #089 | 0765 | Oranguru | normal/psychic | shiny
-#090 | 0766 | Passimian | fighting | shiny
+#090 | 0766 | Passimian | fighting | Sword Exclusive | shiny
 #091 | 0341 | Corphish | water | shiny
 #092 | 0342 | Crawdaunt | water/dark | shiny
 #093 | 0845 | Cramorant | flying/water | shiny
@@ -155,13 +156,13 @@
 #158 | 0745 | Lycanroc | form=Midday Form | rock | shiny
 #159 | 0757 | Salandit | poison/fire | shiny
 #160 | 0758 | Salazzle | poison/fire | femaleOnly | shiny
-#161 | 0559 | Scraggy | dark/fighting | shiny
-#162 | 0560 | Scrafty | dark/fighting | shiny
+#161 | 0559 | Scraggy | dark/fighting | Sword Exclusive | shiny
+#162 | 0560 | Scrafty | dark/fighting | Sword Exclusive | shiny
 #163 | 0619 | Mienfoo | fighting | shiny
 #164 | 0620 | Mienshao | fighting | shiny
-#165 | 0782 | Jangmo-o | dragon | shiny
-#166 | 0783 | Hakamo-o | dragon/fighting | shiny
-#167 | 0784 | Kommo-o | dragon/fighting | shiny
+#165 | 0782 | Jangmo-o | dragon | Sword Exclusive | shiny
+#166 | 0783 | Hakamo-o | dragon/fighting | Sword Exclusive | shiny
+#167 | 0784 | Kommo-o | dragon/fighting | Sword Exclusive | shiny
 #168 | 0027 | Sandshrew | ground | shiny
 #169 | 0028 | Sandslash | ground | shiny
 #170 | 0104 | Cubone | ground | shiny
@@ -173,8 +174,8 @@
 #176 | 0551 | Sandile | ground/dark | shiny
 #177 | 0552 | Krokorok | ground/dark | shiny
 #178 | 0553 | Krookodile | ground/dark | shiny
-#179 | 0627 | Rufflet | normal/flying | maleOnly | shiny
-#180 | 0628 | Braviary | normal/flying | maleOnly | shiny
+#179 | 0627 | Rufflet | normal/flying | maleOnly | Sword Exclusive | shiny
+#180 | 0628 | Braviary | normal/flying | maleOnly | Sword Exclusive | shiny
 #181 | 0629 | Vullaby | dark/flying | femaleOnly | shiny
 #182 | 0630 | Mandibuzz | dark/flying | femaleOnly | shiny
 #183 | 0111 | Rhyhorn | ground/rock | shiny

@@ -1,5 +1,12 @@
 #001 | 0079 | Galarian Slowpoke | psychic
+  #001 | 0079 | Galarian Slowpoke | psychic
+  #001 | 0079 | Slowpoke | water/psychic
+#002 | 0080 | Galarian Slowbro | poison/psychic
+  #002 | 0080 | Galarian Slowbro | poison/psychic
+  #002 | 0080 | Slowbro | water/psychic
 #003 | 0199 | Galarian Slowking | poison/psychic
+  #003 | 0199 | Galarian Slowking | poison/psychic
+  #003 | 0199 | Slowking | water/psychic
 #004 | 0427 | Buneary | normal
 #005 | 0428 | Lopunny | normal
 #006 | 0440 | Happiny | normal | femaleOnly
@@ -115,10 +122,11 @@
 #086 | 0026 | Raichu | electric
   #086 | 0026 | Raichu | shows=Raichu ♂ | electric | male
   #086 | 0026 | Raichu | shows=Raichu ♀ | electric | female
+  #086 | 0026 | Alolan Raichu | electric/psychic
 #087 | 0570 | Zorua | dark
 #088 | 0571 | Zoroark | dark
 #089 | 0765 | Oranguru | normal/psychic
-#090 | 0766 | Passimian | fighting
+#090 | 0766 | Passimian | fighting | Sword Exclusive
 #091 | 0341 | Corphish | water
 #092 | 0342 | Crawdaunt | water/dark
 #093 | 0845 | Cramorant | flying/water
@@ -206,17 +214,23 @@
   #158 | 0745 | Lycanroc | form=Dusk Form | shows=Dusk Form | rock
 #159 | 0757 | Salandit | poison/fire
 #160 | 0758 | Salazzle | poison/fire | femaleOnly
-#161 | 0559 | Scraggy | dark/fighting
-#162 | 0560 | Scrafty | dark/fighting
+#161 | 0559 | Scraggy | dark/fighting | Sword Exclusive
+#162 | 0560 | Scrafty | dark/fighting | Sword Exclusive
 #163 | 0619 | Mienfoo | fighting
 #164 | 0620 | Mienshao | fighting
-#165 | 0782 | Jangmo-o | dragon
-#166 | 0783 | Hakamo-o | dragon/fighting
-#167 | 0784 | Kommo-o | dragon/fighting
+#165 | 0782 | Jangmo-o | dragon | Sword Exclusive
+#166 | 0783 | Hakamo-o | dragon/fighting | Sword Exclusive
+#167 | 0784 | Kommo-o | dragon/fighting | Sword Exclusive
 #168 | 0027 | Sandshrew | ground
+  #168 | 0027 | Sandshrew | ground
+  #168 | 0027 | Alolan Sandshrew | ice/steel
 #169 | 0028 | Sandslash | ground
+  #169 | 0028 | Sandslash | ground
+  #169 | 0028 | Alolan Sandslash | ice/steel
 #170 | 0104 | Cubone | ground
 #171 | 0105 | Marowak | ground
+  #171 | 0105 | Marowak | ground
+  #171 | 0105 | Alolan Marowak | fire/ghost
 #172 | 0115 | Kangaskhan | normal | femaleOnly
 #173 | 0324 | Torkoal | fire
 #174 | 0843 | Silicobra | ground
@@ -224,8 +238,8 @@
 #176 | 0551 | Sandile | ground/dark
 #177 | 0552 | Krokorok | ground/dark
 #178 | 0553 | Krookodile | ground/dark
-#179 | 0627 | Rufflet | normal/flying | maleOnly
-#180 | 0628 | Braviary | normal/flying | maleOnly
+#179 | 0627 | Rufflet | normal/flying | maleOnly | Sword Exclusive
+#180 | 0628 | Braviary | normal/flying | maleOnly | Sword Exclusive
 #181 | 0629 | Vullaby | dark/flying | femaleOnly
 #182 | 0630 | Mandibuzz | dark/flying | femaleOnly
 #183 | 0111 | Rhyhorn | ground/rock
@@ -264,8 +278,10 @@
 #204 | 0416 | Vespiquen | bug/flying | femaleOnly
 #205 | 0102 | Exeggcute | grass/psychic
 #206 | 0103 | Exeggutor | grass/psychic
+  #206 | 0103 | Exeggutor | grass/psychic
+  #206 | 0103 | Alolan Exeggutor | grass/dragon
 #207 | 0132 | Ditto | normal | genderless
 #208 | 0137 | Porygon | normal | genderless
 #209 | 0233 | Porygon2 | normal | genderless
 #210 | 0474 | Porygon-Z | normal | genderless
-#211 | 0893 | Zarude | dark/grass | genderless | shiny locked
+#211 | 0893 | Zarude | dark/grass | genderless | Event | shiny locked

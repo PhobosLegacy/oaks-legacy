@@ -51,9 +51,9 @@
 #051 | 0574 | Gothita | psychic
 #052 | 0575 | Gothorita | psychic
 #053 | 0576 | Gothitelle | psychic
-#054 | 0577 | Solosis | psychic
-#055 | 0578 | Duosion | psychic
-#056 | 0579 | Reuniclus | psychic
+#054 | 0577 | Solosis | psychic | Shield Exclusive
+#055 | 0578 | Duosion | psychic | Shield Exclusive
+#056 | 0579 | Reuniclus | psychic | Shield Exclusive
 #057 | 0532 | Timburr | fighting
 #058 | 0533 | Gurdurr | fighting
 #059 | 0534 | Conkeldurr | fighting
@@ -87,7 +87,7 @@
 #087 | 0436 | Bronzor | steel/psychic | genderless
 #088 | 0437 | Bronzong | steel/psychic | genderless
 #089 | 0874 | Stonjourner | rock
-#090 | 0875 | Eiscue | form=Ice Face | ice
+#090 | 0875 | Eiscue | form=Ice Face | ice | Shield Exclusive
 #091 | 0751 | Dewpider | water/bug
 #092 | 0752 | Araquanid | water/bug
 #093 | 0595 | Joltik | bug/electric
@@ -136,9 +136,9 @@
 #136 | 0633 | Deino | dark/dragon
 #137 | 0634 | Zweilous | dark/dragon
 #138 | 0635 | Hydreigon | dark/dragon
-#139 | 0246 | Larvitar | rock/ground
-#140 | 0247 | Pupitar | rock/ground
-#141 | 0248 | Tyranitar | rock/dark
+#139 | 0246 | Larvitar | rock/ground | Shield Exclusive
+#140 | 0247 | Pupitar | rock/ground | Shield Exclusive
+#141 | 0248 | Tyranitar | rock/dark | Shield Exclusive
 #142 | 0712 | Bergmite | ice
 #143 | 0713 | Avalugg | ice
 #144 | 0041 | Zubat | poison/flying
@@ -171,7 +171,7 @@
 #171 | 0876 | Indeedee | form=Indeedee ♂ | psychic/normal
 #172 | 0446 | Munchlax | normal
 #173 | 0143 | Snorlax | normal
-#174 | 0302 | Sableye | dark/ghost
+#174 | 0302 | Sableye | dark/ghost | Shield Exclusive
 #175 | 0303 | Mawile | steel/fairy
 #176 | 0837 | Rolycoly | rock
 #177 | 0838 | Carkol | rock/fire

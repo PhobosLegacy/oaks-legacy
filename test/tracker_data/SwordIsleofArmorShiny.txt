@@ -1,4 +1,5 @@
 #001 | 0079 | Galarian Slowpoke | psychic | shiny
+#002 | 0080 | Galarian Slowbro | poison/psychic | shiny
 #003 | 0199 | Galarian Slowking | poison/psychic | shiny
 #004 | 0427 | Buneary | normal | shiny
 #005 | 0428 | Lopunny | normal | shiny
@@ -56,9 +57,9 @@
 #057 | 0834 | Drednaw | water/rock | shiny
 #058 | 0194 | Wooper | water/ground | shiny
 #059 | 0195 | Quagsire | water/ground | shiny
-#060 | 0704 | Goomy | dragon | shiny
-#061 | 0705 | Sliggoo | dragon | shiny
-#062 | 0706 | Goodra | dragon | shiny
+#060 | 0704 | Goomy | dragon | Shield Exclusive | shiny
+#061 | 0705 | Sliggoo | dragon | Shield Exclusive | shiny
+#062 | 0706 | Goodra | dragon | Shield Exclusive | shiny
 #063 | 0621 | Druddigon | dragon | shiny
 #064 | 0616 | Shelmet | bug | shiny
 #065 | 0617 | Accelgor | bug | shiny
@@ -78,14 +79,14 @@
 #079 | 0764 | Comfey | fairy | shiny
 #080 | 0114 | Tangela | grass | shiny
 #081 | 0465 | Tangrowth | grass | shiny
-#082 | 0453 | Croagunk | poison/fighting | shiny
-#083 | 0454 | Toxicroak | poison/fighting | shiny
+#082 | 0453 | Croagunk | poison/fighting | Shield Exclusive | shiny
+#083 | 0454 | Toxicroak | poison/fighting | Shield Exclusive | shiny
 #084 | 0172 | Pichu | electric | shiny
 #085 | 0025 | Pikachu | electric | shiny
 #086 | 0026 | Raichu | electric | shiny
 #087 | 0570 | Zorua | dark | shiny
 #088 | 0571 | Zoroark | dark | shiny
-#089 | 0765 | Oranguru | normal/psychic | shiny
+#089 | 0765 | Oranguru | normal/psychic | Shield Exclusive | shiny
 #090 | 0766 | Passimian | fighting | shiny
 #091 | 0341 | Corphish | water | shiny
 #092 | 0342 | Crawdaunt | water/dark | shiny
@@ -175,8 +176,8 @@
 #178 | 0553 | Krookodile | ground/dark | shiny
 #179 | 0627 | Rufflet | normal/flying | maleOnly | shiny
 #180 | 0628 | Braviary | normal/flying | maleOnly | shiny
-#181 | 0629 | Vullaby | dark/flying | femaleOnly | shiny
-#182 | 0630 | Mandibuzz | dark/flying | femaleOnly | shiny
+#181 | 0629 | Vullaby | dark/flying | femaleOnly | Shield Exclusive | shiny
+#182 | 0630 | Mandibuzz | dark/flying | femaleOnly | Shield Exclusive | shiny
 #183 | 0111 | Rhyhorn | ground/rock | shiny
 #184 | 0112 | Rhydon | ground/rock | shiny
 #185 | 0464 | Rhyperior | ground/rock | shiny

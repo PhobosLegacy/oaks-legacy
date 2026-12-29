@@ -94,11 +94,7 @@
   #069 | 0038 | Ninetales | fire
   #069 | 0038 | Alolan Ninetales | ice/fairy
 #070 | 0058 | Growlithe | fire
-  #070 | 0058 | Growlithe | fire
-  #070 | 0058 | Hisuian Growlithe | fire/rock
 #071 | 0059 | Arcanine | fire
-  #071 | 0059 | Arcanine | fire
-  #071 | 0059 | Hisuian Arcanine | fire/rock
 #072 | 0582 | Vanillite | ice
 #073 | 0583 | Vanillish | ice
 #074 | 0584 | Vanilluxe | ice
@@ -140,7 +136,6 @@
 #100 | 0194 | Wooper | water/ground
   #100 | 0194 | Wooper | shows=Wooper ♂ | water/ground | male
   #100 | 0194 | Wooper | shows=Wooper ♀ | water/ground | female
-  #100 | 0194 | Paldean Wooper | poison/ground
 #101 | 0195 | Quagsire | water/ground
   #101 | 0195 | Quagsire | shows=Quagsire ♂ | water/ground | male
   #101 | 0195 | Quagsire | shows=Quagsire ♀ | water/ground | female
@@ -251,6 +246,9 @@
 #180 | 0846 | Arrokuda | water
 #181 | 0847 | Barraskewda | water
 #182 | 0052 | Meowth | normal
+  #182 | 0052 | Meowth | normal
+  #182 | 0052 | Alolan Meowth | dark
+  #182 | 0052 | Galarian Meowth | steel
 #183 | 0863 | Perrserker | steel
 #184 | 0053 | Persian | normal
   #184 | 0053 | Persian | normal
@@ -258,12 +256,75 @@
 #185 | 0868 | Milcery | fairy | femaleOnly
 #186 | 0869 | Alcremie | fairy | femaleOnly
   #186 | 0869 | Alcremie | form=Strawberry Sweet: Vanilla Cream | shows=Strawberry Sweet: Vanilla Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Strawberry Sweet: Vanilla Cream | shows=Strawberry Sweet: Vanilla Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Strawberry Sweet: Ruby Cream | shows=Strawberry Sweet: Ruby Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Strawberry Sweet: Matcha Cream | shows=Strawberry Sweet: Matcha Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Strawberry Sweet: Mint Cream | shows=Strawberry Sweet: Mint Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Strawberry Sweet: Lemon Cream | shows=Strawberry Sweet: Lemon Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Strawberry Sweet: Salted Cream | shows=Strawberry Sweet: Salted Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Strawberry Sweet: Ruby Swirl | shows=Strawberry Sweet: Ruby Swirl | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Strawberry Sweet: Caramel Swirl | shows=Strawberry Sweet: Caramel Swirl | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Strawberry Sweet: Rainbow Swirl | shows=Strawberry Sweet: Rainbow Swirl | fairy | femaleOnly
   #186 | 0869 | Alcremie | form=Berry Sweet: Vanilla Cream | shows=Berry Sweet: Vanilla Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Berry Sweet: Vanilla Cream | shows=Berry Sweet: Vanilla Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Berry Sweet: Ruby Cream | shows=Berry Sweet: Ruby Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Berry Sweet: Matcha Cream | shows=Berry Sweet: Matcha Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Berry Sweet: Mint Cream | shows=Berry Sweet: Mint Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Berry Sweet: Lemon Cream | shows=Berry Sweet: Lemon Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Berry Sweet: Salted Cream | shows=Berry Sweet: Salted Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Berry Sweet: Ruby Swirl | shows=Berry Sweet: Ruby Swirl | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Berry Sweet: Caramel Swirl | shows=Berry Sweet: Caramel Swirl | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Berry Sweet: Rainbow Swirl | shows=Berry Sweet: Rainbow Swirl | fairy | femaleOnly
   #186 | 0869 | Alcremie | form=Love Sweet: Vanilla Cream | shows=Love Sweet: Vanilla Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Love Sweet: Vanilla Cream | shows=Love Sweet: Vanilla Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Love Sweet: Ruby Cream | shows=Love Sweet: Ruby Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Love Sweet: Matcha Cream | shows=Love Sweet: Matcha Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Love Sweet: Mint Cream | shows=Love Sweet: Mint Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Love Sweet: Lemon Cream | shows=Love Sweet: Lemon Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Love Sweet: Salted Cream | shows=Love Sweet: Salted Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Love Sweet: Ruby Swirl | shows=Love Sweet: Ruby Swirl | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Love Sweet: Caramel Swirl | shows=Love Sweet: Caramel Swirl | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Love Sweet: Rainbow Swirl | shows=Love Sweet: Rainbow Swirl | fairy | femaleOnly
   #186 | 0869 | Alcremie | form=Star Sweet: Vanilla Cream | shows=Star Sweet: Vanilla Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Star Sweet: Vanilla Cream | shows=Star Sweet: Vanilla Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Star Sweet: Ruby Cream | shows=Star Sweet: Ruby Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Star Sweet: Matcha Cream | shows=Star Sweet: Matcha Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Star Sweet: Mint Cream | shows=Star Sweet: Mint Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Star Sweet: Lemon Cream | shows=Star Sweet: Lemon Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Star Sweet: Salted Cream | shows=Star Sweet: Salted Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Star Sweet: Ruby Swirl | shows=Star Sweet: Ruby Swirl | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Star Sweet: Caramel Swirl | shows=Star Sweet: Caramel Swirl | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Star Sweet: Rainbow Swirl | shows=Star Sweet: Rainbow Swirl | fairy | femaleOnly
   #186 | 0869 | Alcremie | form=Clover Sweet: Vanilla Cream | shows=Clover Sweet: Vanilla Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Clover Sweet: Vanilla Cream | shows=Clover Sweet: Vanilla Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Clover Sweet: Ruby Cream | shows=Clover Sweet: Ruby Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Clover Sweet: Matcha Cream | shows=Clover Sweet: Matcha Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Clover Sweet: Mint Cream | shows=Clover Sweet: Mint Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Clover Sweet: Lemon Cream | shows=Clover Sweet: Lemon Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Clover Sweet: Salted Cream | shows=Clover Sweet: Salted Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Clover Sweet: Ruby Swirl | shows=Clover Sweet: Ruby Swirl | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Clover Sweet: Caramel Swirl | shows=Clover Sweet: Caramel Swirl | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Clover Sweet: Rainbow Swirl | shows=Clover Sweet: Rainbow Swirl | fairy | femaleOnly
   #186 | 0869 | Alcremie | form=Flower Sweet: Vanilla Cream | shows=Flower Sweet: Vanilla Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Flower Sweet: Vanilla Cream | shows=Flower Sweet: Vanilla Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Flower Sweet: Ruby Cream | shows=Flower Sweet: Ruby Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Flower Sweet: Matcha Cream | shows=Flower Sweet: Matcha Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Flower Sweet: Mint Cream | shows=Flower Sweet: Mint Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Flower Sweet: Lemon Cream | shows=Flower Sweet: Lemon Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Flower Sweet: Salted Cream | shows=Flower Sweet: Salted Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Flower Sweet: Ruby Swirl | shows=Flower Sweet: Ruby Swirl | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Flower Sweet: Caramel Swirl | shows=Flower Sweet: Caramel Swirl | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Flower Sweet: Rainbow Swirl | shows=Flower Sweet: Rainbow Swirl | fairy | femaleOnly
   #186 | 0869 | Alcremie | form=Ribbon Sweet: Vanilla Cream | shows=Ribbon Sweet: Vanilla Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Ribbon Sweet: Vanilla Cream | shows=Ribbon Sweet: Vanilla Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Ribbon Sweet: Ruby Cream | shows=Ribbon Sweet: Ruby Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Ribbon Sweet: Matcha Cream | shows=Ribbon Sweet: Matcha Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Ribbon Sweet: Mint Cream | shows=Ribbon Sweet: Mint Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Ribbon Sweet: Lemon Cream | shows=Ribbon Sweet: Lemon Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Ribbon Sweet: Salted Cream | shows=Ribbon Sweet: Salted Cream | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Ribbon Sweet: Ruby Swirl | shows=Ribbon Sweet: Ruby Swirl | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Ribbon Sweet: Caramel Swirl | shows=Ribbon Sweet: Caramel Swirl | fairy | femaleOnly
+    #186 | 0869 | Alcremie | form=Ribbon Sweet: Rainbow Swirl | shows=Ribbon Sweet: Rainbow Swirl | fairy | femaleOnly
 #187 | 0742 | Cutiefly | bug/fairy
 #188 | 0743 | Ribombee | bug/fairy
 #189 | 0597 | Ferroseed | grass/steel
@@ -285,6 +346,7 @@
 #195 | 0026 | Raichu | electric
   #195 | 0026 | Raichu | shows=Raichu ♂ | electric | male
   #195 | 0026 | Raichu | shows=Raichu ♀ | electric | female
+  #195 | 0026 | Alolan Raichu | electric/psychic
 #196 | 0133 | Eevee | normal
   #196 | 0133 | Eevee | shows=Eevee ♂ | normal | male
   #196 | 0133 | Eevee | shows=Eevee ♀ | normal | female
@@ -314,6 +376,8 @@
   #217 | 0202 | Wobbuffet | shows=Wobbuffet ♂ | psychic | male
   #217 | 0202 | Wobbuffet | shows=Wobbuffet ♀ | psychic | female
 #218 | 0083 | Galarian Farfetch'd | fighting | Sword Exclusive
+  #218 | 0083 | Galarian Farfetch'd | fighting | Sword Exclusive
+  #218 | 0083 | Farfetch'd | normal/flying | Sword Exclusive
 #219 | 0865 | Sirfetch'd | fighting | Sword Exclusive
 #220 | 0170 | Chinchou | water/electric
 #221 | 0171 | Lanturn | water/electric
@@ -326,6 +390,8 @@
 #224 | 0559 | Scraggy | dark/fighting | Sword Exclusive
 #225 | 0560 | Scrafty | dark/fighting | Sword Exclusive
 #226 | 0618 | Galarian Stunfisk | ground/steel
+  #226 | 0618 | Galarian Stunfisk | ground/steel
+  #226 | 0618 | Stunfisk | ground/electric
 #227 | 0213 | Shuckle | bug/rock
 #228 | 0339 | Barboach | water/ground
 #229 | 0340 | Whiscash | water/ground
@@ -340,6 +406,8 @@
 #234 | 0688 | Binacle | rock/water
 #235 | 0689 | Barbaracle | rock/water
 #236 | 0222 | Galarian Corsola | ghost
+  #236 | 0222 | Galarian Corsola | ghost
+  #236 | 0222 | Corsola | water/rock
 #237 | 0864 | Cursola | ghost
 #238 | 0859 | Impidimp | dark/fairy | maleOnly
 #239 | 0860 | Morgrem | dark/fairy | maleOnly
@@ -355,6 +423,8 @@
 #249 | 0539 | Sawk | fighting | maleOnly | Sword Exclusive
 #250 | 0109 | Koffing | poison
 #251 | 0110 | Galarian Weezing | poison/fairy
+  #251 | 0110 | Galarian Weezing | poison/fairy
+  #251 | 0110 | Weezing | poison
 #252 | 0438 | Bonsly | rock
 #253 | 0185 | Sudowoodo | rock
   #253 | 0185 | Sudowoodo | shows=Sudowoodo ♂ | rock | male
@@ -420,8 +490,6 @@
 #302 | 0878 | Cufant | steel
 #303 | 0879 | Copperajah | steel
 #304 | 0211 | Qwilfish | water/poison
-  #304 | 0211 | Qwilfish | water/poison
-  #304 | 0211 | Hisuian Qwilfish | dark/poison
 #305 | 0592 | Frillish | water/ghost
   #305 | 0592 | Frillish | shows=Frillish ♂ | water/ghost | male
   #305 | 0592 | Frillish | shows=Frillish ♀ | water/ghost | female
@@ -455,13 +523,19 @@
 #325 | 0611 | Fraxure | dragon
 #326 | 0612 | Haxorus | dragon
 #327 | 0562 | Galarian Yamask | ground/ghost
+  #327 | 0562 | Galarian Yamask | ground/ghost
+  #327 | 0562 | Yamask | ghost
 #328 | 0867 | Runerigus | ground/ghost
 #329 | 0563 | Cofagrigus | ghost
 #330 | 0679 | Honedge | steel/ghost
 #331 | 0680 | Doublade | steel/ghost
 #332 | 0681 | Aegislash | form=Shield Forme | steel/ghost
 #333 | 0077 | Galarian Ponyta | psychic
+  #333 | 0077 | Galarian Ponyta | psychic
+  #333 | 0077 | Ponyta | fire
 #334 | 0078 | Galarian Rapidash | psychic/fairy
+  #334 | 0078 | Galarian Rapidash | psychic/fairy
+  #334 | 0078 | Rapidash | fire
 #335 | 0854 | Sinistea | form=Authentic | ghost | genderless
   #335 | 0854 | Sinistea | form=Authentic | shows=Authentic | ghost | genderless
   #335 | 0854 | Sinistea | form=Phony | shows=Phony | ghost | genderless
@@ -499,9 +573,15 @@
 #363 | 0338 | Solrock | rock/psychic | genderless | Sword Exclusive
 #364 | 0439 | Mime Jr. | psychic/fairy
 #365 | 0122 | Galarian Mr. Mime | ice/psychic
+  #365 | 0122 | Galarian Mr. Mime | ice/psychic
+  #365 | 0122 | Mr. Mime | psychic/fairy
 #366 | 0866 | Mr. Rime | ice/psychic
 #367 | 0554 | Galarian Darumaka | ice | Sword Exclusive
+  #367 | 0554 | Galarian Darumaka | ice | Sword Exclusive
+  #367 | 0554 | Darumaka | fire | Sword Exclusive
 #368 | 0555 | Galarian Darmanitan | form=Standard Mode | ice | Sword Exclusive
+  #368 | 0555 | Galarian Darmanitan | form=Standard Mode | shows=Standard Mode | ice | Sword Exclusive
+  #368 | 0555 | Darmanitan | form=Standard Mode | shows=Standard Mode | fire | Sword Exclusive
 #369 | 0874 | Stonjourner | rock | Sword Exclusive
 #370 | 0875 | Eiscue | form=Ice Face | ice
 #371 | 0884 | Duraludon | steel/dragon

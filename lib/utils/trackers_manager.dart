@@ -246,6 +246,7 @@ Tracker buildTracker(
         dexName: dexName,
         isShinyTracker: isShinyTracker);
     if (item != null) {
+      item = _withMainForm(item);
       if (isLivingDexTracker) {
         if (item.hasGenderDiff()) {
           Item female = Item.copy(item);
@@ -299,7 +300,13 @@ Tracker applyTrackerChanges(Tracker tracker, bool isLivingDexTracker) {
   if (layout == TrackerLayout.flat) {
     List<Item> flatList = [];
     for (var pokemon in tracker.pokemons) {
-      flatList.addAll(flatIt(pokemon));
+      final forms = flatIt(pokemon);
+      // The first listed form stands in for a species that isn't in the dex
+      // itself, such as Mega Charizard X, so it needs its own place too.
+      if (forms.every((form) => form.slug != pokemon.slug)) {
+        flatList.add(pokemon);
+      }
+      flatList.addAll(forms);
     }
     tracker.pokemons = flatList;
   }
@@ -388,6 +395,26 @@ Item? checkPokemon(Pokemon pokemon,
   }
 
   return item;
+}
+
+/// Moves the dex's main form to the front, such as Galarian Slowpoke in Sword.
+Item _withMainForm(Item item) {
+  if (item.game.isMain) return item;
+  final all = <String, Item>{};
+  void collect(Item item) {
+    all.putIfAbsent(item.slug, () => Item.copy(item)..forms.clear());
+    item.forms.forEach(collect);
+  }
+
+  collect(item);
+  final main = all.values.firstWhereOrNull((form) => form.game.isMain);
+  if (main == null) return item;
+  return Item.copy(main)
+    ..forms.addAll([
+      // With separate male and female entries, those take its place.
+      if (!main.hasGenderDiff()) main,
+      ...all.values.where((form) => form != main),
+    ]);
 }
 
 List<Item> flat(Item item) {

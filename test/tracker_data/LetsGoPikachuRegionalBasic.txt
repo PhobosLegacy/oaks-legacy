@@ -50,7 +50,7 @@
 #050 | 0050 | Diglett | ground
 #051 | 0051 | Dugtrio | ground
 #052 | 0052 | Meowth | normal | Eevee Exclusive
-#053 | 0053 | Persian | normal | Eevee Exclusive
+#053 | 0053 | Persian | normal
 #054 | 0054 | Psyduck | water
 #055 | 0055 | Golduck | water
 #056 | 0056 | Mankey | fighting | Pikachu Exclusive

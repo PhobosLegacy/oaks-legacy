@@ -13,6 +13,8 @@
   #009 | 0473 | Mamoswine | shows=Mamoswine ♀ | ice/ground | female
 #010 | 0439 | Mime Jr. | psychic/fairy
 #011 | 0122 | Galarian Mr. Mime | ice/psychic
+  #011 | 0122 | Galarian Mr. Mime | ice/psychic
+  #011 | 0122 | Mr. Mime | psychic/fairy
 #012 | 0866 | Mr. Rime | ice/psychic
 #013 | 0238 | Smoochum | ice/psychic | femaleOnly
 #014 | 0124 | Jynx | ice/psychic | femaleOnly
@@ -60,9 +62,9 @@
 #048 | 0607 | Litwick | ghost/fire
 #049 | 0608 | Lampent | ghost/fire
 #050 | 0609 | Chandelure | ghost/fire
-#051 | 0574 | Gothita | psychic
-#052 | 0575 | Gothorita | psychic
-#053 | 0576 | Gothitelle | psychic
+#051 | 0574 | Gothita | psychic | Sword Exclusive
+#052 | 0575 | Gothorita | psychic | Sword Exclusive
+#053 | 0576 | Gothitelle | psychic | Sword Exclusive
 #054 | 0577 | Solosis | psychic
 #055 | 0578 | Duosion | psychic
 #056 | 0579 | Reuniclus | psychic
@@ -80,7 +82,6 @@
 #064 | 0550 | Basculin | form=Red-Striped Form | water
   #064 | 0550 | Basculin | form=Red-Striped Form | shows=Red-Striped Form | water
   #064 | 0550 | Basculin | form=Blue-Striped Form | shows=Blue-Striped Form | water
-  #064 | 0550 | Basculin | form=White-Striped Form | shows=White-Striped Form | water
 #065 | 0029 | Nidoran ♀ | poison | femaleOnly
 #066 | 0030 | Nidorina | poison | femaleOnly
 #067 | 0031 | Nidoqueen | poison/ground | femaleOnly
@@ -107,7 +108,7 @@
 #086 | 0699 | Aurorus | rock/ice
 #087 | 0436 | Bronzor | steel/psychic | genderless
 #088 | 0437 | Bronzong | steel/psychic | genderless
-#089 | 0874 | Stonjourner | rock
+#089 | 0874 | Stonjourner | rock | Sword Exclusive
 #090 | 0875 | Eiscue | form=Ice Face | ice
 #091 | 0751 | Dewpider | water/bug
 #092 | 0752 | Araquanid | water/bug
@@ -122,9 +123,17 @@
 #101 | 0632 | Durant | bug/steel
 #102 | 0631 | Heatmor | fire
 #103 | 0554 | Galarian Darumaka | ice | Sword Exclusive
+  #103 | 0554 | Galarian Darumaka | ice | Sword Exclusive
+  #103 | 0554 | Darumaka | fire | Sword Exclusive
 #104 | 0555 | Galarian Darmanitan | form=Standard Mode | ice | Sword Exclusive
+  #104 | 0555 | Galarian Darmanitan | form=Standard Mode | shows=Standard Mode | ice | Sword Exclusive
+  #104 | 0555 | Darmanitan | form=Standard Mode | shows=Standard Mode | fire | Sword Exclusive
 #105 | 0077 | Galarian Ponyta | psychic
+  #105 | 0077 | Galarian Ponyta | psychic
+  #105 | 0077 | Ponyta | fire
 #106 | 0078 | Galarian Rapidash | psychic/fairy
+  #106 | 0078 | Galarian Rapidash | psychic/fairy
+  #106 | 0078 | Rapidash | fire
 #107 | 0359 | Absol | dark
 #108 | 0878 | Cufant | steel
 #109 | 0879 | Copperajah | steel
@@ -164,9 +173,9 @@
   #133 | 0855 | Polteageist | form=Phony | shows=Phony | ghost | genderless
 #134 | 0447 | Riolu | fighting
 #135 | 0448 | Lucario | fighting/steel
-#136 | 0633 | Deino | dark/dragon
-#137 | 0634 | Zweilous | dark/dragon
-#138 | 0635 | Hydreigon | dark/dragon
+#136 | 0633 | Deino | dark/dragon | Sword Exclusive
+#137 | 0634 | Zweilous | dark/dragon | Sword Exclusive
+#138 | 0635 | Hydreigon | dark/dragon | Sword Exclusive
 #139 | 0246 | Larvitar | rock/ground
 #140 | 0247 | Pupitar | rock/ground
 #141 | 0248 | Tyranitar | rock/dark
@@ -209,7 +218,7 @@
 #172 | 0446 | Munchlax | normal
 #173 | 0143 | Snorlax | normal
 #174 | 0302 | Sableye | dark/ghost
-#175 | 0303 | Mawile | steel/fairy
+#175 | 0303 | Mawile | steel/fairy | Sword Exclusive
 #176 | 0837 | Rolycoly | rock
 #177 | 0838 | Carkol | rock/fire
 #178 | 0839 | Coalossal | rock/fire

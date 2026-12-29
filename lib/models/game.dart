@@ -8,6 +8,7 @@ class Game extends Dex {
       required this.number,
       required this.notes,
       required this.shinyLocked,
+      this.isMain = false,
       this.since = 1})
       : super();
 
@@ -16,12 +17,17 @@ class Game extends Dex {
       : number = '',
         notes = '',
         shinyLocked = '',
+        isMain = false,
         since = 1,
         super(name: 'Unknown', dex: '');
 
   final String number;
   final String notes;
   final String shinyLocked;
+
+  /// A tracker shows this form first, when the dex has more than one of the
+  /// species. Without one, it is the first form listed.
+  final bool isMain;
 
   /// The catalog version that added this entry to the dex.
   final int since;

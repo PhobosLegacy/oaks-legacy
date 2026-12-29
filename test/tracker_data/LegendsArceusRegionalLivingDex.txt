@@ -151,7 +151,7 @@
 #083 | 0423 | Gastrodon | form=West Sea | water/ground
   #083 | 0423 | Gastrodon | form=West Sea | shows=West Sea | water/ground
   #083 | 0423 | Gastrodon | form=East Sea | shows=East Sea | water/ground
-#084 | 0211 | Qwilfish | water/poison
+#084 | 0211 | Hisuian Qwilfish | dark/poison
 #085 | 0904 | Overqwil | dark/poison
 #086 | 0440 | Happiny | normal | femaleOnly
 #087 | 0113 | Chansey | normal | femaleOnly
@@ -165,7 +165,7 @@
   #091 | 0407 | Roserade | shows=Roserade ♀ | grass/poison | female
 #092 | 0455 | Carnivine | grass
 #093 | 0548 | Petilil | grass | femaleOnly
-#094 | 0549 | Lilligant | grass | femaleOnly
+#094 | 0549 | Hisuian Lilligant | grass/fighting | femaleOnly
 #095 | 0114 | Tangela | grass
 #096 | 0465 | Tangrowth | grass
   #096 | 0465 | Tangrowth | shows=Tangrowth ♂ | grass | male
@@ -298,7 +298,11 @@
   #167 | 0902 | Basculegion | shows=Basculegion ♂ | water/ghost | male
   #167 | 0902 | Basculegion | shows=Basculegion ♀ | water/ghost | female
 #168 | 0037 | Vulpix | fire
+  #168 | 0037 | Vulpix | fire
+  #168 | 0037 | Alolan Vulpix | ice
 #169 | 0038 | Ninetales | fire
+  #169 | 0038 | Ninetales | fire
+  #169 | 0038 | Alolan Ninetales | ice/fairy
 #170 | 0072 | Tentacool | water/poison
 #171 | 0073 | Tentacruel | water/poison
 #172 | 0456 | Finneon | water
@@ -352,6 +356,7 @@
 #202 | 0215 | Hisuian Sneasel | fighting/poison
   #202 | 0215 | Hisuian Sneasel | shows=Hisuian Sneasel ♂ | fighting/poison | male
   #202 | 0215 | Hisuian Sneasel | shows=Hisuian Sneasel ♀ | fighting/poison | female
+  #202 | 0215 | Sneasel | dark/ice
 #203 | 0903 | Sneasler | poison/fighting
 #204 | 0461 | Weavile | dark/ice
   #204 | 0461 | Weavile | shows=Weavile ♂ | dark/ice | male

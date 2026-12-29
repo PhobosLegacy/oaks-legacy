@@ -6,6 +6,8 @@
   #002 | 0085 | Dodrio | shows=Dodrio ♀ | normal/flying | female
 #003 | 0102 | Exeggcute | grass/psychic
 #004 | 0103 | Exeggutor | grass/psychic
+  #004 | 0103 | Exeggutor | grass/psychic
+  #004 | 0103 | Alolan Exeggutor | grass/dragon
 #005 | 0111 | Rhyhorn | ground/rock
   #005 | 0111 | Rhyhorn | shows=Rhyhorn ♂ | ground/rock | male
   #005 | 0111 | Rhyhorn | shows=Rhyhorn ♀ | ground/rock | female
@@ -222,6 +224,13 @@
 #106 | 0774 | Minior | form=Meteor Form | rock/flying | genderless
   #106 | 0774 | Minior | form=Meteor Form | shows=Meteor Form | rock/flying | genderless
   #106 | 0774 | Core Form | form=Red Core | shows=Red Core | rock/flying | genderless
+    #106 | 0774 | Core Form | form=Red Core | shows=Red Core | rock/flying | genderless
+    #106 | 0774 | Core Form | form=Orange Core | shows=Orange Core | rock/flying | genderless
+    #106 | 0774 | Core Form | form=Yellow Core | shows=Yellow Core | rock/flying | genderless
+    #106 | 0774 | Core Form | form=Green Core | shows=Green Core | rock/flying | genderless
+    #106 | 0774 | Core Form | form=Blue Core | shows=Blue Core | rock/flying | genderless
+    #106 | 0774 | Core Form | form=Indigo Core | shows=Indigo Core | rock/flying | genderless
+    #106 | 0774 | Core Form | form=Violet Core | shows=Violet Core | rock/flying | genderless
 #107 | 0408 | Cranidos | rock | Scarlet Exclusive
 #108 | 0409 | Rampardos | rock | Scarlet Exclusive
 #109 | 0410 | Shieldon | rock/steel
@@ -270,6 +279,8 @@
 #144 | 0087 | Dewgong | water/ice
 #145 | 0131 | Lapras | water/ice
 #146 | 0211 | Qwilfish | water/poison
+  #146 | 0211 | Qwilfish | water/poison
+  #146 | 0211 | Hisuian Qwilfish | dark/poison
 #147 | 0904 | Overqwil | dark/poison
 #148 | 0577 | Solosis | psychic
 #149 | 0578 | Duosion | psychic

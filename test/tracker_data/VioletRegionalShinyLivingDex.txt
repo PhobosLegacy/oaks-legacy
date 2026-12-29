@@ -204,7 +204,12 @@
   #140 | 0317 | Swalot | shows=Swalot ♂ | poison | male | shiny
   #140 | 0317 | Swalot | shows=Swalot ♀ | poison | female | shiny
 #141 | 0052 | Meowth | normal | shiny
+  #141 | 0052 | Meowth | normal | shiny
+  #141 | 0052 | Alolan Meowth | dark | shiny
+  #141 | 0052 | Galarian Meowth | steel | shiny
 #142 | 0053 | Persian | normal | shiny
+  #142 | 0053 | Persian | normal | shiny
+  #142 | 0053 | Alolan Persian | dark | shiny
 #143 | 0425 | Drifloon | ghost/flying | Scarlet Exclusive | shiny
 #144 | 0426 | Drifblim | ghost/flying | Scarlet Exclusive | shiny
 #145 | 0669 | Flabébé | form=Red Flower | fairy | femaleOnly | shiny
@@ -321,7 +326,11 @@
 #211 | 0462 | Magnezone | electric/steel | genderless | shiny
 #212 | 0132 | Ditto | normal | genderless | shiny
 #213 | 0058 | Growlithe | fire | shiny
+  #213 | 0058 | Growlithe | fire | shiny
+  #213 | 0058 | Hisuian Growlithe | fire/rock | shiny
 #214 | 0059 | Arcanine | fire | shiny
+  #214 | 0059 | Arcanine | fire | shiny
+  #214 | 0059 | Hisuian Arcanine | fire/rock | shiny
 #215 | 0216 | Teddiursa | normal | shiny
 #216 | 0217 | Ursaring | normal | shiny
   #216 | 0217 | Ursaring | shows=Ursaring ♂ | normal | male | shiny
@@ -480,6 +489,8 @@
 #329 | 0090 | Shellder | water | shiny
 #330 | 0091 | Cloyster | water/ice | shiny
 #331 | 0211 | Qwilfish | water/poison | shiny
+  #331 | 0211 | Qwilfish | water/poison | shiny
+  #331 | 0211 | Hisuian Qwilfish | dark/poison | shiny
 #332 | 0370 | Luvdisc | water | shiny
 #333 | 0456 | Finneon | water | shiny
   #333 | 0456 | Finneon | shows=Finneon ♂ | water | male | shiny

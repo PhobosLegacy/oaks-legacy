@@ -1,5 +1,12 @@
 #001 | 0079 | Galarian Slowpoke | psychic | shiny
+  #001 | 0079 | Galarian Slowpoke | psychic | shiny
+  #001 | 0079 | Slowpoke | water/psychic | shiny
+#002 | 0080 | Galarian Slowbro | poison/psychic | shiny
+  #002 | 0080 | Galarian Slowbro | poison/psychic | shiny
+  #002 | 0080 | Slowbro | water/psychic | shiny
 #003 | 0199 | Galarian Slowking | poison/psychic | shiny
+  #003 | 0199 | Galarian Slowking | poison/psychic | shiny
+  #003 | 0199 | Slowking | water/psychic | shiny
 #004 | 0427 | Buneary | normal | shiny
 #005 | 0428 | Lopunny | normal | shiny
 #006 | 0440 | Happiny | normal | femaleOnly | shiny
@@ -76,9 +83,9 @@
 #059 | 0195 | Quagsire | water/ground | shiny
   #059 | 0195 | Quagsire | shows=Quagsire ♂ | water/ground | male | shiny
   #059 | 0195 | Quagsire | shows=Quagsire ♀ | water/ground | female | shiny
-#060 | 0704 | Goomy | dragon | shiny
-#061 | 0705 | Sliggoo | dragon | shiny
-#062 | 0706 | Goodra | dragon | shiny
+#060 | 0704 | Goomy | dragon | Shield Exclusive | shiny
+#061 | 0705 | Sliggoo | dragon | Shield Exclusive | shiny
+#062 | 0706 | Goodra | dragon | Shield Exclusive | shiny
 #063 | 0621 | Druddigon | dragon | shiny
 #064 | 0616 | Shelmet | bug | shiny
 #065 | 0617 | Accelgor | bug | shiny
@@ -102,12 +109,12 @@
 #081 | 0465 | Tangrowth | grass | shiny
   #081 | 0465 | Tangrowth | shows=Tangrowth ♂ | grass | male | shiny
   #081 | 0465 | Tangrowth | shows=Tangrowth ♀ | grass | female | shiny
-#082 | 0453 | Croagunk | poison/fighting | shiny
-  #082 | 0453 | Croagunk | shows=Croagunk ♂ | poison/fighting | male | shiny
-  #082 | 0453 | Croagunk | shows=Croagunk ♀ | poison/fighting | female | shiny
-#083 | 0454 | Toxicroak | poison/fighting | shiny
-  #083 | 0454 | Toxicroak | shows=Toxicroak ♂ | poison/fighting | male | shiny
-  #083 | 0454 | Toxicroak | shows=Toxicroak ♀ | poison/fighting | female | shiny
+#082 | 0453 | Croagunk | poison/fighting | Shield Exclusive | shiny
+  #082 | 0453 | Croagunk | shows=Croagunk ♂ | poison/fighting | male | Shield Exclusive | shiny
+  #082 | 0453 | Croagunk | shows=Croagunk ♀ | poison/fighting | female | Shield Exclusive | shiny
+#083 | 0454 | Toxicroak | poison/fighting | Shield Exclusive | shiny
+  #083 | 0454 | Toxicroak | shows=Toxicroak ♂ | poison/fighting | male | Shield Exclusive | shiny
+  #083 | 0454 | Toxicroak | shows=Toxicroak ♀ | poison/fighting | female | Shield Exclusive | shiny
 #084 | 0172 | Pichu | electric | shiny
 #085 | 0025 | Pikachu | electric | shiny
   #085 | 0025 | Pikachu | shows=Pikachu ♂ | electric | male | shiny
@@ -115,9 +122,10 @@
 #086 | 0026 | Raichu | electric | shiny
   #086 | 0026 | Raichu | shows=Raichu ♂ | electric | male | shiny
   #086 | 0026 | Raichu | shows=Raichu ♀ | electric | female | shiny
+  #086 | 0026 | Alolan Raichu | electric/psychic | shiny
 #087 | 0570 | Zorua | dark | shiny
 #088 | 0571 | Zoroark | dark | shiny
-#089 | 0765 | Oranguru | normal/psychic | shiny
+#089 | 0765 | Oranguru | normal/psychic | Shield Exclusive | shiny
 #090 | 0766 | Passimian | fighting | shiny
 #091 | 0341 | Corphish | water | shiny
 #092 | 0342 | Crawdaunt | water/dark | shiny
@@ -210,9 +218,15 @@
 #166 | 0783 | Hakamo-o | dragon/fighting | shiny
 #167 | 0784 | Kommo-o | dragon/fighting | shiny
 #168 | 0027 | Sandshrew | ground | shiny
+  #168 | 0027 | Sandshrew | ground | shiny
+  #168 | 0027 | Alolan Sandshrew | ice/steel | shiny
 #169 | 0028 | Sandslash | ground | shiny
+  #169 | 0028 | Sandslash | ground | shiny
+  #169 | 0028 | Alolan Sandslash | ice/steel | shiny
 #170 | 0104 | Cubone | ground | shiny
 #171 | 0105 | Marowak | ground | shiny
+  #171 | 0105 | Marowak | ground | shiny
+  #171 | 0105 | Alolan Marowak | fire/ghost | shiny
 #172 | 0115 | Kangaskhan | normal | femaleOnly | shiny
 #173 | 0324 | Torkoal | fire | shiny
 #174 | 0843 | Silicobra | ground | shiny
@@ -222,8 +236,8 @@
 #178 | 0553 | Krookodile | ground/dark | shiny
 #179 | 0627 | Rufflet | normal/flying | maleOnly | shiny
 #180 | 0628 | Braviary | normal/flying | maleOnly | shiny
-#181 | 0629 | Vullaby | dark/flying | femaleOnly | shiny
-#182 | 0630 | Mandibuzz | dark/flying | femaleOnly | shiny
+#181 | 0629 | Vullaby | dark/flying | femaleOnly | Shield Exclusive | shiny
+#182 | 0630 | Mandibuzz | dark/flying | femaleOnly | Shield Exclusive | shiny
 #183 | 0111 | Rhyhorn | ground/rock | shiny
   #183 | 0111 | Rhyhorn | shows=Rhyhorn ♂ | ground/rock | male | shiny
   #183 | 0111 | Rhyhorn | shows=Rhyhorn ♀ | ground/rock | female | shiny
@@ -260,6 +274,8 @@
 #204 | 0416 | Vespiquen | bug/flying | femaleOnly | shiny
 #205 | 0102 | Exeggcute | grass/psychic | shiny
 #206 | 0103 | Exeggutor | grass/psychic | shiny
+  #206 | 0103 | Exeggutor | grass/psychic | shiny
+  #206 | 0103 | Alolan Exeggutor | grass/dragon | shiny
 #207 | 0132 | Ditto | normal | genderless | shiny
 #208 | 0137 | Porygon | normal | genderless | shiny
 #209 | 0233 | Porygon2 | normal | genderless | shiny
