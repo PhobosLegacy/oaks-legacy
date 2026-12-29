@@ -1,11 +1,11 @@
 {
-    "name": "oaks_legacy",
-    "short_name": "oaks_legacy",
+    "name": "Oak's Legacy",
+    "short_name": "Oak's Legacy",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#1D1E33",
     "theme_color": "#1D1E33",
-    "description": "A new Flutter project.",
+    "description": "Track your Pokémon across every game.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

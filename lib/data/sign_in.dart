@@ -3,6 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:oaks_legacy/constants.dart';
 import 'package:oaks_legacy/data/data_manager.dart';
 import 'package:oaks_legacy/data/file_manager.dart';
+import 'package:oaks_legacy/data/installed_app.dart';
 
 enum IdentityProvider { google, apple }
 
@@ -112,20 +113,29 @@ class FirebaseIdentity implements Identity {
         ..addScope('name'),
     };
     try {
+      // An app on an iPhone's home screen opens the window, but never hears
+      // back from it.
+      if (isInstalledOnIos && _canLeave) return await _leave(provider, ask);
       return await _token(await _auth.signInWithPopup(ask));
     } on FirebaseAuthException catch (error) {
       if (_closed.contains(error.code)) return null;
-      // Some installed apps can't open windows. Going there with the whole
-      // page only works when the sign-in runs on the app's own address.
       if ((error.code == 'popup-blocked' ||
               error.code == 'operation-not-supported-in-this-environment') &&
-          Uri.base.host == kFirebaseAuthDomain) {
-        FileManager.save(SignIn._leftKey, provider.name);
-        await _auth.signInWithRedirect(ask);
-        return null;
+          _canLeave) {
+        return _leave(provider, ask);
       }
       throw _explain(error);
     }
+  }
+
+  /// Going to Google or Apple with the whole page only works when the sign-in
+  /// runs on the app's own address.
+  bool get _canLeave => Uri.base.host == kFirebaseAuthDomain;
+
+  Future<String?> _leave(IdentityProvider provider, AuthProvider ask) async {
+    FileManager.save(SignIn._leftKey, provider.name);
+    await _auth.signInWithRedirect(ask);
+    return null;
   }
 
   @override
